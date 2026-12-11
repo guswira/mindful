@@ -2,6 +2,7 @@ package com.guswira.mindful.widgets
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
@@ -14,14 +15,17 @@ private data class TaskEntry(val id: String, val name: String, val isCompleted: 
 /**
  * Renders one row per today-or-overdue task for the medium widget's tasks
  * list — a checkbox glyph and name, strikethrough-free (RemoteViews text
- * styling is limited); tapping a row opens that task's detail sheet. See
- * SPEC.md Home and Lock Screen Widgets.
+ * styling is limited); tapping a row opens that task's detail sheet. With
+ * the `monochrome` extra ([MindfulMonoWidget]) rows use the
+ * launcher-styled widget_mono_task_row (check in the icon column) and the
+ * check is white instead of taskAccent. See SPEC.md Home and Lock Screen Widgets.
  */
 class TaskWidgetFactory(
     private val context: Context,
     intent: Intent,
 ) : RemoteViewsService.RemoteViewsFactory {
   private val tasksJson = intent.getStringExtra("tasksJson") ?: "[]"
+  private val monochrome = intent.getBooleanExtra(EXTRA_MONOCHROME, false)
   private var tasks: List<TaskEntry> = emptyList()
 
   override fun onCreate() {}
@@ -36,7 +40,11 @@ class TaskWidgetFactory(
 
   override fun getViewAt(position: Int): RemoteViews {
     val task = tasks[position]
-    val views = RemoteViews(context.packageName, R.layout.widget_task_row)
+    val views =
+        RemoteViews(
+            context.packageName,
+            if (monochrome) R.layout.widget_mono_task_row else R.layout.widget_task_row,
+        )
     views.setTextViewText(R.id.task_name, task.name)
     views.setImageViewResource(
         R.id.task_check,
@@ -46,6 +54,10 @@ class TaskWidgetFactory(
           R.drawable.ic_widget_circle_task_todo
         },
     )
+    if (monochrome) {
+      // SRC_ATOP keeps the glyph's alpha: a white check, a white-30% ring.
+      views.setInt(R.id.task_check, "setColorFilter", Color.WHITE)
+    }
 
     // A row inside a RemoteViewsService-backed list can't use
     // setOnClickPendingIntent (silently ignored) — only a fill-in intent

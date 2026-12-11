@@ -3,14 +3,14 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 
 import '../../core/constants/layout.dart';
-import '../../core/l10n/l10n.dart';
 import '../../core/theme/glass_style.dart';
-import '../../core/theme/glass_theme.dart';
 import 'frosted_write_button.dart';
+import 'nav_tabs.dart';
 
 /// The frosted nav island (5 tabs: Home, Tasks & Routines, Mindfulness,
-/// Money, AI) + write button — [GlassStyle.frosted]'s nav, always at the
-/// bottom. See SPEC.md Floating Island Nav Bar → Frosted.
+/// Money, AI) + write button — [GlassStyle.frosted]'s nav at the bottom
+/// ([FrostedRailNavBar] is the same island on the leading edge). See
+/// SPEC.md Floating Island Nav Bar → Frosted.
 class FrostedNavBar extends StatelessWidget {
   const FrostedNavBar({
     required this.currentIndex,
@@ -50,22 +50,86 @@ class FrostedNavBar extends StatelessWidget {
   }
 }
 
-class _NavIsland extends StatelessWidget {
-  const _NavIsland({required this.currentIndex, required this.onTabChanged});
+/// The navigation rail in the frosted style ([NavPlacement.rail] —
+/// Android tablets, desktop-size Mac / browser windows): the write button
+/// at the top of the leading edge, the island stood on end below it,
+/// centered on the screen's height. [NavBarMetrics.railWidth] wide; the
+/// shell pushes the content over by that much.
+class FrostedRailNavBar extends StatelessWidget {
+  const FrostedRailNavBar({
+    required this.currentIndex,
+    required this.onTabChanged,
+    super.key,
+  });
 
   final int currentIndex;
   final ValueChanged<int> onTabChanged;
 
   @override
   Widget build(BuildContext context) {
-    final glass = Theme.of(context).extension<GlassTheme>()!;
-    final l10n = context.l10n;
+    return SafeArea(
+      right: false,
+      child: SizedBox(
+        width: NavBarMetrics.railWidth,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              Align(
+                alignment: Alignment.topCenter,
+                child: FrostedWriteButton(
+                  tabIndex: currentIndex,
+                  radialMenu: false,
+                ),
+              ),
+              _NavIsland(
+                currentIndex: currentIndex,
+                onTabChanged: onTabChanged,
+                direction: Axis.vertical,
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _NavIsland extends StatelessWidget {
+  const _NavIsland({
+    required this.currentIndex,
+    required this.onTabChanged,
+    this.direction = Axis.horizontal,
+  });
+
+  final int currentIndex;
+  final ValueChanged<int> onTabChanged;
+
+  /// Along the bottom bar, or stood on end in the rail.
+  final Axis direction;
+
+  @override
+  Widget build(BuildContext context) {
+    final horizontal = direction == Axis.horizontal;
+    final items = [
+      for (final (index, tab) in navTabSpecs(context).indexed)
+        _NavItem(
+          icon: tab.icon,
+          label: tab.label,
+          active: currentIndex == index,
+          activeColor: tab.accent,
+          onTap: () => onTabChanged(index),
+        ),
+    ];
     return ClipRRect(
       borderRadius: BorderRadius.circular(28),
       child: BackdropFilter(
         filter: ImageFilter.blur(sigmaX: 24, sigmaY: 24),
         child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
+          padding: horizontal
+              ? const EdgeInsets.symmetric(horizontal: 10, vertical: 11)
+              : const EdgeInsets.symmetric(horizontal: 11, vertical: 10),
           decoration: BoxDecoration(
             color: Colors.white.withValues(alpha: 0.09),
             borderRadius: BorderRadius.circular(28),
@@ -74,55 +138,18 @@ class _NavIsland extends StatelessWidget {
               width: 0.5,
             ),
           ),
-          child: Row(
-            children: [
-              Expanded(
-                child: _NavItem(
-                  icon: Icons.home_outlined,
-                  label: l10n.navHome,
-                  active: currentIndex == 0,
-                  activeColor: glass.homeAccent,
-                  onTap: () => onTabChanged(0),
+          child: horizontal
+              ? Row(children: [for (final item in items) Expanded(child: item)])
+              : Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (final item in items)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: item,
+                      ),
+                  ],
                 ),
-              ),
-              Expanded(
-                child: _NavItem(
-                  icon: Icons.checklist_outlined,
-                  label: l10n.navTasks,
-                  active: currentIndex == 1,
-                  activeColor: glass.taskAccent,
-                  onTap: () => onTabChanged(1),
-                ),
-              ),
-              Expanded(
-                child: _NavItem(
-                  icon: Icons.menu_book_outlined,
-                  label: l10n.navJournal,
-                  active: currentIndex == 2,
-                  activeColor: glass.journalAccent,
-                  onTap: () => onTabChanged(2),
-                ),
-              ),
-              Expanded(
-                child: _NavItem(
-                  icon: Icons.account_balance_wallet_outlined,
-                  label: l10n.navMoney,
-                  active: currentIndex == 3,
-                  activeColor: glass.moneyAccent,
-                  onTap: () => onTabChanged(3),
-                ),
-              ),
-              Expanded(
-                child: _NavItem(
-                  icon: Icons.auto_awesome_outlined,
-                  label: l10n.navAi,
-                  active: currentIndex == 4,
-                  activeColor: glass.aiAccent,
-                  onTap: () => onTabChanged(4),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

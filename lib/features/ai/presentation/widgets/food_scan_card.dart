@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/constants/spacing.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
+import '../../../../shared/formatting/locale_date_formats.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../domain/food_scan.dart';
 
@@ -51,7 +51,9 @@ class FoodScanCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    DateFormat('EEE, MMM d · h:mm a').format(scan.scannedAt),
+                    LocaleDateFormats.pattern(
+                      'EEE, MMM d · h:mm a',
+                    ).format(scan.scannedAt),
                     style: TextStyle(color: glass.textMuted, fontSize: 11),
                   ),
                 ],

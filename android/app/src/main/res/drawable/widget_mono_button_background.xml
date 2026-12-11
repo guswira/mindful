@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Budget widget's round "Add spending" button: white glass on the black
+     card. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="oval">
+    <solid android:color="@color/widget_mono_button_bg" />
+    <stroke android:width="0.5dp" android:color="@color/widget_mono_button_border" />
+</shape>

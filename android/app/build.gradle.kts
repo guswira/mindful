@@ -28,6 +28,15 @@ android {
         versionName = flutter.versionName
     }
 
+    androidResources {
+        // AGP's default pattern without ".*": it drops dotfiles from the
+        // merged assets, and Flutter's assets now go through that merge —
+        // so the bundled `.env` (pubspec assets) never reached the APK and
+        // dotenv.load threw at startup.
+        ignoreAssetsPattern =
+            "!.svn:!.git:!.ds_store:!*.scc:<dir>_*:!CVS:!thumbs.db:!picasa.ini:!*~"
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

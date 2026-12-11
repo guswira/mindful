@@ -1,11 +1,11 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:intl/intl.dart';
 
 import '../../../core/constants/spacing.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
+import '../../../shared/formatting/locale_date_formats.dart';
 import '../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/unsynced_badge.dart';
@@ -226,7 +226,7 @@ class JournalTodayCard extends StatelessWidget {
               Row(
                 children: [
                   Text(
-                    DateFormat.jm().format(entry.createdAt.toLocal()),
+                    LocaleDateFormats.jm.format(entry.createdAt.toLocal()),
                     style: textTheme.labelSmall?.copyWith(
                       color: glass.textMuted,
                     ),
@@ -252,7 +252,7 @@ class _JournalEntryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final firstLine = entry.body.split('\n').first;
-    final dateLabel = DateFormat.yMMMd().format(entry.date);
+    final dateLabel = LocaleDateFormats.yMMMd.format(entry.date);
     final mood = entry.mood;
 
     return Padding(
@@ -273,7 +273,10 @@ class _JournalEntryCard extends StatelessWidget {
                     child: SizedBox(
                       width: 48,
                       height: 48,
-                      child: JournalPhotoThumbnail(path: entry.photoUrls.first),
+                      child: JournalPhotoThumbnail(
+                        path: entry.photoUrls.first,
+                        decodeSize: 48,
+                      ),
                     ),
                   ),
                   const SizedBox(width: 12),
@@ -357,18 +360,37 @@ class JournalPhotoThumbnail extends ConsumerWidget {
   const JournalPhotoThumbnail({
     required this.path,
     this.fit = BoxFit.cover,
+    this.decodeSize,
     super.key,
   });
 
   final String path;
   final BoxFit fit;
 
+  /// The tile's logical size, so the photo is decoded near it instead of
+  /// at full camera resolution. Null (the full-screen viewer) decodes it
+  /// at full size.
+  final double? decodeSize;
+
+  /// Extra width decoded so a landscape photo (up to 3:2) still fills a
+  /// square tile's height under [BoxFit.cover] without upscaling — only a
+  /// width can be given without distorting the photo.
+  static const double _coverHeadroom = 1.5;
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final urlAsync = ref.watch(journalPhotoUrlProvider(path));
+    final size = decodeSize;
+    final decodeWidth = size == null
+        ? null
+        : (size * MediaQuery.devicePixelRatioOf(context) * _coverHeadroom)
+              .round();
     return urlAsync.when(
       data: (url) => CachedNetworkImage(
         imageUrl: url,
+        // Signed URLs change hourly; the photo behind them doesn't.
+        cacheKey: path,
+        memCacheWidth: decodeWidth,
         fit: fit,
         placeholder: (context, url) => const ColoredBox(color: Colors.black12),
         errorWidget: (context, url, error) =>

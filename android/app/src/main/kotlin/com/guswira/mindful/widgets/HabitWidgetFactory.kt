@@ -2,7 +2,9 @@ package com.guswira.mindful.widgets
 
 import android.content.Context
 import android.content.Intent
+import android.graphics.Color
 import android.net.Uri
+import android.util.TypedValue
 import android.view.View
 import android.widget.RemoteViews
 import android.widget.RemoteViewsService
@@ -27,14 +29,17 @@ private data class HabitEntry(
  * Dart side does the logging). A habit with no actions shows an empty
  * checkbox instead, and tapping it logs the habit as plain "done". Tapping
  * a done habit's checkmark undoes it (`unlog-habit`). Tapping the rest of
- * an actionless row opens that habit's detail screen.
- * See SPEC.md Home and Lock Screen Widgets.
+ * an actionless row opens that habit's detail screen. With the
+ * `monochrome` extra ([MindfulMonoWidget]) rows use the launcher-styled
+ * widget_mono_habit_row and everything is white instead of the routine's
+ * color. See SPEC.md Home and Lock Screen Widgets.
  */
 class HabitWidgetFactory(
     private val context: Context,
     intent: Intent,
 ) : RemoteViewsService.RemoteViewsFactory {
   private val habitsJson = intent.getStringExtra("habitsJson") ?: "[]"
+  private val monochrome = intent.getBooleanExtra(EXTRA_MONOCHROME, false)
   private var habits: List<HabitEntry> = emptyList()
 
   override fun onCreate() {}
@@ -49,10 +54,17 @@ class HabitWidgetFactory(
 
   override fun getViewAt(position: Int): RemoteViews {
     val habit = habits[position]
-    val views = RemoteViews(context.packageName, R.layout.widget_habit_row)
-    // The user's color for this routine tints its icon, pills and check.
+    val views =
+        RemoteViews(
+            context.packageName,
+            if (monochrome) R.layout.widget_mono_habit_row else R.layout.widget_habit_row,
+        )
+    // The user's color for this routine tints its icon, pills and check —
+    // white on the black and white widget. The shapes are white at alpha,
+    // so white keeps their translucency.
     val color =
-        routineColor(habit.color, ContextCompat.getColor(context, R.color.widget_habit_accent))
+        if (monochrome) Color.WHITE
+        else routineColor(habit.color, ContextCompat.getColor(context, R.color.widget_habit_accent))
     showRoutineIcon(views, habit, color)
     views.setInt(R.id.habit_icon_background, "setColorFilter", color)
     views.setInt(R.id.habit_check, "setColorFilter", color)
@@ -92,6 +104,10 @@ class HabitWidgetFactory(
         val pill = RemoteViews(context.packageName, R.layout.widget_action_pill)
         pill.setTextViewText(R.id.pill_label, action)
         pill.setTextColor(R.id.pill_label, color)
+        if (monochrome) {
+          // In step with the launcher-sized row text.
+          pill.setTextViewTextSize(R.id.pill_label, TypedValue.COMPLEX_UNIT_SP, 14f)
+        }
         pill.setInt(R.id.pill_background, "setColorFilter", color)
         // A view inside a RemoteViewsService-backed list can't use
         // setOnClickPendingIntent (silently ignored) — only a fill-in

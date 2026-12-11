@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart' show DateTimeRange;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../../shared/services/widget_service.dart';
 import '../data/money_partner_repository.dart';
 import '../domain/money_entry.dart';
 import '../domain/money_partner.dart';
@@ -33,12 +36,19 @@ Future<void> refreshMoneyPartner(ProviderContainer container) async {
   invalidateMoneyPartner(container);
 }
 
-/// Invalidates every provider showing the partner or their spending.
+/// Invalidates every provider showing the partner or their spending, and
+/// redraws the budget home screen widget (shared spending counts toward
+/// it).
 void invalidateMoneyPartner(ProviderContainer container) {
   container
     ..invalidate(moneyPartnerProvider)
     ..invalidate(partnerEntriesProvider)
     ..invalidate(remainingBudgetProvider);
+  unawaited(
+    refreshWidgetsBestEffort(
+      () => container.read(widgetServiceProvider.future),
+    ),
+  );
 }
 
 /// Whose spending the Money tab's entry list shows while linked.

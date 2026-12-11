@@ -34,7 +34,7 @@ class ExperimentalBanner extends StatelessWidget {
             side: border,
           ),
         ),
-        child: lg.GlassCard(
+        child: lg.GlassContainer.card(
           shape: const lg.LiquidRoundedSuperellipse(borderRadius: _radius),
           settings: LiquidGlassPresets.strongCard.copyWith(
             glassColor: glass.aiAccent.withValues(alpha: 0.08),

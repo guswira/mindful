@@ -10,6 +10,7 @@
   "commonPageLoadFailed": "Couldn't load this page. Check your connection.",
   "commonDone": "Done",
   "commonViewAll": "view all",
+  "commonRefresh": "Refresh",
   "commonToday": "Today",
   "commonYesterday": "Yesterday",
   "commonArchive": "Archive",
@@ -138,6 +139,7 @@
   "widgetLabelShowMe": "Show me:",
   "widgetChooseTasks": "Todo",
   "widgetChooseHabits": "Routines",
+  "widgetTodaySpending": "Today's spending",
   "widgetRoutineDone": "Done",
   "widgetRoutinesAllDone": "All done",
   "widgetNoRoutines": "No routines yet",
@@ -417,6 +419,9 @@
   "homeJournalReflectTitle": "Review today",
   "homeJournalReflectSubtitle": "Reflect on your day's accomplishments.",
   "homeJournalReflectAction": "Reflect",
+  "homeJournalGratitudeTitle": "Gratitude journal",
+  "homeJournalGratitudeSubtitle": "Note something you're thankful for today.",
+  "homeJournalGratitudeAction": "Write",
   "homeTasksEmpty": "What needs to be done today?",
   "homeSyncFailed": "Could not sync \"{name}\": {error}",
   "@homeSyncFailed": {
@@ -902,7 +907,7 @@
   "moneyAdviceNoEntries": "Add some spending or income first to get advice.",
   "moneyAdviceUnreadable": "Couldn't read the AI's advice. Try again.",
   "moneyAdviceDisclaimer": "Experimental AI advice. Use as a guide only, not financial advice.",
-  "moneyAdvicePrompt": "You are a friendly personal finance advisor. Below is a summary of the user's recorded spending and income.\n\n{data}\n\nAnalyze where most of their spending comes from, and how they can save and optimize it.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on the overall picture,\n\"spendingInsights\": an array of 2 to 4 strings, each about one top spending category, with its amount and share of total spending,\n\"savingTips\": an array of 3 to 5 strings, each a concrete, actionable tip to save or optimize spending, specific to this data.",
+  "moneyAdvicePrompt": "You are a friendly personal finance advisor. Below is a summary of the user's recorded spending and income.\n\n{data}\n\nAnalyze where most of their spending comes from, and how they can save and optimize it. Bills (weekly, monthly or yearly) are planned fixed costs; everyday spending is the flexible part, so aim most saving tips at everyday spending and treat bills as things to review or renegotiate, not cut day to day. If budgets are listed, say how the spending compares to them, using the amount counted toward each budget. If a partner is linked, their shared spending counts toward the user's budgets too: account for it, and where it fits, give a tip about spending together; never blame the partner. Advice is for the user, so don't tell them how to handle the partner's private finances.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on the overall picture,\n\"spendingInsights\": an array of 2 to 4 strings, each about one top spending category, with its amount and share of total spending,\n\"savingTips\": an array of 3 to 5 strings, each a concrete, actionable tip to save or optimize spending, specific to this data.",
   "@moneyAdvicePrompt": {
     "placeholders": {
       "data": {

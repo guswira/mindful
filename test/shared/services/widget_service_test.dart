@@ -10,6 +10,9 @@ import 'package:mindful/features/habits/domain/habit_action.dart';
 import 'package:mindful/features/habits/domain/habit_log.dart';
 import 'package:mindful/features/journal/data/journal_repository.dart';
 import 'package:mindful/features/journal/domain/journal_entry.dart';
+import 'package:mindful/features/money/data/money_repository.dart';
+import 'package:mindful/features/money/domain/budget_settings.dart';
+import 'package:mindful/features/money/domain/budget_type.dart';
 import 'package:mindful/features/tasks/data/task_repository.dart';
 import 'package:mindful/features/tasks/domain/task.dart';
 import 'package:mindful/shared/services/widget_service.dart';
@@ -20,10 +23,14 @@ class _MockHabitRepository extends Mock implements HabitRepository {}
 
 class _MockTaskRepository extends Mock implements TaskRepository {}
 
+class _MockMoneyRepository extends Mock implements MoneyRepository {}
+
 final _today = DateTime(2026, 3, 10);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  registerFallbackValue(BudgetType.daily);
+  registerFallbackValue(BudgetType.daily.rangeEndingToday(_today));
 
   const channel = MethodChannel('home_widget');
   final calls = <MethodCall>[];
@@ -47,12 +54,19 @@ void main() {
   late _MockJournalRepository journalRepository;
   late _MockHabitRepository habitRepository;
   late _MockTaskRepository taskRepository;
+  late _MockMoneyRepository moneyRepository;
   late WidgetService service;
 
   setUp(() {
     journalRepository = _MockJournalRepository();
     habitRepository = _MockHabitRepository();
     taskRepository = _MockTaskRepository();
+    moneyRepository = _MockMoneyRepository();
+    when(() => moneyRepository.getCurrency()).thenAnswer((_) async => 'IDR');
+    when(
+      () => moneyRepository.getTotalSpending(range: any(named: 'range')),
+    ).thenReturn(0);
+    when(() => moneyRepository.getBudgetSettings(any())).thenReturn(null);
     when(() => habitRepository.getTodayHabits()).thenReturn([]);
     when(() => habitRepository.getTodayLogs()).thenReturn([]);
     when(() => taskRepository.getDueToday()).thenReturn([]);
@@ -61,6 +75,7 @@ void main() {
       journalRepository: journalRepository,
       habitRepository: habitRepository,
       taskRepository: taskRepository,
+      moneyRepository: moneyRepository,
       now: () => _today,
     );
   });
@@ -69,6 +84,41 @@ void main() {
     (call) =>
         call.method == 'saveWidgetData' && (call.arguments as Map)['id'] == id,
   );
+
+  Object? savedData(String id) => (saveCallFor(id).arguments as Map)['data'];
+
+  test('today spending: spent today, no bar without a daily budget', () async {
+    when(
+      () => moneyRepository.getTotalSpending(range: any(named: 'range')),
+    ).thenReturn(125100);
+
+    await service.updateWidgetData();
+
+    verify(
+      () => moneyRepository.getTotalSpending(
+        range: BudgetType.daily.rangeEndingToday(_today),
+      ),
+    ).called(1);
+    expect(savedData('todaySpending'), 'IDR 125,100');
+    expect(savedData('spendingCurrency'), 'IDR');
+    expect(savedData('spendingDate'), '2026-03-10');
+    expect(savedData('dailyBudgetSet'), false);
+    expect(savedData('labelTodaySpending'), "Today's spending");
+  });
+
+  test('today spending: share of the daily budget used', () async {
+    when(
+      () => moneyRepository.getBudgetSettings(BudgetType.daily),
+    ).thenReturn(_budget(BudgetType.daily, 200000));
+    when(
+      () => moneyRepository.getRemaining(BudgetType.daily),
+    ).thenReturn(-25100);
+
+    await service.updateWidgetData();
+
+    expect(savedData('dailyBudgetSet'), true);
+    expect(savedData('dailyUsedPercent'), 100);
+  });
 
   test('saves a 3-day journal streak ending today', () async {
     when(() => journalRepository.getAll()).thenReturn([
@@ -228,4 +278,12 @@ Task _task(
   updatedAt: _today,
   dueDate: dueDate,
   isCompleted: isCompleted,
+);
+
+BudgetSettings _budget(BudgetType type, double amount) => BudgetSettings(
+  id: type.name,
+  userId: 'u1',
+  updatedAt: _today,
+  budgetType: type,
+  amount: amount,
 );

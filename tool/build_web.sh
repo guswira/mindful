@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 # Builds the web app into build/web and deploys it live to the `mindful`
 # Cloudflare Pages project (production branch). Builds WebAssembly by
-# default (skwasm in Chrome/Edge/Firefox; other browsers get the JS build
-# that ships alongside). Options (the rest go to `flutter build web`):
+# default (skwasm in Chrome/Edge, Safari 26.2+ and Firefox 147+ — opted in
+# via web/index.html's wasmAllowList; older browsers get the JS build that
+# ships alongside). Options (the rest go to `flutter build web`):
 #   --no-deploy  only build
 #   --preview    deploy to the `preview` branch's URL instead of live
 #   --no-wasm    JS build only
@@ -55,6 +56,16 @@ fi
 if [[ "$wasm" == false ]]; then
   sed -i.bak 's/var hasWasmBuild = true;/var hasWasmBuild = false;/' build/web/index.html
   rm build/web/index.html.bak
+fi
+
+# index.html preloads the renderer (skwasm / CanvasKit) from gstatic, which
+# serves it under the engine revision — read it from the built bootstrap.
+engine_revision=$(grep -o '"engineRevision":"[0-9a-f]*"' build/web/flutter_bootstrap.js | cut -d'"' -f4 || true)
+if [[ -n "$engine_revision" ]]; then
+  sed -i.bak "s/var engineRevision = '';/var engineRevision = '$engine_revision';/" build/web/index.html
+  rm build/web/index.html.bak
+else
+  echo "warning: no engineRevision in flutter_bootstrap.js — renderer not preloaded" >&2
 fi
 
 if [[ "$deploy" == true ]]; then

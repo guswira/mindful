@@ -72,4 +72,39 @@ void main() {
 
     expect(tapped, 2);
   });
+
+  testWidgets('the rail stands the island on end below the write button', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    int? tapped;
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: ThemeData(extensions: [GlassTheme.dark()]),
+        home: Scaffold(
+          body: Align(
+            alignment: Alignment.centerLeft,
+            child: FrostedRailNavBar(
+              currentIndex: 0,
+              onTabChanged: (index) => tapped = index,
+            ),
+          ),
+        ),
+      ),
+    );
+
+    final home = tester.getCenter(find.byIcon(Icons.home_outlined));
+    final ai = tester.getCenter(find.byIcon(Icons.auto_awesome_outlined));
+    final write = tester.getCenter(find.byIcon(Icons.edit_outlined));
+    expect(ai.dx, home.dx);
+    expect(ai.dy, greaterThan(home.dy));
+    expect(write.dy, lessThan(home.dy));
+    expect(home.dx, lessThan(84));
+
+    await tester.tap(find.byIcon(Icons.auto_awesome_outlined));
+    await tester.pump();
+    expect(tapped, 4);
+  });
 }

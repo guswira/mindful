@@ -11,6 +11,7 @@ import 'package:mindful/features/money/domain/budget_type.dart';
 import 'package:mindful/features/money/domain/entry_type.dart';
 import 'package:mindful/features/money/domain/money_entry.dart';
 import 'package:mindful/features/money/presentation/money_tab.dart';
+import 'package:mindful/features/money/presentation/widgets/entry_card.dart';
 import 'package:mindful/shared/models/sync_status.dart';
 
 class _MockBox extends Mock implements Box<dynamic> {}
@@ -40,8 +41,19 @@ void main() {
     ),
   );
 
-  testWidgets('no budget or entries yet shows both intros', (tester) async {
+  /// Pumps the tab in a [size] window — a phone in portrait (one column)
+  /// unless a test asks for a wide one.
+  Future<void> pumpTab(
+    WidgetTester tester, {
+    Size size = const Size(390, 844),
+  }) async {
+    tester.view.physicalSize = size * tester.view.devicePixelRatio;
+    addTearDown(tester.view.reset);
     await tester.pumpWidget(buildTab());
+  }
+
+  testWidgets('no budget or entries yet shows both intros', (tester) async {
+    await pumpTab(tester);
     await tester.pumpAndSettle();
 
     expect(find.text('Set a budget'), findsOneWidget);
@@ -67,7 +79,7 @@ void main() {
         () => settingsBox.get('settings_monthly'),
       ).thenReturn(settings.toJson());
 
-      await tester.pumpWidget(buildTab());
+      await pumpTab(tester);
       await tester.pumpAndSettle();
 
       expect(find.text('Monthly'), findsOneWidget);
@@ -99,7 +111,7 @@ void main() {
     ).thenReturn(monthly.toJson());
     when(() => settingsBox.get('settings_daily')).thenReturn(daily.toJson());
 
-    await tester.pumpWidget(buildTab());
+    await pumpTab(tester);
     await tester.pumpAndSettle();
 
     expect(find.text('Monthly'), findsOneWidget);
@@ -120,7 +132,7 @@ void main() {
     );
     when(() => settingsBox.get('settings_yearly')).thenReturn(yearly.toJson());
 
-    await tester.pumpWidget(buildTab());
+    await pumpTab(tester);
     await tester.pumpAndSettle();
 
     expect(find.text('Yearly'), findsOneWidget);
@@ -150,7 +162,7 @@ void main() {
       ).thenReturn(budget(type, amount).toJson());
     }
 
-    await tester.pumpWidget(buildTab());
+    await pumpTab(tester);
     await tester.pumpAndSettle();
 
     expect(find.text('Daily'), findsOneWidget);
@@ -190,12 +202,120 @@ void main() {
       entry('c', EntryType.income, 50).toJson(),
     ]);
 
-    await tester.pumpWidget(buildTab());
+    await pumpTab(tester);
     await tester.pumpAndSettle();
-    await tester.scrollUntilVisible(find.text('-138.00'), 200);
+    await tester.scrollUntilVisible(find.text('-138'), 200);
 
-    expect(find.text('-138.00'), findsOneWidget);
+    expect(find.text('-138'), findsOneWidget);
     // The day's income total matches its one entry's amount.
-    expect(find.text('+50.00'), findsNWidgets(2));
+    expect(find.text('+50'), findsNWidgets(2));
+    // The day's spending total lines up with the entry amounts under it.
+    expect(
+      tester.getTopRight(find.text('-138')).dx,
+      tester.getTopRight(find.text('-115')).dx,
+    );
+  });
+
+  testWidgets('builds only the entry cards on screen', (tester) async {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    when(() => entriesBox.values).thenReturn([
+      for (var i = 0; i < 200; i++)
+        MoneyEntry(
+          id: 'e$i',
+          userId: 'u1',
+          type: EntryType.spending,
+          amount: 1,
+          category: 'Food',
+          date: today,
+          createdAt: today.add(Duration(seconds: i)),
+          updatedAt: today,
+          syncStatus: SyncStatus.synced,
+        ).toJson(),
+    ]);
+
+    await pumpTab(tester);
+    await tester.pumpAndSettle();
+
+    expect(find.byType(EntryCard, skipOffstage: false), findsWidgets);
+    expect(
+      find.byType(EntryCard, skipOffstage: false).evaluate().length,
+      lessThan(200),
+    );
+  });
+
+  testWidgets('loading never flashes a spinner or the budget intro', (
+    tester,
+  ) async {
+    final today = DateUtils.dateOnly(DateTime.now());
+    final settings = BudgetSettings(
+      id: 'b1',
+      userId: 'u1',
+      budgetType: BudgetType.monthly,
+      amount: 1000,
+      currency: 'USD',
+      updatedAt: DateTime(2026, 1, 1),
+    );
+    when(
+      () => settingsBox.get('settings_monthly'),
+    ).thenReturn(settings.toJson());
+    when(() => entriesBox.values).thenReturn([
+      MoneyEntry(
+        id: 'a',
+        userId: 'u1',
+        type: EntryType.spending,
+        amount: 23,
+        category: 'Food',
+        date: today,
+        createdAt: today,
+        updatedAt: today,
+        syncStatus: SyncStatus.synced,
+      ).toJson(),
+    ]);
+
+    await pumpTab(tester);
+    // First frame, before the cache has answered.
+    expect(find.text('Set a budget'), findsNothing);
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    await tester.pumpAndSettle();
+    expect(find.text('Monthly'), findsOneWidget);
+
+    // A new period's entries load while the current rows stay up.
+    await tester.scrollUntilVisible(find.text('All'), 200);
+    await tester.tap(find.text('All'));
+    await tester.pump();
+    expect(find.byType(CircularProgressIndicator), findsNothing);
+    expect(find.byType(EntryCard), findsOneWidget);
+    await tester.pumpAndSettle();
+    expect(find.byType(EntryCard), findsOneWidget);
+  });
+
+  testWidgets('a wide window shows every budget, with the entries beside', (
+    tester,
+  ) async {
+    for (final type in BudgetType.values) {
+      when(() => settingsBox.get('settings_${type.name}')).thenReturn(
+        BudgetSettings(
+          id: type.name,
+          userId: 'u1',
+          budgetType: type,
+          amount: 100,
+          currency: 'USD',
+          updatedAt: DateTime(2026, 1, 1),
+        ).toJson(),
+      );
+    }
+
+    await pumpTab(tester, size: const Size(1280, 800));
+    await tester.pumpAndSettle();
+
+    for (final label in ['Daily', 'Weekly', 'Monthly', 'Yearly']) {
+      expect(find.text(label), findsOneWidget);
+    }
+    expect(find.text('Show 2 more'), findsNothing);
+    // Budgets on the left, the entries column (its intro here) right.
+    final budget = tester.getTopLeft(find.text('Daily'));
+    final entries = tester.getTopLeft(find.text('Record your spending'));
+    expect(entries.dx, greaterThan(budget.dx + 300));
   });
 }

@@ -9,6 +9,7 @@ import 'package:mindful/features/journal/data/journal_entries_controller.dart';
 import 'package:mindful/features/journal/domain/journal_entry.dart';
 import 'package:mindful/features/journal/presentation/journal_prompt_rows.dart';
 import 'package:mindful/features/journal/presentation/journal_tab.dart';
+import 'package:mindful/features/journal/presentation/journal_history_view.dart';
 import 'package:mindful/features/journal/presentation/journal_tab_list.dart';
 
 import '../../exercise/exercise_fakes.dart';
@@ -47,11 +48,24 @@ void main() {
     ),
   );
 
+  /// Pumps [tab] in a [size] window — a phone in portrait (one column)
+  /// unless a test asks for a wide one.
+  Future<void> pumpTab(
+    WidgetTester tester,
+    Widget tab, {
+    Size size = const Size(390, 844),
+  }) async {
+    tester.view.physicalSize = size * tester.view.devicePixelRatio;
+    addTearDown(tester.view.reset);
+    await tester.pumpWidget(tab);
+  }
+
   testWidgets("shows only today's entries, then the breathing section", (
     tester,
   ) async {
     final now = DateTime.now();
-    await tester.pumpWidget(
+    await pumpTab(
+      tester,
       buildTab([
         _entry('1', now, 'Grateful for coffee', JournalType.gratitude),
         _entry(
@@ -78,7 +92,7 @@ void main() {
   testWidgets(
     'shows the plan / review prompts when nothing was written today',
     (tester) async {
-      await tester.pumpWidget(buildTab(const []));
+      await pumpTab(tester, buildTab(const []));
       await tester.pumpAndSettle();
 
       expect(find.byType(JournalPromptRows), findsOneWidget);
@@ -87,4 +101,32 @@ void main() {
       expect(find.byType(JournalTodayCard), findsNothing);
     },
   );
+
+  testWidgets('a wide window puts the journal history beside today', (
+    tester,
+  ) async {
+    final now = DateTime.now();
+    await pumpTab(
+      tester,
+      buildTab([
+        _entry('1', now, 'Grateful for coffee', JournalType.gratitude),
+      ]),
+      size: const Size(1280, 800),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('Mindfulness'), findsOneWidget);
+    // The history is beside it, so no link to it.
+    expect(find.text('view all'), findsNothing);
+    expect(find.byType(JournalHistoryView), findsOneWidget);
+    // Every journal type gets the same kind of prompt row.
+    expect(find.text("Write today's plan"), findsOneWidget);
+    expect(find.text('Review today'), findsOneWidget);
+    expect(find.text('Gratitude journal'), findsOneWidget);
+    // Every exercise listed, no "Show all".
+    expect(find.textContaining('Show all'), findsNothing);
+    final today = tester.getTopLeft(find.text("Today's journal"));
+    final history = tester.getTopLeft(find.byType(JournalSearchField));
+    expect(history.dx, greaterThan(today.dx + 300));
+  });
 }

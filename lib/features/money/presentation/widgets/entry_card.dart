@@ -1,6 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
-
 import '../../../../core/constants/spacing.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
@@ -14,6 +12,7 @@ import '../../domain/money_entry.dart';
 import '../../domain/money_partner.dart';
 import '../money_detail_sheet.dart';
 import '../money_labels.dart';
+import 'money_list_formats.dart';
 
 /// One money entry in the Money tab's list; tap → [MoneyDetailSheet].
 ///
@@ -38,7 +37,7 @@ class EntryCard extends StatelessWidget {
   /// that skips the shorter budgets, then who it's with: the partner's
   /// name on theirs, "Shared" on this user's shared spending.
   String _dateLine(AppLocalizations l10n) => [
-    DateFormat.MMMd().format(entry.date),
+    MoneyListFormats.current.shortDate.format(entry.date),
     if (entry.budgetPeriod case final period? when period != BudgetType.daily)
       budgetPeriodLabel(l10n, period),
     if (owner case final owner?)
@@ -47,11 +46,28 @@ class EntryCard extends StatelessWidget {
       l10n.moneyVisibilitySharedTag,
   ].join(' · ');
 
+  /// The note is what tells entries apart ("Lunch with Ayu"), so it
+  /// leads when there is one, with the category under it; without a note
+  /// the category leads alone.
+  (String, String?) _titles(AppLocalizations l10n) {
+    final category = categoryLabel(l10n, entry.category);
+    return switch (entry.note?.trim()) {
+      final note? when note.isNotEmpty => (note, category),
+      _ => (category, null),
+    };
+  }
+
+  /// "-12.50" for spending, "+12.50" for income.
+  String _amountLabel(bool isSpending) =>
+      '${isSpending ? '-' : '+'}'
+      '${MoneyListFormats.current.amount.format(entry.amount)}';
+
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final isSpending = entry.type == EntryType.spending;
     final color = isSpending ? glass.moneySpending : glass.moneyAccent;
+    final (title, subtitle) = _titles(context.l10n);
     return GestureDetector(
       onTap: () => showGlassBottomSheet(
         context: context,
@@ -67,16 +83,18 @@ class EntryCard extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    categoryLabel(context.l10n, entry.category),
+                    title,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     style: TextStyle(
                       color: glass.textSecondary,
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  if (entry.note case final note? when note.isNotEmpty)
+                  if (subtitle != null)
                     Text(
-                      note,
+                      subtitle,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
                       style: TextStyle(color: glass.textHint, fontSize: 12),
@@ -93,7 +111,7 @@ class EntryCard extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.end,
               children: [
                 Text(
-                  '${isSpending ? '-' : '+'}${NumberFormat('#,##0.00').format(entry.amount)}',
+                  _amountLabel(isSpending),
                   style: TextStyle(color: color, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: Spacing.xs),

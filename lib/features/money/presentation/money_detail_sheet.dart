@@ -18,6 +18,7 @@ import 'money_labels.dart';
 import 'money_partner_providers.dart';
 import 'money_providers.dart';
 import 'visibility_picker.dart';
+import 'money_amount_format.dart';
 
 enum _MoreAction { edit, delete }
 
@@ -62,7 +63,7 @@ class MoneyDetailSheet extends ConsumerWidget {
           ),
           const SizedBox(height: Spacing.sm),
           Text(
-            '${isSpending ? '-' : '+'}${NumberFormat('#,##0.00').format(entry.amount)}',
+            '${isSpending ? '-' : '+'}${formatMoneyAmount(entry.amount)}',
             style: TextStyle(
               color: color,
               fontSize: 32,

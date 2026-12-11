@@ -172,7 +172,10 @@ class JournalDetailSheet extends ConsumerWidget {
                       child: SizedBox(
                         width: 100,
                         height: 100,
-                        child: JournalPhotoThumbnail(path: path),
+                        child: JournalPhotoThumbnail(
+                          path: path,
+                          decodeSize: 100,
+                        ),
                       ),
                     ),
                   );

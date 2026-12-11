@@ -22,11 +22,11 @@ class SessionControls extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
-    return ListenableBuilder(
-      listenable: controller,
-      builder: (context, _) {
-        final primary = _primaryAction(context, glass.exerciseAccent);
-        if (controller.status == SessionStatus.idle) {
+    return ValueListenableBuilder<SessionControlsState>(
+      valueListenable: controller.controlsState,
+      builder: (context, state, _) {
+        final primary = _primaryAction(context, state, glass.exerciseAccent);
+        if (state.status == SessionStatus.idle) {
           return primary;
         }
         return Row(
@@ -46,11 +46,15 @@ class SessionControls extends StatelessWidget {
     );
   }
 
-  Widget _primaryAction(BuildContext context, Color accent) {
+  Widget _primaryAction(
+    BuildContext context,
+    SessionControlsState state,
+    Color accent,
+  ) {
     final l10n = context.l10n;
-    final (label, onTap) = switch (controller.status) {
+    final (label, onTap) = switch (state.status) {
       SessionStatus.idle => (l10n.breathingStart, controller.start),
-      SessionStatus.running when controller.engine.phase.isOpenEnded => (
+      SessionStatus.running when state.openEndedHold => (
         l10n.breathingReleaseButton,
         controller.release,
       ),

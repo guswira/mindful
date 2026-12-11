@@ -10,6 +10,8 @@ import '../../features/habits/data/habit_repository.dart';
 import '../../features/habits/domain/habit.dart';
 import '../../features/habits/domain/habit_log.dart';
 import '../../features/journal/data/journal_repository.dart';
+import '../../features/money/data/money_repository.dart';
+import '../../features/money/domain/budget_type.dart';
 import '../../core/l10n/l10n.dart';
 import '../../core/platform/platform_features.dart';
 import '../../features/tasks/data/task_repository.dart';
@@ -29,6 +31,10 @@ class WidgetProviderNames {
       '$_androidPackage.MindfulMediumWidget';
   static const String smallAndroidQualified =
       '$_androidPackage.MindfulSmallWidget';
+  static const String monoAndroidQualified =
+      '$_androidPackage.MindfulMonoWidget';
+  static const String budgetAndroidQualified =
+      '$_androidPackage.MindfulBudgetWidget';
 
   // iOS widgets are looked up by the `kind` given to their WidgetKit
   // `StaticConfiguration`/`AppIntentConfiguration`, not a class name — must
@@ -52,20 +58,23 @@ class WidgetService {
     required JournalRepository journalRepository,
     required HabitRepository habitRepository,
     required TaskRepository taskRepository,
+    required MoneyRepository moneyRepository,
     DateTime Function() now = DateTime.now,
   }) : _journalRepository = journalRepository,
        _habitRepository = habitRepository,
        _taskRepository = taskRepository,
+       _moneyRepository = moneyRepository,
        _now = now;
 
   final JournalRepository _journalRepository;
   final HabitRepository _habitRepository;
   final TaskRepository _taskRepository;
+  final MoneyRepository _moneyRepository;
   final DateTime Function() _now;
 
   /// Recomputes today's widget data from the local cache and asks the
   /// native widgets to redraw. Called on app open and after any journal,
-  /// habit or task write — see SPEC.md.
+  /// habit, task, money entry or budget write — see SPEC.md.
   Future<void> updateWidgetData() async {
     // No home screen widgets off phones (home_widget is iOS/Android only).
     if (!isPhonePlatform) {
@@ -116,6 +125,7 @@ class WidgetService {
         tasksDone: tasksDone,
         tasksTotal: tasksTotal,
       ),
+      ...await _saveTodaySpending(today),
     ]);
 
     // Each platform's `home_widget` plugin errors if asked to update a
@@ -128,6 +138,12 @@ class WidgetService {
       );
       await HomeWidget.updateWidget(
         qualifiedAndroidName: WidgetProviderNames.smallAndroidQualified,
+      );
+      await HomeWidget.updateWidget(
+        qualifiedAndroidName: WidgetProviderNames.monoAndroidQualified,
+      );
+      await HomeWidget.updateWidget(
+        qualifiedAndroidName: WidgetProviderNames.budgetAndroidQualified,
       );
     } else if (isNativeIOS) {
       for (final kind in const [
@@ -172,6 +188,45 @@ class WidgetService {
         ('labelRemainingFormat', _remainingTemplate(l10n.widgetRemaining)),
       ])
         HomeWidget.saveWidgetData<String>(key, value),
+    ];
+  }
+
+  /// The today's spending widget's data, already formatted (the native
+  /// side can't format in the app locale): what was spent today (every own
+  /// spending entry, bills included — like the Money tab's day total), and
+  /// the share of the daily budget used when one is set (getRemaining, so a
+  /// partner's shared spending counts and bills skip it). `spendingDate`
+  /// lets it read 0 after midnight, before the app is opened again.
+  Future<List<Future<bool?>>> _saveTodaySpending(DateTime today) async {
+    final l10n = currentL10n;
+    final currency = await _moneyRepository.getCurrency();
+    final spent = _moneyRepository.getTotalSpending(
+      range: BudgetType.daily.rangeEndingToday(_now()),
+    );
+    final daily = _moneyRepository.getBudgetSettings(BudgetType.daily);
+    final hasDaily = daily != null && daily.amount > 0;
+    final used = hasDaily
+        ? ((daily.amount - _moneyRepository.getRemaining(BudgetType.daily)) /
+                  daily.amount)
+              .clamp(0.0, 1.0)
+        : 0.0;
+    return [
+      HomeWidget.saveWidgetData<String>(
+        'todaySpending',
+        '$currency ${NumberFormat('#,##0').format(spent)}',
+      ),
+      HomeWidget.saveWidgetData<String>('spendingCurrency', currency),
+      HomeWidget.saveWidgetData<String>('spendingDate', widgetDateKey(today)),
+      HomeWidget.saveWidgetData<bool>('dailyBudgetSet', hasDaily),
+      HomeWidget.saveWidgetData<int>('dailyUsedPercent', (used * 100).round()),
+      HomeWidget.saveWidgetData<String>(
+        'labelTodaySpending',
+        l10n.widgetTodaySpending,
+      ),
+      HomeWidget.saveWidgetData<String>(
+        'labelAddSpending',
+        l10n.writeAddSpending,
+      ),
     ];
   }
 
@@ -251,17 +306,19 @@ String widgetDateKey(DateTime date) =>
     '${date.month.toString().padLeft(2, '0')}-'
     '${date.day.toString().padLeft(2, '0')}';
 
-/// The app-wide [WidgetService], backed by the journal/habit/task
+/// The app-wide [WidgetService], backed by the journal/habit/task/money
 /// repositories.
 @Riverpod(keepAlive: true)
 Future<WidgetService> widgetService(Ref ref) async {
   final journalRepository = await ref.watch(journalRepositoryProvider.future);
   final habitRepository = await ref.watch(habitRepositoryProvider.future);
   final taskRepository = await ref.watch(taskRepositoryProvider.future);
+  final moneyRepository = await ref.watch(moneyRepositoryProvider.future);
   return WidgetService(
     journalRepository: journalRepository,
     habitRepository: habitRepository,
     taskRepository: taskRepository,
+    moneyRepository: moneyRepository,
   );
 }
 

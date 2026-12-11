@@ -54,8 +54,8 @@ void handleAppIntentAction(GoRouter router, String? action) {
 }
 
 /// Runs [open] now if [router] is on a `/home` tab, else the first time it
-/// gets there (a frame later, so the tab has built).
-@visibleForTesting
+/// gets there (a frame later, so the tab has built). Also used for home
+/// screen widget taps (sheet_navigation.dart).
 void runWhenOnHome(GoRouter router, VoidCallback open) {
   final delegate = router.routerDelegate;
   bool onHome() => delegate.currentConfiguration.uri.path.startsWith('/home');

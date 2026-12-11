@@ -33,12 +33,12 @@ class JournalPhotoStrip extends StatelessWidget {
           for (final id in existingPhotoIds)
             _PhotoTile(
               onRemove: () => onRemoveExisting(id),
-              child: JournalPhotoThumbnail(path: id),
+              child: JournalPhotoThumbnail(path: id, decodeSize: 80),
             ),
           for (final photo in newPhotos)
             _PhotoTile(
               onRemove: () => onRemoveNew(photo),
-              child: PickedImage(photo),
+              child: PickedImage(photo, decodeWidth: 80),
             ),
           GestureDetector(
             onTap: onAdd,

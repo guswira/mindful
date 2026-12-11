@@ -34,6 +34,8 @@ import '../../features/tasks/data/task_reminders_controller.dart';
 import '../../features/exercise/presentation/exercise_providers.dart';
 import '../../features/habits/presentation/habit_tab.dart';
 import '../../features/journal/data/journal_entries_controller.dart';
+import '../../features/money/presentation/money_partner_providers.dart';
+import '../../features/money/presentation/money_period.dart';
 import '../../features/money/presentation/money_providers.dart';
 import '../../features/tasks/presentation/task_tab.dart';
 import '../../shared/services/quote_service.dart';
@@ -283,34 +285,69 @@ void _hideWebLoaderOnceOffSplash(GoRouter router, Ref ref) {
   delegate.addListener(onRouteChanged);
 }
 
-/// The longest a signed-in launch holds the loader for Home's data — past
-/// it, the screen shows with whatever has loaded.
+/// The longest a signed-in launch holds the loader for the tab's data —
+/// past it, the screen shows with whatever has loaded.
 const Duration _homeSettleTimeout = Duration(milliseconds: 1500);
 
-/// On a Home tab, waits for the cached (Hive) data its cards show — so the
-/// screen fades in complete instead of cards popping in behind or right
-/// after the fade — then hides the loader after the frame that draws it.
-/// Network-only data (food scans, the Supabase sync) isn't waited for.
+/// On a Home tab, waits for the cached (Hive) data the opened tab shows —
+/// so the screen fades in complete instead of cards (or the tab's own
+/// spinner) popping in behind or right after the fade — then hides the
+/// loader after the frame that draws it. Network-only data (food scans,
+/// the Supabase sync) isn't waited for.
 ///
-/// Runs after Home's first frame, when its widgets already watch these
+/// Runs after the tab's first frame, when its widgets already watch these
 /// (auto-dispose) providers — reading them earlier would load each twice.
 Future<void> _hideWebLoaderWhenSettled(Ref ref, String path) async {
   if (path.startsWith('/home')) {
     Future<void> settled(Future<Object?> future) =>
         future.then<void>((_) {}, onError: (Object _) {});
     await Future.wait([
-      settled(ref.read(taskTabControllerProvider.future)),
-      settled(ref.read(habitTabControllerProvider.future)),
-      settled(ref.read(activeBudgetsProvider.future)),
-      settled(ref.read(remainingBudgetProvider.future)),
-      settled(ref.read(dailyQuoteProvider.future)),
-      settled(ref.read(journalEntriesProvider.future)),
-      settled(ref.read(breathingSessionsProvider.future)),
+      for (final future in _tabData(ref, path)) settled(future),
     ]).timeout(_homeSettleTimeout, onTimeout: () => const []);
     // Let the cards rebuild with that data before revealing them.
     await WidgetsBinding.instance.endOfFrame;
   }
   hideWebLoader();
+}
+
+/// The cached data the Home tab at [path] needs for its first screenful.
+List<Future<Object?>> _tabData(Ref ref, String path) {
+  if (path.startsWith('/home/tasks')) {
+    return [
+      ref.read(taskTabControllerProvider.future),
+      ref.read(habitTabControllerProvider.future),
+    ];
+  }
+  if (path.startsWith('/home/journal')) {
+    return [
+      ref.read(journalEntriesProvider.future),
+      ref.read(breathingSessionsProvider.future),
+    ];
+  }
+  if (path.startsWith('/home/money')) {
+    final range = ref.read(moneyPeriodProvider).rangeEndingAt(DateTime.now());
+    return [
+      ref.read(moneyPartnerProvider.future),
+      ref.read(budgetsProvider.future),
+      ref.read(activeBudgetsProvider.future),
+      ref.read(remainingBudgetProvider.future),
+      ref.read(moneyEntriesProvider(null).future),
+      ref.read(moneyEntriesProvider(range).future),
+      ref.read(partnerEntriesProvider(range).future),
+    ];
+  }
+  if (path.startsWith('/home/ai')) {
+    return const [];
+  }
+  return [
+    ref.read(taskTabControllerProvider.future),
+    ref.read(habitTabControllerProvider.future),
+    ref.read(activeBudgetsProvider.future),
+    ref.read(remainingBudgetProvider.future),
+    ref.read(dailyQuoteProvider.future),
+    ref.read(journalEntriesProvider.future),
+    ref.read(breathingSessionsProvider.future),
+  ];
 }
 
 String? _redirect(AuthState authState, GoRouterState routerState) {

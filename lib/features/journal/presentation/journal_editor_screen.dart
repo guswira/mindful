@@ -162,11 +162,7 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
             onPickPhoto: _pickPhoto,
             onSave: () => _save(entry),
           ),
-          SizedBox(
-            height: MediaQuery.of(context).viewInsets.bottom == 0
-                ? MediaQuery.of(context).padding.bottom
-                : 0,
-          ),
+          const _BottomSafeSpacer(),
         ],
       ),
     );
@@ -282,3 +278,18 @@ class _JournalEditorScreenState extends ConsumerState<JournalEditorScreen> {
 }
 
 enum _MoreAction { delete }
+
+/// Home-indicator gap under the sticky bars while the keyboard is down
+/// (the keyboard covers it otherwise). Its own widget so only it — not
+/// the whole editor — rebuilds on every keyboard animation frame.
+class _BottomSafeSpacer extends StatelessWidget {
+  const _BottomSafeSpacer();
+
+  @override
+  Widget build(BuildContext context) {
+    final keyboardUp = MediaQuery.viewInsetsOf(context).bottom != 0;
+    return SizedBox(
+      height: keyboardUp ? 0 : MediaQuery.paddingOf(context).bottom,
+    );
+  }
+}

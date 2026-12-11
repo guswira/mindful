@@ -52,25 +52,45 @@ void main() {
     );
   });
 
-  test('Android tablets and foldables keep the bottom bar', () {
+  test('Android tablets and foldables get the rail', () {
     expect(
       resolve(TargetPlatform.android, const Size(1280, 800)),
-      NavPlacement.bottom,
+      NavPlacement.rail,
     );
+    expect(
+      resolve(TargetPlatform.android, const Size(800, 1280)),
+      NavPlacement.rail,
+    );
+    // A two-screen device: the rail sits on the left screen's outer edge.
     expect(
       resolve(
         TargetPlatform.android,
         const Size(1100, 720),
         splitByHinge: true,
       ),
+      NavPlacement.rail,
+    );
+  });
+
+  test('Android phones keep the bottom bar, either orientation', () {
+    expect(
+      resolve(TargetPlatform.android, const Size(412, 915)),
+      NavPlacement.bottom,
+    );
+    expect(
+      resolve(TargetPlatform.android, const Size(915, 412)),
       NavPlacement.bottom,
     );
   });
 
-  test('Mac keeps the bottom bar', () {
-    expect(
-      resolve(TargetPlatform.macOS, const Size(1200, 900)),
-      NavPlacement.bottom,
-    );
+  test('Mac and desktop browsers get the rail once the window is wide', () {
+    for (final platform in [
+      TargetPlatform.macOS,
+      TargetPlatform.windows,
+      TargetPlatform.linux,
+    ]) {
+      expect(resolve(platform, const Size(1200, 900)), NavPlacement.rail);
+      expect(resolve(platform, const Size(500, 800)), NavPlacement.bottom);
+    }
   });
 }

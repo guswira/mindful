@@ -72,4 +72,32 @@ void main() {
     expect(button.width, lg.GlassVerticalBarMetrics.controlExtent);
     expect(find.byIcon(Icons.home_outlined), findsWidgets);
   });
+
+  testWidgets('the rail stacks the tabs on the leading edge, write on top', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(1280, 800);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    int? tapped;
+    await tester.pumpWidget(
+      wrap(RailNavBar(currentIndex: 0, onTabChanged: (i) => tapped = i)),
+    );
+
+    final button = tester.getRect(find.byType(WriteButton));
+    // The bar spans the screen and draws its capsule in the rail.
+    final home = tester.getCenter(find.byIcon(Icons.home_outlined).first);
+    final ai = tester.getCenter(find.byIcon(Icons.auto_awesome_outlined).first);
+    // Both inside the rail on the left, the write button above the tabs,
+    // which stack top to bottom.
+    expect(button.right, lessThanOrEqualTo(84));
+    expect(home.dx, lessThan(84));
+    expect(button.bottom, lessThan(home.dy));
+    expect(ai.dx, closeTo(home.dx, 1));
+    expect(ai.dy, greaterThan(home.dy));
+
+    await tester.tap(find.byIcon(Icons.menu_book_outlined).first);
+    await tester.pump();
+    expect(tapped, 2);
+  });
 }

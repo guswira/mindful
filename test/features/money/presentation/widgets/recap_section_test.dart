@@ -100,7 +100,7 @@ void main() {
     await tester.tap(find.text('10').last);
     await tester.pumpAndSettle();
     expect(
-      find.text('${DateFormat.MMMd().format(lastMonth)}: spent 20.00'),
+      find.text('${DateFormat.MMMd().format(lastMonth)}: spent 20'),
       findsOneWidget,
     );
     await tester.tap(find.text('11').last);

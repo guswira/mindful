@@ -27,8 +27,14 @@ List<JournalEntry> todaysJournalEntries(
 /// (full by-date history), then today's entries as a horizontal strip
 /// with a write card — or, with nothing written today, the same
 /// plan / review prompts as home's Mindfulness card.
+///
+/// [wide] (the two-column tab, history in the column beside it): no "view
+/// all", today's entries two to a row, then one prompt row per journal
+/// type — plan, review and gratitude alike.
 class JournalTodaySection extends ConsumerWidget {
-  const JournalTodaySection({super.key});
+  const JournalTodaySection({this.wide = false, super.key});
+
+  final bool wide;
 
   /// Height of the strip's cards.
   static const double _stripHeight = 132;
@@ -47,11 +53,13 @@ class JournalTodaySection extends ConsumerWidget {
           child: SectionHeader(
             title: l10n.journalTodaySection,
             titleColor: glass.journalAccent,
-            actionLabel: l10n.commonViewAll,
-            onAction: () => context.push('/journal/history'),
+            actionLabel: wide ? null : l10n.commonViewAll,
+            onAction: wide ? null : () => context.push('/journal/history'),
           ),
         ),
-        if (today.isEmpty)
+        if (wide)
+          _WideToday(entries: today)
+        else if (today.isEmpty)
           const Padding(
             padding: EdgeInsets.symmetric(horizontal: 20),
             child: GlassCard(
@@ -73,6 +81,46 @@ class JournalTodaySection extends ConsumerWidget {
             ),
           ),
       ],
+    );
+  }
+}
+
+/// Today's entries two to a row, then a prompt row per journal type.
+class _WideToday extends StatelessWidget {
+  const _WideToday({required this.entries});
+
+  final List<JournalEntry> entries;
+
+  @override
+  Widget build(BuildContext context) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          if (entries.isNotEmpty) ...[
+            GridView.builder(
+              shrinkWrap: true,
+              physics: const NeverScrollableScrollPhysics(),
+              padding: EdgeInsets.zero,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                mainAxisExtent: JournalTodaySection._stripHeight,
+                mainAxisSpacing: Spacing.sm,
+                crossAxisSpacing: Spacing.sm,
+              ),
+              itemCount: entries.length,
+              itemBuilder: (_, index) =>
+                  JournalTodayCard(entry: entries[index]),
+            ),
+            const SizedBox(height: Spacing.sm),
+          ],
+          const GlassCard(
+            padding: EdgeInsets.zero,
+            child: JournalPromptRows(includeGratitude: true),
+          ),
+        ],
+      ),
     );
   }
 }

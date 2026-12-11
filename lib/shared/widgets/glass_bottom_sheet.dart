@@ -78,9 +78,14 @@ class GlassBottomSheet extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final mediaQuery = MediaQuery.of(context);
     final ownsInset = child is OwnsKeyboardInset;
-    final keyboardHeight = ownsInset ? 0.0 : mediaQuery.viewInsets.bottom;
+    // Only the aspects used, so e.g. a rotation-free keyboard frame doesn't
+    // rebuild a sheet that sizes itself around the keyboard.
+    final keyboardHeight = ownsInset
+        ? 0.0
+        : MediaQuery.viewInsetsOf(context).bottom;
+    final screenHeight = MediaQuery.sizeOf(context).height;
+    final topPadding = MediaQuery.paddingOf(context).top;
     return AnimatedPadding(
       duration: _keyboardAnimationDuration,
       curve: Curves.easeOut,
@@ -94,10 +99,7 @@ class GlassBottomSheet extends StatelessWidget {
           duration: _keyboardAnimationDuration,
           curve: Curves.easeOut,
           constraints: BoxConstraints(
-            maxHeight:
-                mediaQuery.size.height -
-                mediaQuery.padding.top -
-                keyboardHeight,
+            maxHeight: screenHeight - topPadding - keyboardHeight,
           ),
           child: Column(
             mainAxisSize: MainAxisSize.min,

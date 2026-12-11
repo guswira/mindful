@@ -24,6 +24,11 @@ abstract final class NavBarMetrics {
   /// starts under it.
   static const double topBarExtent = barHeight + 16;
 
+  /// Width of the navigation rail ([NavPlacement.rail]) — the same as
+  /// iPhone Duo's strip, whose layout it borrows. The shell pushes the tab
+  /// content over by this much.
+  static const double railWidth = 84;
+
   /// Inactive tab icons.
   static const Color inactiveIconColor = Color(0x47FFFFFF);
 }

@@ -159,11 +159,14 @@ class _AiActivityPill extends StatelessWidget {
             if (activity.isReady)
               Icon(Icons.auto_awesome_outlined, color: glass.aiAccent, size: 16)
             else
-              SizedBox.square(
-                dimension: 14,
-                child: CircularProgressIndicator(
-                  color: glass.aiAccent,
-                  strokeWidth: 2,
+              // Spins every frame — don't repaint the glass pill with it.
+              RepaintBoundary(
+                child: SizedBox.square(
+                  dimension: 14,
+                  child: CircularProgressIndicator(
+                    color: glass.aiAccent,
+                    strokeWidth: 2,
+                  ),
                 ),
               ),
             const SizedBox(width: 10),

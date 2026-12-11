@@ -11,6 +11,7 @@ import 'core/theme/glass_style_scope.dart';
 import 'core/theme/glass_style_controller.dart';
 import 'features/settings/presentation/custom_background_controller.dart';
 import 'shared/services/ai_activity.dart';
+import 'shared/web/viewport_segments.dart';
 import 'shared/widgets/ai_activity_indicator.dart';
 import 'shared/widgets/app_background_scope.dart';
 import 'shared/widgets/glass_scroll_behavior.dart';
@@ -48,24 +49,27 @@ class App extends ConsumerWidget {
       localeResolutionCallback: _resolveLocale,
       routerConfig: ref.watch(appRouterProvider),
       scrollBehavior: const GlassScrollBehavior(),
-      builder: (context, child) => GlassStyleScope(
-        style: glassStyle,
-        child: AppBackgroundScope(
-          imagePath: backgroundPath,
-          // Publishes iPhone Duo's vertical bar strip to the tab bar (see
-          // NavPlacement.verticalStrip); inert everywhere else.
-          child: lg.GlassNavigationShell(
-            // Glass menus portal to the root overlay, outside every route's
-            // Scaffold — this gives their text a Material ancestor.
-            child: Material(
-              type: MaterialType.transparency,
-              child: Consumer(
-                builder: (context, ref, router) => AiActivityOverlay(
-                  activities: ref.watch(aiActivityProvider),
-                  onDismiss: ref.read(aiActivityProvider.notifier).finish,
-                  child: router ?? const SizedBox.shrink(),
+      // Flutter web never reports a hinge; this reads it from the browser.
+      builder: (context, child) => WebDisplayFeatures(
+        child: GlassStyleScope(
+          style: glassStyle,
+          child: AppBackgroundScope(
+            imagePath: backgroundPath,
+            // Publishes iPhone Duo's vertical bar strip to the tab bar (see
+            // NavPlacement.verticalStrip); inert everywhere else.
+            child: lg.GlassNavigationShell(
+              // Glass menus portal to the root overlay, outside every route's
+              // Scaffold — this gives their text a Material ancestor.
+              child: Material(
+                type: MaterialType.transparency,
+                child: Consumer(
+                  builder: (context, ref, router) => AiActivityOverlay(
+                    activities: ref.watch(aiActivityProvider),
+                    onDismiss: ref.read(aiActivityProvider.notifier).finish,
+                    child: router ?? const SizedBox.shrink(),
+                  ),
+                  child: child,
                 ),
-                child: child,
               ),
             ),
           ),

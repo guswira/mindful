@@ -40,6 +40,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get commonViewAll => 'view all';
 
   @override
+  String get commonRefresh => 'Refresh';
+
+  @override
   String get commonToday => 'Today';
 
   @override
@@ -336,6 +339,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get widgetChooseHabits => 'Routines';
+
+  @override
+  String get widgetTodaySpending => 'Today\'s spending';
 
   @override
   String get widgetRoutineDone => 'Done';
@@ -713,6 +719,16 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get homeJournalReflectAction => 'Reflect';
+
+  @override
+  String get homeJournalGratitudeTitle => 'Gratitude journal';
+
+  @override
+  String get homeJournalGratitudeSubtitle =>
+      'Note something you\'re thankful for today.';
+
+  @override
+  String get homeJournalGratitudeAction => 'Write';
 
   @override
   String get homeTasksEmpty => 'What needs to be done today?';
@@ -1491,7 +1507,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String moneyAdvicePrompt(String data) {
-    return 'You are a friendly personal finance advisor. Below is a summary of the user\'s recorded spending and income.\n\n$data\n\nAnalyze where most of their spending comes from, and how they can save and optimize it.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on the overall picture,\n\"spendingInsights\": an array of 2 to 4 strings, each about one top spending category, with its amount and share of total spending,\n\"savingTips\": an array of 3 to 5 strings, each a concrete, actionable tip to save or optimize spending, specific to this data.';
+    return 'You are a friendly personal finance advisor. Below is a summary of the user\'s recorded spending and income.\n\n$data\n\nAnalyze where most of their spending comes from, and how they can save and optimize it. Bills (weekly, monthly or yearly) are planned fixed costs; everyday spending is the flexible part, so aim most saving tips at everyday spending and treat bills as things to review or renegotiate, not cut day to day. If budgets are listed, say how the spending compares to them, using the amount counted toward each budget. If a partner is linked, their shared spending counts toward the user\'s budgets too: account for it, and where it fits, give a tip about spending together; never blame the partner. Advice is for the user, so don\'t tell them how to handle the partner\'s private finances.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on the overall picture,\n\"spendingInsights\": an array of 2 to 4 strings, each about one top spending category, with its amount and share of total spending,\n\"savingTips\": an array of 3 to 5 strings, each a concrete, actionable tip to save or optimize spending, specific to this data.';
   }
 
   @override

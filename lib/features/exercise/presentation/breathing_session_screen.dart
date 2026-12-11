@@ -129,11 +129,15 @@ class _BreathingSessionScreenState extends ConsumerState<BreathingSessionScreen>
                           : BreathingCircle(controller: controller),
                     ),
                     if (controller != null) ...[
-                      SessionStatsRow(controller: controller),
+                      RepaintBoundary(
+                        child: SessionStatsRow(controller: controller),
+                      ),
                       const SizedBox(height: Spacing.md),
-                      SessionControls(
-                        controller: controller,
-                        onFinish: _finish,
+                      RepaintBoundary(
+                        child: SessionControls(
+                          controller: controller,
+                          onFinish: _finish,
+                        ),
                       ),
                     ],
                   ],

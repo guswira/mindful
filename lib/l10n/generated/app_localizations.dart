@@ -158,6 +158,12 @@ abstract class AppLocalizations {
   /// **'view all'**
   String get commonViewAll;
 
+  /// No description provided for @commonRefresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get commonRefresh;
+
   /// No description provided for @commonToday.
   ///
   /// In en, this message translates to:
@@ -703,6 +709,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Routines'**
   String get widgetChooseHabits;
+
+  /// No description provided for @widgetTodaySpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s spending'**
+  String get widgetTodaySpending;
 
   /// No description provided for @widgetRoutineDone.
   ///
@@ -1339,6 +1351,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Reflect'**
   String get homeJournalReflectAction;
+
+  /// No description provided for @homeJournalGratitudeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude journal'**
+  String get homeJournalGratitudeTitle;
+
+  /// No description provided for @homeJournalGratitudeSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Note something you\'re thankful for today.'**
+  String get homeJournalGratitudeSubtitle;
+
+  /// No description provided for @homeJournalGratitudeAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get homeJournalGratitudeAction;
 
   /// No description provided for @homeTasksEmpty.
   ///
@@ -2700,7 +2730,7 @@ abstract class AppLocalizations {
   /// Gemini prompt (not shown to the user). Written in the app language so Gemini replies in it. {data} is the user's money summary.
   ///
   /// In en, this message translates to:
-  /// **'You are a friendly personal finance advisor. Below is a summary of the user\'s recorded spending and income.\n\n{data}\n\nAnalyze where most of their spending comes from, and how they can save and optimize it.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on the overall picture,\n\"spendingInsights\": an array of 2 to 4 strings, each about one top spending category, with its amount and share of total spending,\n\"savingTips\": an array of 3 to 5 strings, each a concrete, actionable tip to save or optimize spending, specific to this data.'**
+  /// **'You are a friendly personal finance advisor. Below is a summary of the user\'s recorded spending and income.\n\n{data}\n\nAnalyze where most of their spending comes from, and how they can save and optimize it. Bills (weekly, monthly or yearly) are planned fixed costs; everyday spending is the flexible part, so aim most saving tips at everyday spending and treat bills as things to review or renegotiate, not cut day to day. If budgets are listed, say how the spending compares to them, using the amount counted toward each budget. If a partner is linked, their shared spending counts toward the user\'s budgets too: account for it, and where it fits, give a tip about spending together; never blame the partner. Advice is for the user, so don\'t tell them how to handle the partner\'s private finances.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on the overall picture,\n\"spendingInsights\": an array of 2 to 4 strings, each about one top spending category, with its amount and share of total spending,\n\"savingTips\": an array of 3 to 5 strings, each a concrete, actionable tip to save or optimize spending, specific to this data.'**
   String moneyAdvicePrompt(String data);
 
   /// No description provided for @notifMoneyAdviceProgressTitle.

@@ -1,5 +1,10 @@
-# Cloudflare Pages / Netlify. Hashed build output and assets can be cached
-# for long; the entry files must not be, so a deploy shows up on next load.
+# Cloudflare Pages / Netlify. The entry files must not be cached, so a
+# deploy shows up on the next load. Nothing in the build is content-hashed
+# (--web-content-hash refuses deferred imports, see router.dart), so assets
+# revalidate too: a cached AssetManifest/FontManifest or the per-build
+# tree-shaken MaterialIcons font could otherwise pair with a newer
+# main.dart.js for a day. Revalidation is a cheap 304 via ETag. The
+# renderer itself comes from gstatic, versioned by engine revision.
 /index.html
   Cache-Control: no-cache
 /flutter_bootstrap.js
@@ -11,6 +16,6 @@
 /manifest.json
   Cache-Control: no-cache
 /assets/*
-  Cache-Control: public, max-age=86400
+  Cache-Control: no-cache
 /canvaskit/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache

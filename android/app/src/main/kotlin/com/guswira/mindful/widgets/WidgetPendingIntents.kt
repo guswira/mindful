@@ -8,6 +8,12 @@ import com.guswira.mindful.MainActivity
 import es.antonborri.home_widget.HomeWidgetLaunchIntent
 
 /**
+ * Boolean extra on a [HabitWidgetService]/[TaskWidgetService] intent: draw
+ * the rows in white only ([MindfulMonoWidget]) instead of the accents.
+ */
+const val EXTRA_MONOCHROME = "monochrome"
+
+/**
  * A `PendingIntent` opening [MainActivity] with no `data` of its own —
  * used as the `PendingIntentTemplate` for a RemoteViewsService-backed
  * `ListView` (the habits/tasks lists on both [MindfulMediumWidget] and

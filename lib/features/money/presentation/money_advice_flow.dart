@@ -11,6 +11,7 @@ import '../../../shared/services/notification_service.dart';
 import '../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../ai/domain/food_scan_exception.dart';
 import '../../ai/presentation/food_scan_retry.dart';
+import '../data/money_partner_repository.dart';
 import '../data/money_repository.dart';
 import '../domain/money_advice.dart';
 import 'money_advice_sheet.dart';
@@ -26,6 +27,8 @@ bool _inFlight = false;
 /// Sends one [month]'s money entries (the Recap's month — up to today for
 /// the month in progress) to Gemini and offers the advice; without a
 /// [month], the Money tab's selected period ([moneyPeriodProvider]).
+/// While linked, the partner's shared spending in that range goes along,
+/// and so do the budgets that are set (see [buildMoneyAdviceSummary]).
 /// Offers the advice — the same
 /// non-blocking flow as the food scan's: the AI activity pill at the top of the
 /// screen shows it's running (and any retry), then "ready — tap to view";
@@ -76,10 +79,18 @@ Future<void> _run({
     );
     return;
   }
+  final partners = await container.read(moneyPartnerRepositoryProvider.future);
   final summary = buildMoneyAdviceSummary(
     entries,
     await repository.getCurrency(),
     range: range,
+    partnerEntries: partners.getPartner() == null
+        ? null
+        : partners.getEntries(range: range),
+    budgets: [
+      for (final budget in repository.getAllBudgetSettings())
+        if (budget.amount > 0) budget,
+    ],
   );
   if (!navigator.mounted) {
     return;

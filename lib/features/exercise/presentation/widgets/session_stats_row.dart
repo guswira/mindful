@@ -17,20 +17,20 @@ class SessionStatsRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    return ListenableBuilder(
-      listenable: controller,
-      builder: (context, _) {
-        final engine = controller.engine;
-        final bestHold = engine.bestHold;
+    final hasOpenEndedPhase = controller.engine.pattern.hasOpenEndedPhase;
+    return ValueListenableBuilder<SessionStats>(
+      valueListenable: controller.stats,
+      builder: (context, stats, _) {
+        final bestHold = stats.bestHold;
         return Row(
           children: [
             _Stat(
               label: l10n.breathingElapsed,
-              value: formatSessionClock(engine.elapsed),
+              value: formatSessionClock(stats.elapsed),
             ),
             const SizedBox(width: Spacing.sm),
-            _Stat(label: l10n.breathingCycles, value: '${engine.cycles}'),
-            if (engine.pattern.hasOpenEndedPhase) ...[
+            _Stat(label: l10n.breathingCycles, value: '${stats.cycles}'),
+            if (hasOpenEndedPhase) ...[
               const SizedBox(width: Spacing.sm),
               _Stat(
                 label: l10n.breathingBestHold,

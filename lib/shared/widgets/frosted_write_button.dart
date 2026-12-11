@@ -34,10 +34,15 @@ List<_WriteDirection> _slotsFor(int count) => switch (count) {
 /// items as a radial arc; releasing over one opens it. See SPEC.md
 /// Floating Island Nav Bar → Frosted.
 class FrostedWriteButton extends StatefulWidget {
-  const FrostedWriteButton({this.tabIndex, super.key});
+  const FrostedWriteButton({this.tabIndex, this.radialMenu = true, super.key});
 
   /// The current shell tab, or null for the full menu.
   final int? tabIndex;
+
+  /// Whether holding it fans the menu out in the radial arc. The arc opens
+  /// to the left and up, so the rail's button (top-left corner) does
+  /// without it — a tap still opens the menu.
+  final bool radialMenu;
 
   @override
   State<FrostedWriteButton> createState() => _FrostedWriteButtonState();
@@ -126,9 +131,11 @@ class _FrostedWriteButtonState extends State<FrostedWriteButton> {
               active: _dragDirection == direction,
             ),
         GestureDetector(
-          onLongPressStart: _handleLongPressStart,
-          onLongPressMoveUpdate: _handleLongPressMoveUpdate,
-          onLongPressEnd: _handleLongPressEnd,
+          onLongPressStart: widget.radialMenu ? _handleLongPressStart : null,
+          onLongPressMoveUpdate: widget.radialMenu
+              ? _handleLongPressMoveUpdate
+              : null,
+          onLongPressEnd: widget.radialMenu ? _handleLongPressEnd : null,
           child: AnimatedContainer(
             duration: const Duration(milliseconds: 250),
             width: 52,

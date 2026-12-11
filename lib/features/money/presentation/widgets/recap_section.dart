@@ -16,7 +16,10 @@ import 'money_month_recap.dart';
 /// months' recaps (each with its own AI advice). See SPEC.md Money Flow
 /// Feature Money Flow Tab, Recap Section.
 class RecapSection extends ConsumerWidget {
-  const RecapSection({super.key});
+  const RecapSection({this.initiallyExpanded = false, super.key});
+
+  /// Opens expanded — a two-column Money tab has room for it.
+  final bool initiallyExpanded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,6 +33,7 @@ class RecapSection extends ConsumerWidget {
       child: Theme(
         data: Theme.of(context).copyWith(dividerColor: Colors.transparent),
         child: ExpansionTile(
+          initiallyExpanded: initiallyExpanded,
           title: Text(
             context.l10n.moneyRecapTitle,
             style: TextStyle(

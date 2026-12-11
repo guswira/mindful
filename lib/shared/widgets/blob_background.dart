@@ -1,4 +1,4 @@
-import 'dart:ui';
+import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as lg;
@@ -9,7 +9,7 @@ import '../../core/theme/glass_style_scope.dart';
 import '../../core/theme/glass_theme.dart';
 import 'app_background_scope.dart';
 
-/// The 3-blob blurred background layer used behind content on every main
+/// The 3-blob soft-glow background layer used behind content on every main
 /// screen — the "wallpaper" the liquid glass cards and bars refract.
 ///
 /// With a custom photo set in Settings (via [AppBackgroundScope]) the photo
@@ -96,7 +96,7 @@ class _CustomPhoto extends StatelessWidget {
         fit: StackFit.expand,
         children: [
           Image(
-            image: backgroundImageProvider(path),
+            image: _screenSized(context, backgroundImageProvider(path)),
             fit: BoxFit.cover,
             gaplessPlayback: true,
             // The file can vanish (cleared app data, restored backup) —
@@ -113,35 +113,73 @@ class _CustomPhoto extends StatelessWidget {
   }
 }
 
+/// Decodes the photo at about screen size instead of its full resolution
+/// (a 12 MP photo is ~48 MB decoded). It sits under a 55% scrim and glass,
+/// so more than 2x pixels per point isn't visible.
+ImageProvider _screenSized(BuildContext context, ImageProvider image) {
+  final size = MediaQuery.sizeOf(context);
+  final scale = math.min(MediaQuery.devicePixelRatioOf(context), 2.0);
+  // Both sides set to the screen's longer side with `fit`: the photo keeps
+  // its aspect ratio and is never decoded bigger than it'd be shown.
+  final side = (math.max(size.width, size.height) * scale).round();
+  return ResizeImage(
+    image,
+    width: side,
+    height: side,
+    policy: ResizeImagePolicy.fit,
+    allowUpscaling: false,
+  );
+}
+
 class _Blobs extends StatelessWidget {
   const _Blobs();
 
   @override
   Widget build(BuildContext context) {
-    return const Stack(
-      children: [
-        Positioned(
-          top: -40,
-          right: -30,
-          child: _Blob(size: 200, color: Color(0xFF14E6AA), opacity: 0.18),
-        ),
-        Positioned(
-          bottom: 200,
-          left: -40,
-          child: _Blob(size: 160, color: Color(0xFF378ADD), opacity: 0.18),
-        ),
-        Positioned(
-          top: 280,
-          right: 20,
-          child: _Blob(size: 120, color: Color(0xFF9E9E9E), opacity: 0.12),
-        ),
-      ],
+    // Its own layer: scrolling content above never re-records the blobs.
+    return const RepaintBoundary(
+      child: Stack(
+        children: [
+          Positioned(
+            top: -40 - _Blob.spread,
+            right: -30 - _Blob.spread,
+            child: _Blob(size: 200, color: Color(0xFF14E6AA), opacity: 0.18),
+          ),
+          Positioned(
+            bottom: 200 - _Blob.spread,
+            left: -40 - _Blob.spread,
+            child: _Blob(size: 160, color: Color(0xFF378ADD), opacity: 0.18),
+          ),
+          Positioned(
+            top: 280 - _Blob.spread,
+            right: 20 - _Blob.spread,
+            child: _Blob(size: 120, color: Color(0xFF9E9E9E), opacity: 0.12),
+          ),
+        ],
+      ),
     );
   }
 }
 
+/// A [size] circle blurred by [blurSigma] — drawn as a radial gradient with
+/// the blurred disc's falloff instead of a live `ImageFilter.blur`. Impeller
+/// has no raster cache, so three sigma-60 blurs used to run on every frame
+/// of every screen (each scroll frame included); a gradient is one draw.
 class _Blob extends StatelessWidget {
   const _Blob({required this.size, required this.color, required this.opacity});
+
+  /// The blur the gradient reproduces.
+  static const double blurSigma = 60;
+
+  /// How far the blur reaches past the circle's edge (3 sigma — beyond
+  /// that it's < 1% of the peak).
+  static const double spread = 3 * blurSigma;
+
+  /// A disc of radius r blurred by sigma, sampled at [_stops] of r + 3
+  /// sigma and normalized to its center. Nearly the same for every radius
+  /// here (60–100), so one curve serves all three blobs.
+  static const List<double> _falloff = [1, .88, .59, .29, .10, .027, .004, 0];
+  static const List<double> _stops = [0, .15, .3, .45, .6, .75, .9, 1];
 
   final double size;
   final Color color;
@@ -149,14 +187,22 @@ class _Blob extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return ImageFiltered(
-      imageFilter: ImageFilter.blur(sigmaX: 60, sigmaY: 60),
-      child: Container(
-        width: size,
-        height: size,
+    final radius = size / 2;
+    // Center of a blurred disc: 1 - e^(-r²/2σ²) of the original color.
+    final peak =
+        opacity *
+        (1 - math.exp(-radius * radius / (2 * blurSigma * blurSigma)));
+    final extent = size + 2 * spread;
+    return SizedBox.square(
+      dimension: extent,
+      child: DecoratedBox(
         decoration: BoxDecoration(
-          color: color.withValues(alpha: opacity),
-          shape: BoxShape.circle,
+          gradient: RadialGradient(
+            colors: [
+              for (final f in _falloff) color.withValues(alpha: peak * f),
+            ],
+            stops: _stops,
+          ),
         ),
       ),
     );

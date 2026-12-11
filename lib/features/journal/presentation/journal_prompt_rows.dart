@@ -6,13 +6,18 @@ import '../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../shared/widgets/tinted_pill.dart';
 import '../domain/journal_entry.dart';
 import 'add_journal_sheet.dart';
+import 'journal_labels.dart';
 
-/// "Write today's plan" and "Review today" rows, each opening the quick
-/// journal sheet on the matching [JournalType]. Meant to sit inside a
-/// GlassCard — shared by home's Mindfulness card and the Mindfulness tab's
-/// empty "today" state.
+/// "Write today's plan" and "Review today" rows (+ "Gratitude journal"
+/// with [includeGratitude]), each opening the quick journal sheet on the
+/// matching [JournalType]. Meant to sit inside a GlassCard — shared by
+/// home's Mindfulness card and the Mindfulness tab's "today" section.
 class JournalPromptRows extends StatelessWidget {
-  const JournalPromptRows({super.key});
+  const JournalPromptRows({this.includeGratitude = false, super.key});
+
+  /// Adds the third journal type, so every type has the same kind of row —
+  /// the two-column Mindfulness tab, which has room for it.
+  final bool includeGratitude;
 
   void _openAddJournalSheet(BuildContext context, JournalType type) =>
       showGlassBottomSheet(
@@ -45,6 +50,18 @@ class JournalPromptRows extends StatelessWidget {
           pillColor: glass.taskAccent,
           onTap: () => _openAddJournalSheet(context, JournalType.review),
         ),
+        if (includeGratitude) ...[
+          const PromptRowDivider(),
+          PromptRow(
+            icon: journalTypeIcon(JournalType.gratitude),
+            iconColor: glass.exerciseAccent,
+            title: l10n.homeJournalGratitudeTitle,
+            subtitle: l10n.homeJournalGratitudeSubtitle,
+            pillLabel: l10n.homeJournalGratitudeAction,
+            pillColor: glass.exerciseAccent,
+            onTap: () => _openAddJournalSheet(context, JournalType.gratitude),
+          ),
+        ],
       ],
     );
   }

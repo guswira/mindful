@@ -96,6 +96,12 @@ void main() {
       expect(find.text('Renew passport'), findsOneWidget);
       expect(find.text('No date'), findsOneWidget);
       expect(find.text('Read a book'), findsOneWidget);
+      // The list builds lazily, so scroll the Completed card into view.
+      await tester.scrollUntilVisible(
+        find.text('Completed (1)'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('Completed (1)'), findsOneWidget);
       expect(find.text('Old task'), findsNothing);
     },

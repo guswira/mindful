@@ -1,102 +1,102 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/constants/spacing.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
-import '../../domain/entry_type.dart';
-import '../../domain/money_entry.dart';
+import '../../domain/money_list_items.dart';
 import '../../domain/money_partner.dart';
 import 'entry_card.dart';
+import 'money_list_formats.dart';
 
-/// [entries] grouped by day under a header with the day's totals, newest
-/// first. Entries whose owner is [partner] are drawn as theirs.
-class GroupedEntries extends StatelessWidget {
-  const GroupedEntries({required this.entries, this.partner, super.key});
+/// [items] (day headers + entries, see buildMoneyListItems) as a lazy
+/// sliver — only the rows on screen are built, since every entry is a
+/// glass card. Entries whose owner is [partner] are drawn as theirs.
+class SliverGroupedEntries extends StatelessWidget {
+  const SliverGroupedEntries({required this.items, this.partner, super.key});
 
-  final List<MoneyEntry> entries;
+  final List<MoneyListItem> items;
 
   /// The linked partner, if any.
   final MoneyPartner? partner;
 
   @override
   Widget build(BuildContext context) {
-    if (entries.isEmpty) {
-      final glass = Theme.of(context).extension<GlassTheme>()!;
-      return Padding(
-        padding: const EdgeInsets.symmetric(vertical: Spacing.lg),
-        child: Center(
-          child: Text(
-            context.l10n.moneyNoEntriesInPeriod,
-            style: TextStyle(color: glass.textMuted),
-          ),
-        ),
-      );
+    if (items.isEmpty) {
+      return const SliverToBoxAdapter(child: _NoEntries());
     }
-
-    final l10n = context.l10n;
-    final groups = <String, List<MoneyEntry>>{};
-    for (final entry in entries) {
-      groups.putIfAbsent(_groupLabel(l10n, entry.date), () => []).add(entry);
-    }
-
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final group in groups.entries) ...[
-          _DateGroupHeader(label: group.key, entries: group.value),
-          const SizedBox(height: Spacing.xs),
-          for (final entry in group.value) ...[
-            EntryCard(
-              entry: entry,
-              owner: entry.userId == partner?.id ? partner : null,
-              partnerLinked: partner != null,
-            ),
-            const SizedBox(height: Spacing.sm),
-          ],
-          const SizedBox(height: Spacing.xs),
-        ],
-      ],
-    );
+    return SliverList.builder(itemCount: items.length, itemBuilder: _row);
   }
 
-  static String _groupLabel(AppLocalizations l10n, DateTime date) {
-    final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final day = DateTime(date.year, date.month, date.day);
-    if (day == today) {
-      return l10n.commonToday;
-    }
-    if (day == today.subtract(const Duration(days: 1))) {
-      return l10n.commonYesterday;
-    }
-    return DateFormat('EEE, MMM d').format(day);
+  Widget _row(BuildContext context, int index) => switch (items[index]) {
+    final MoneyDayHeaderItem header => Padding(
+      // Inset by the cards' padding, so the day's total lines up with
+      // the entry amounts under it.
+      padding: const EdgeInsets.fromLTRB(Spacing.md, 0, Spacing.md, Spacing.xs),
+      child: _DateGroupHeader(header: header),
+    ),
+    MoneyEntryItem(:final entry, :final lastOfDay) => Padding(
+      padding: EdgeInsets.only(
+        bottom: lastOfDay ? Spacing.sm + Spacing.xs : Spacing.sm,
+      ),
+      child: EntryCard(
+        entry: entry,
+        owner: entry.userId == partner?.id ? partner : null,
+        partnerLinked: partner != null,
+      ),
+    ),
+  };
+}
+
+/// "Nothing in this period" under the pills.
+class _NoEntries extends StatelessWidget {
+  const _NoEntries();
+
+  @override
+  Widget build(BuildContext context) {
+    final glass = Theme.of(context).extension<GlassTheme>()!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: Spacing.lg),
+      child: Center(
+        child: Text(
+          context.l10n.moneyNoEntriesInPeriod,
+          style: TextStyle(color: glass.textMuted),
+        ),
+      ),
+    );
   }
 }
 
 /// The day's label, with what was spent (and earned, if anything) that
 /// day on the right — every entry, bills included.
 class _DateGroupHeader extends StatelessWidget {
-  const _DateGroupHeader({required this.label, required this.entries});
+  const _DateGroupHeader({required this.header});
 
-  final String label;
-  final List<MoneyEntry> entries;
+  final MoneyDayHeaderItem header;
 
-  double _total(EntryType type) => entries
-      .where((entry) => entry.type == type)
-      .fold(0, (sum, entry) => sum + entry.amount);
+  /// "Today" / "Yesterday" / "Mon, Oct 26" — read at build time, so the
+  /// labels follow midnight.
+  static String _label(AppLocalizations l10n, DateTime day) {
+    final now = DateTime.now();
+    final today = DateTime(now.year, now.month, now.day);
+    if (day == today) {
+      return l10n.commonToday;
+    }
+    if (day == today.subtract(const Duration(days: 1))) {
+      return l10n.commonYesterday;
+    }
+    return MoneyListFormats.current.dayHeader.format(day);
+  }
 
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
-    final format = NumberFormat('#,##0.00');
-    final spent = _total(EntryType.spending);
-    final earned = _total(EntryType.income);
+    final format = MoneyListFormats.current.amount;
+    final MoneyDayHeaderItem(:spent, :earned) = header;
     return Row(
       children: [
         Expanded(
           child: Text(
-            label,
+            _label(context.l10n, header.day),
             style: TextStyle(color: glass.textHint, fontSize: 12),
           ),
         ),

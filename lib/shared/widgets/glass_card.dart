@@ -42,7 +42,7 @@ class GlassCard extends StatelessWidget {
     return Padding(
       padding: margin,
       child: switch (GlassStyleScope.of(context)) {
-        GlassStyle.liquid => lg.GlassCard(
+        GlassStyle.liquid => lg.GlassContainer.card(
           padding: padding,
           shape: lg.LiquidRoundedSuperellipse(borderRadius: borderRadius),
           settings: strong

@@ -20,8 +20,9 @@ import 'routine_pill.dart';
 
 /// The Tasks & Routines tab's routines section: a label plus [items]'
 /// active habits as glass rows, each with its action pills. Not scrollable
-/// itself — it's one section of the tab's list. See SPEC.md Tasks &
-/// Routines.
+/// itself — it's one sliver of the tab's list. The rows share one glass
+/// card (splitting it per row would change the liquid glass rim), so
+/// they're built together. See SPEC.md Tasks & Routines.
 class RoutineSection extends StatelessWidget {
   const RoutineSection({required this.items, super.key});
 

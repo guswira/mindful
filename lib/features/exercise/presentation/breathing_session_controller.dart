@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 
@@ -22,6 +23,14 @@ class BreathRipple {
   final bool strong;
 }
 
+/// The figures under the breathing circle, at whole-second resolution so
+/// they only change (and notify) when the displayed text would.
+typedef SessionStats = ({int cycles, Duration elapsed, Duration? bestHold});
+
+/// What the session controls depend on: the lifecycle [status] and whether
+/// the current step is an open-ended hold (Pause becomes Release).
+typedef SessionControlsState = ({SessionStatus status, bool openEndedHold});
+
 /// What a session achieved, handed back by [BreathingSessionController.finish].
 class BreathingSessionResult {
   const BreathingSessionResult({
@@ -42,7 +51,9 @@ class BreathingSessionResult {
 /// ambience, and keeps the screen awake.
 ///
 /// Notifies every frame while running — listen with a narrow
-/// [ListenableBuilder] rather than rebuilding the whole screen.
+/// [ListenableBuilder] rather than rebuilding the whole screen. Widgets
+/// that only show whole seconds or the session state listen to [stats] /
+/// [controlsState] instead, which notify only when their value changes.
 class BreathingSessionController extends ChangeNotifier {
   BreathingSessionController({
     required TickerProvider vsync,
@@ -73,7 +84,20 @@ class BreathingSessionController extends ChangeNotifier {
   DateTime? _startedAt;
   final List<BreathRipple> _ripples = [];
 
+  late final ValueNotifier<SessionStats> _stats = ValueNotifier(
+    _currentStats(),
+  );
+  late final ValueNotifier<SessionControlsState> _controlsState = ValueNotifier(
+    _currentControlsState(),
+  );
+
   SessionStatus get status => _status;
+
+  /// Elapsed time, cycles and best hold — notifies at most once a second.
+  ValueListenable<SessionStats> get stats => _stats;
+
+  /// Status + open-ended-hold flag — notifies only when either changes.
+  ValueListenable<SessionControlsState> get controlsState => _controlsState;
 
   /// Ripples still visible at the current session time, oldest first.
   List<BreathRipple> get ripples => List.unmodifiable(_ripples);
@@ -97,7 +121,7 @@ class BreathingSessionController extends ChangeNotifier {
     unawaited(voice.stop());
     unawaited(ambience.pause());
     unawaited(keepScreenOn.set(enabled: false));
-    notifyListeners();
+    _notify();
   }
 
   void resume() {
@@ -111,7 +135,7 @@ class BreathingSessionController extends ChangeNotifier {
   void release() {
     if (_status == SessionStatus.running && engine.release()) {
       _announce(strong: engine.phaseIndex == 0);
-      notifyListeners();
+      _notify();
     }
   }
 
@@ -139,7 +163,7 @@ class BreathingSessionController extends ChangeNotifier {
     final startedAt = _startedAt;
     _stopAll();
     _status = SessionStatus.idle;
-    notifyListeners();
+    _notify();
     if (startedAt == null) {
       return null;
     }
@@ -159,7 +183,7 @@ class BreathingSessionController extends ChangeNotifier {
       ambience.play(_preferences.ambience, _preferences.ambienceVolume),
     );
     unawaited(keepScreenOn.set(enabled: true));
-    notifyListeners();
+    _notify();
   }
 
   void _onTick(Duration tickerElapsed) {
@@ -172,8 +196,26 @@ class BreathingSessionController extends ChangeNotifier {
     _ripples.removeWhere(
       (ripple) => engine.elapsed - ripple.at > rippleLifetime,
     );
+    _notify();
+  }
+
+  void _notify() {
+    _stats.value = _currentStats();
+    _controlsState.value = _currentControlsState();
     notifyListeners();
   }
+
+  SessionStats _currentStats() {
+    final bestHold = engine.bestHold;
+    return (
+      cycles: engine.cycles,
+      elapsed: Duration(seconds: engine.elapsed.inSeconds),
+      bestHold: bestHold == null ? null : Duration(seconds: bestHold.inSeconds),
+    );
+  }
+
+  SessionControlsState _currentControlsState() =>
+      (status: _status, openEndedHold: engine.phase.isOpenEnded);
 
   void _announce({required bool strong}) {
     _ripples.add(BreathRipple(at: engine.elapsed, strong: strong));
@@ -199,6 +241,8 @@ class BreathingSessionController extends ChangeNotifier {
   void dispose() {
     _stopAll();
     _ticker.dispose();
+    _stats.dispose();
+    _controlsState.dispose();
     super.dispose();
   }
 }

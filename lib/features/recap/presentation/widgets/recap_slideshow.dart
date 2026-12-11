@@ -154,10 +154,13 @@ class _TopBar extends StatelessWidget {
     return Row(
       children: [
         Expanded(
-          child: RecapProgressBars(
-            count: count,
-            current: current,
-            progress: progress,
+          // Animates every frame — keep its repaints off the slides.
+          child: RepaintBoundary(
+            child: RecapProgressBars(
+              count: count,
+              current: current,
+              progress: progress,
+            ),
           ),
         ),
         IconButton(

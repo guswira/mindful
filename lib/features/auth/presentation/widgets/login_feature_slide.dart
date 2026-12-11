@@ -46,52 +46,62 @@ class LoginFeatureSlide extends StatelessWidget {
 
   double get _distance => offset.abs().clamp(0.0, 1.0);
 
+  /// Fades off-center slides. Applied to the text colors directly (glyphs
+  /// never overlap, so it looks the same) and with an [Opacity] only
+  /// around the badge, so a swipe doesn't composite a layer for the whole
+  /// slide — and none at all once the slide is centered.
+  double get _opacity => 1 - _distance * 0.8;
+
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
-    return Opacity(
-      opacity: 1 - _distance * 0.8,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Transform.translate(
-              offset: Offset(offset * 80, 0),
-              child: Transform.scale(
-                scale: 1 - _distance * 0.3,
-                child: _AnimatedBadge(feature: feature, idle: idle),
-              ),
-            ),
-            const SizedBox(height: 40),
-            Transform.translate(
-              offset: Offset(offset * 40, 0),
-              child: Text(
-                feature.title,
-                textAlign: TextAlign.center,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                  letterSpacing: -0.5,
-                  color: Colors.white,
+    final opacity = _opacity;
+    final bodyColor = glass.textSecondary;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: Spacing.lg),
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Transform.translate(
+            offset: Offset(offset * 80, 0),
+            child: Transform.scale(
+              scale: 1 - _distance * 0.3,
+              child: Opacity(
+                opacity: opacity,
+                child: RepaintBoundary(
+                  child: _AnimatedBadge(feature: feature, idle: idle),
                 ),
               ),
             ),
-            const SizedBox(height: Spacing.sm),
-            Transform.translate(
-              offset: Offset(offset * 20, 0),
-              child: Text(
-                feature.body,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.5,
-                  color: glass.textSecondary,
-                ),
+          ),
+          const SizedBox(height: 40),
+          Transform.translate(
+            offset: Offset(offset * 40, 0),
+            child: Text(
+              feature.title,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.bold,
+                letterSpacing: -0.5,
+                color: Colors.white.withValues(alpha: opacity),
               ),
             ),
-          ],
-        ),
+          ),
+          const SizedBox(height: Spacing.sm),
+          Transform.translate(
+            offset: Offset(offset * 20, 0),
+            child: Text(
+              feature.body,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 14,
+                height: 1.5,
+                color: bodyColor.withValues(alpha: bodyColor.a * opacity),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -121,7 +131,9 @@ class _AnimatedBadge extends StatelessWidget {
               begin: 1,
               end: 1.06,
             ).animate(CurvedAnimation(parent: idle, curve: Curves.easeInOut)),
-            child: _Badge(feature: feature),
+            // The badge's 40px shadow blur is static — cache it instead of
+            // redrawing it on every idle frame of the orbit.
+            child: RepaintBoundary(child: _Badge(feature: feature)),
           ),
         ),
       ),

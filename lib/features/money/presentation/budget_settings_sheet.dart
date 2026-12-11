@@ -4,6 +4,7 @@ import 'package:uuid/uuid.dart';
 
 import '../../../core/constants/spacing.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../shared/services/widget_service.dart';
 import '../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../shared/widgets/sheet_header.dart';
 import '../../auth/domain/auth_state.dart';
@@ -130,6 +131,9 @@ class _BudgetSettingsSheetState extends ConsumerState<BudgetSettingsSheet> {
     final repository = await ref.read(moneyRepositoryProvider.future);
     await repository.setCurrency(_currency);
     await repository.saveBudgetSettings(settings);
+    await refreshWidgetsBestEffort(
+      () => ref.read(widgetServiceProvider.future),
+    );
     ref.invalidate(budgetsProvider);
     ref.invalidate(budgetCurrencyProvider);
     ref.invalidate(remainingBudgetProvider);

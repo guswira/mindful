@@ -123,6 +123,9 @@ Future<void> main() async {
       // Benchmarks the device and steps glass quality down on slow or
       // throttling hardware (budget Android) instead of dropping frames.
       adaptiveQuality: true,
+      // 1.17 made the iOS 27 platters the default; the app's presets
+      // (LiquidGlassPresets) were tuned on the classic look, so keep it.
+      theme: const lg.GlassThemeData.classic(),
       child: UncontrolledProviderScope(
         container: container,
         child: const App(),

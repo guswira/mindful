@@ -15,74 +15,65 @@ import 'add_task_sheet.dart';
 import 'open_task_detail.dart';
 import 'task_complete_checkbox.dart';
 import 'task_due_date_chip.dart';
+import 'task_groups.dart';
 import 'task_tab.dart';
 
-/// A task's group, in display order.
-enum _TaskGroup { today, upcoming, noDate }
+/// The Tasks & Routines tab's task sections as slivers: [groups] in glass
+/// cards — Today, Upcoming, No date, and a collapsed Completed card. Each
+/// group (label + card) is built lazily as it scrolls into view; a group's
+/// rows share one card, so they're built with it. See SPEC.md Tasks &
+/// Routines.
+class TaskSlivers extends StatelessWidget {
+  const TaskSlivers({required this.groups, super.key});
 
-_TaskGroup _groupOf(Task task, DateTime today) {
-  final dueDate = task.dueDate;
-  if (dueDate == null) {
-    return _TaskGroup.noDate;
-  }
-  final due = DateTime(dueDate.year, dueDate.month, dueDate.day);
-  return due.isAfter(today) ? _TaskGroup.upcoming : _TaskGroup.today;
-}
+  final TaskGroups groups;
 
-/// [tasks] split into the open groups (in display order, empty ones
-/// dropped) and the completed ones.
-({Map<_TaskGroup, List<Task>> open, List<Task> completed}) _groupTasks(
-  List<Task> tasks,
-) {
-  final now = DateTime.now();
-  final today = DateTime(now.year, now.month, now.day);
-  final completed = <Task>[];
-  final open = {for (final group in _TaskGroup.values) group: <Task>[]};
-  for (final task in tasks) {
-    if (task.isCompleted) {
-      completed.add(task);
-    } else {
-      open[_groupOf(task, today)]!.add(task);
+  @override
+  Widget build(BuildContext context) {
+    if (groups.isEmpty) {
+      return const SliverToBoxAdapter(child: _EmptyTasks());
     }
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverList.builder(
+          itemCount: groups.open.length,
+          itemBuilder: (context, index) =>
+              _TaskGroupBlock(entry: groups.open[index]),
+        ),
+        // Its own sliver, outside the lazy list, so its expanded state
+        // survives scrolling it out of view.
+        if (groups.completed.isNotEmpty)
+          SliverToBoxAdapter(child: _CompletedSection(tasks: groups.completed)),
+      ],
+    );
   }
-  open.removeWhere((_, groupTasks) => groupTasks.isEmpty);
-  return (open: open, completed: completed);
 }
 
-/// The Tasks & Routines tab's task sections: [tasks] grouped into glass
-/// cards — Today, Upcoming, No date, and a collapsed Completed section. Not
-/// scrollable itself — it's one part of the tab's list. See SPEC.md Tasks
-/// & Routines.
-class TaskSections extends StatelessWidget {
-  const TaskSections({required this.tasks, super.key});
+/// One open group: its label, then its tasks in one glass card.
+class _TaskGroupBlock extends StatelessWidget {
+  const _TaskGroupBlock({required this.entry});
 
-  final List<Task> tasks;
+  final TaskGroupEntry entry;
 
-  static String _groupLabel(AppLocalizations l10n, _TaskGroup group) =>
+  static String _label(AppLocalizations l10n, TaskGroup group) =>
       switch (group) {
-        _TaskGroup.today => l10n.commonToday,
-        _TaskGroup.upcoming => l10n.taskGroupUpcoming,
-        _TaskGroup.noDate => l10n.taskGroupNoDate,
+        TaskGroup.today => l10n.commonToday,
+        TaskGroup.upcoming => l10n.taskGroupUpcoming,
+        TaskGroup.noDate => l10n.taskGroupNoDate,
       };
 
   @override
   Widget build(BuildContext context) {
-    if (tasks.isEmpty) {
-      return const _EmptyTasks();
-    }
-
-    final (:open, :completed) = _groupTasks(tasks);
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        for (final MapEntry(key: group, value: groupTasks) in open.entries) ...[
-          GroupLabel(_groupLabel(context.l10n, group)),
+    return Padding(
+      padding: const EdgeInsets.only(bottom: Spacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          GroupLabel(_label(context.l10n, entry.group)),
           const SizedBox(height: Spacing.sm),
-          _TaskGroupCard(tasks: groupTasks),
-          const SizedBox(height: Spacing.lg),
+          _TaskGroupCard(tasks: entry.tasks),
         ],
-        if (completed.isNotEmpty) _CompletedSection(tasks: completed),
-      ],
+      ),
     );
   }
 }

@@ -20,4 +20,12 @@
     <color name="widget_task_accent">#60A5FA</color>
     <color name="widget_pencil_bg">#1AFFFFFF</color>
     <color name="widget_pencil_border">#26FFFFFF</color>
+    <!-- Black and white widgets (MindfulMonoWidget, MindfulBudgetWidget):
+         white only, straight on the wallpaper — no feature accents, unlike
+         the two above. -->
+    <color name="widget_mono_track">#26FFFFFF</color>        <!-- white, 15% -->
+    <color name="widget_mono_fill">#FFFFFF</color>
+    <color name="widget_mono_button_bg">#1FFFFFFF</color>    <!-- white, 12% -->
+    <color name="widget_mono_button_border">#40FFFFFF</color> <!-- white, 25% -->
+    <color name="widget_mono_text_secondary">#A6FFFFFF</color> <!-- white, 65% -->
 </resources>

@@ -91,6 +91,27 @@
             <meta-data android:name="android.appwidget.provider"
                 android:resource="@xml/mindful_medium_widget_info"/>
         </receiver>
+        <!-- Black and white routines + todo widget (4x5), Todo stacked over
+             Routines. -->
+        <receiver android:name=".widgets.MindfulMonoWidget"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/mindful_mono_widget_info"/>
+        </receiver>
+        <!-- Full-width (4x1) today's spending widget: spent today + Add
+             spending. -->
+        <receiver android:name=".widgets.MindfulBudgetWidget"
+            android:label="Today's spending"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE"/>
+            </intent-filter>
+            <meta-data android:name="android.appwidget.provider"
+                android:resource="@xml/mindful_budget_widget_info"/>
+        </receiver>
         <service android:name=".widgets.HabitWidgetService"
             android:exported="false"
             android:permission="android.permission.BIND_REMOTEVIEWS"/>

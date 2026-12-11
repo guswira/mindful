@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 import 'package:liquid_glass_widgets/liquid_glass_widgets.dart' as lg;
 
@@ -112,6 +114,50 @@ class StripNavBar extends StatelessWidget {
       left: onRight ? null : fromScreenEdge,
       right: onRight ? fromScreenEdge : null,
       child: WriteButton(tabIndex: currentIndex, size: extent),
+    );
+  }
+}
+
+/// A navigation rail on the leading edge — [NavPlacement.rail]: Android
+/// tablets and desktop-size Mac / browser windows.
+///
+/// The package's tab bar only stacks vertically inside iPhone Duo's strip,
+/// so this publishes a strip of its own ([lg.GlassVerticalBar]) and draws
+/// the same [StripNavBar] in it: the write button at the top, the tab
+/// capsule centered on the screen's height. The shell pushes the content
+/// over by [NavBarMetrics.railWidth].
+class RailNavBar extends StatelessWidget {
+  const RailNavBar({
+    required this.currentIndex,
+    required this.onTabChanged,
+    super.key,
+  });
+
+  final int currentIndex;
+  final ValueChanged<int> onTabChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    final media = MediaQuery.of(context);
+    const margin = lg.GlassVerticalBarMetrics.edgeMargin;
+    final capsule =
+        navTabSpecs(context).length * lg.GlassVerticalBarMetrics.itemExtent;
+    return lg.GlassVerticalBar(
+      data: lg.GlassVerticalBarData(
+        edge: lg.GlassVerticalBarEdge.leading,
+        width: NavBarMetrics.railWidth,
+        top: media.padding.top + margin,
+        // Centered, or as low as the screen lets it go when it is short.
+        bottom: math.max(
+          media.padding.bottom + margin,
+          (media.size.height - capsule) / 2,
+        ),
+        systemInset: false,
+      ),
+      child: StripNavBar(
+        currentIndex: currentIndex,
+        onTabChanged: onTabChanged,
+      ),
     );
   }
 }

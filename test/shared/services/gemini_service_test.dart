@@ -163,6 +163,22 @@ void main() {
     expect((primaryCalls, fallbackCalls, lastCalls), (1, 1, 1));
   });
 
+  test('a retired model (Google\'s real 404 wording) moves on', () async {
+    final gemini = service(
+      primary: () => _error(
+        404,
+        'This model models/main is no longer available to new users. '
+        'Please update your code to use models/backup.',
+      ),
+      fallback: () => _reply(_advice),
+    );
+
+    final advice = await gemini.adviseOnMoney('data');
+
+    expect(advice.summary, 'Mostly food.');
+    expect(fallbackCalls, 1);
+  });
+
   test('any other error stops without trying the next model', () async {
     final gemini = service(
       primary: () => _error(400, 'INVALID_ARGUMENT: bad request'),

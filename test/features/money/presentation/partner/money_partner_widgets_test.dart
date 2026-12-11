@@ -93,7 +93,9 @@ void main() {
     ],
     child: MaterialApp(
       theme: AppTheme.dark,
-      home: Scaffold(body: SingleChildScrollView(child: child)),
+      home: Scaffold(
+        body: child is ScrollView ? child : SingleChildScrollView(child: child),
+      ),
     ),
   );
 
@@ -160,25 +162,27 @@ void main() {
         partner: testPartner,
         entries: [partnerEntry('theirs', 25, today)],
       );
-      await tester.pumpWidget(build(const EntryList(), partners));
+      await tester.pumpWidget(
+        build(const CustomScrollView(slivers: [EntryList()]), partners),
+      );
       await tester.pumpAndSettle();
 
       expect(find.text('Together'), findsOneWidget);
-      expect(find.text('-10.00'), findsOneWidget);
-      expect(find.text('-25.00'), findsOneWidget);
+      expect(find.text('-10'), findsOneWidget);
+      expect(find.text('-25'), findsOneWidget);
       // The day header totals both.
-      expect(find.text('-35.00'), findsOneWidget);
+      expect(find.text('-35'), findsOneWidget);
       // The partner's entry names them; their initial badges the icon.
       expect(find.textContaining('Ayu'), findsWidgets);
 
       await tester.tap(find.text('You'));
       await tester.pumpAndSettle();
-      expect(find.text('-25.00'), findsNothing);
+      expect(find.text('-25'), findsNothing);
 
       await tester.tap(find.text('Ayu'));
       await tester.pumpAndSettle();
-      expect(find.text('-10.00'), findsNothing);
-      expect(find.text('-25.00'), findsWidgets);
+      expect(find.text('-10'), findsNothing);
+      expect(find.text('-25'), findsWidgets);
     });
 
     testWidgets('not linked: no scope pills', (tester) async {
@@ -186,7 +190,10 @@ void main() {
         () => entriesBox.values,
       ).thenReturn([partnerEntry('mine', 10, today, userId: 'u1').toJson()]);
       await tester.pumpWidget(
-        build(const EntryList(), _FakePartnerRepository()),
+        build(
+          const CustomScrollView(slivers: [EntryList()]),
+          _FakePartnerRepository(),
+        ),
       );
       await tester.pumpAndSettle();
       expect(find.text('Together'), findsNothing);
@@ -205,9 +212,9 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('With Ayu · this month'), findsOneWidget);
-    expect(find.text('100.00'), findsOneWidget);
-    expect(find.text('50.00'), findsOneWidget);
-    expect(find.text('150.00'), findsOneWidget);
+    expect(find.text('100'), findsOneWidget);
+    expect(find.text('50'), findsOneWidget);
+    expect(find.text('150'), findsOneWidget);
   });
 
   group('LinkScanView (typed code, no camera off phones)', () {

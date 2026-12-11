@@ -17,10 +17,14 @@ import 'budget_progress_tile.dart';
 /// with a single gear to open the settings and a link to set the periods
 /// that aren't yet — or an IntroCard explaining budgets if none is. Only
 /// the first [collapsedCount] budgets show until expanded, so the card
-/// doesn't push the entries off screen. See SPEC.md Money Flow Feature
-/// Money Flow Tab, Budget Card.
+/// doesn't push the entries off screen — unless [showAll]. See SPEC.md
+/// Money Flow Feature Money Flow Tab, Budget Card.
 class BudgetCard extends ConsumerStatefulWidget {
-  const BudgetCard({super.key});
+  const BudgetCard({this.showAll = false, super.key});
+
+  /// Every budget, with no "Show more" — for a two-column Money tab, where
+  /// the entries have a column of their own.
+  final bool showAll;
 
   /// Budgets shown before "Show more" — one row of the grid.
   static const collapsedCount = 2;
@@ -37,7 +41,13 @@ class _BudgetCardState extends ConsumerState<BudgetCard> {
   @override
   Widget build(BuildContext context) {
     final saved = ref.watch(budgetsProvider).valueOrNull ?? const {};
-    final active = ref.watch(activeBudgetsProvider).valueOrNull ?? const {};
+    final active = ref.watch(activeBudgetsProvider).valueOrNull;
+    final remaining = ref.watch(remainingBudgetProvider).valueOrNull;
+    // Still reading the cache (a frame or two): nothing, rather than the
+    // "Set a budget" intro or 0-remaining gauges flashing first.
+    if (active == null || (active.isNotEmpty && remaining == null)) {
+      return const SizedBox.shrink();
+    }
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final l10n = context.l10n;
 
@@ -54,10 +64,10 @@ class _BudgetCardState extends ConsumerState<BudgetCard> {
       );
     }
 
-    final remaining =
-        ref.watch(remainingBudgetProvider).valueOrNull ?? const {};
     final entries = active.entries.toList();
-    final hiddenCount = entries.length - BudgetCard.collapsedCount;
+    final hiddenCount = widget.showAll
+        ? 0
+        : entries.length - BudgetCard.collapsedCount;
     final visible = _expanded || hiddenCount <= 0
         ? entries
         : entries.take(BudgetCard.collapsedCount);
@@ -86,7 +96,7 @@ class _BudgetCardState extends ConsumerState<BudgetCard> {
                     BudgetProgressTile(
                       label: budgetTypeLabel(l10n, type),
                       settings: settings,
-                      remaining: remaining[type] ?? 0,
+                      remaining: remaining?[type] ?? 0,
                       showTotal: true,
                     ),
                 ],

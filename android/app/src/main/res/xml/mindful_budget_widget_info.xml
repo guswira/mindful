@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Full width, one cell tall by default; resizable. updatePeriodMillis (30 min, the system
+     minimum) only lets today's spending read 0 again after midnight before
+     the app is next opened — MindfulBudgetWidget compares spendingDate
+     with today. -->
+<appwidget-provider xmlns:android="http://schemas.android.com/apk/res/android"
+    android:minWidth="250dp"
+    android:minHeight="40dp"
+    android:minResizeWidth="110dp"
+    android:minResizeHeight="40dp"
+    android:targetCellWidth="4"
+    android:targetCellHeight="1"
+    android:updatePeriodMillis="1800000"
+    android:initialLayout="@layout/mindful_budget_widget"
+    android:previewLayout="@layout/mindful_budget_widget"
+    android:resizeMode="horizontal|vertical"
+    android:widgetCategory="home_screen">
+</appwidget-provider>

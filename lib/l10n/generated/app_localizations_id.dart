@@ -40,6 +40,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get commonViewAll => 'lihat semua';
 
   @override
+  String get commonRefresh => 'Muat ulang';
+
+  @override
   String get commonToday => 'Hari ini';
 
   @override
@@ -341,6 +344,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get widgetChooseHabits => 'Rutinitas';
+
+  @override
+  String get widgetTodaySpending => 'Pengeluaran hari ini';
 
   @override
   String get widgetRoutineDone => 'Selesai';
@@ -717,6 +723,16 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get homeJournalReflectAction => 'Renungkan';
+
+  @override
+  String get homeJournalGratitudeTitle => 'Jurnal syukur';
+
+  @override
+  String get homeJournalGratitudeSubtitle =>
+      'Catat hal yang kamu syukuri hari ini.';
+
+  @override
+  String get homeJournalGratitudeAction => 'Tulis';
 
   @override
   String get homeTasksEmpty => 'Apa yang perlu dikerjakan hari ini?';
@@ -1494,7 +1510,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String moneyAdvicePrompt(String data) {
-    return 'Kamu adalah penasihat keuangan pribadi yang ramah. Berikut ringkasan pengeluaran dan pemasukan yang dicatat pengguna.\n\n$data\n\nAnalisis dari mana sebagian besar pengeluarannya berasal, dan bagaimana ia bisa berhemat dan mengoptimalkannya.\nBalas dalam Bahasa Indonesia dengan gaya santai (sapa pengguna dengan \"kamu\").\nBalas hanya dengan satu objek JSON — tanpa markdown, tanpa penjelasan, tanpa blok kode — dengan key persis berikut (nama key tetap dalam bahasa Inggris):\n\"summary\": string berisi dua atau tiga kalimat tentang gambaran keseluruhan,\n\"spendingInsights\": array berisi 2 sampai 4 string, masing-masing tentang satu kategori pengeluaran terbesar, dengan jumlah dan porsinya dari total pengeluaran,\n\"savingTips\": array berisi 3 sampai 5 string, masing-masing tips konkret yang bisa langsung dilakukan untuk berhemat atau mengoptimalkan pengeluaran, spesifik untuk data ini.';
+    return 'Kamu adalah penasihat keuangan pribadi yang ramah. Berikut ringkasan pengeluaran dan pemasukan yang dicatat pengguna.\n\n$data\n\nAnalisis dari mana sebagian besar pengeluarannya berasal, dan bagaimana ia bisa berhemat dan mengoptimalkannya. Tagihan (mingguan, bulanan, atau tahunan) adalah biaya tetap yang sudah direncanakan; pengeluaran harian adalah bagian yang fleksibel, jadi arahkan sebagian besar tips hemat ke pengeluaran harian, dan untuk tagihan sarankan ditinjau ulang atau dinegosiasikan, bukan dipangkas sehari-hari. Kalau ada daftar anggaran, jelaskan bagaimana pengeluarannya dibandingkan anggaran itu, pakai jumlah yang dihitung ke tiap anggaran. Kalau ada partner yang terhubung, pengeluaran bersama dari partner juga dihitung ke anggaran pengguna: perhitungkan itu, dan kalau cocok, beri tips soal pengeluaran bersama; jangan pernah menyalahkan partner. Saran ini untuk pengguna, jadi jangan mengatur keuangan pribadi partner.\nBalas dalam Bahasa Indonesia dengan gaya santai (sapa pengguna dengan \"kamu\").\nBalas hanya dengan satu objek JSON — tanpa markdown, tanpa penjelasan, tanpa blok kode — dengan key persis berikut (nama key tetap dalam bahasa Inggris):\n\"summary\": string berisi dua atau tiga kalimat tentang gambaran keseluruhan,\n\"spendingInsights\": array berisi 2 sampai 4 string, masing-masing tentang satu kategori pengeluaran terbesar, dengan jumlah dan porsinya dari total pengeluaran,\n\"savingTips\": array berisi 3 sampai 5 string, masing-masing tips konkret yang bisa langsung dilakukan untuk berhemat atau mengoptimalkan pengeluaran, spesifik untuk data ini.';
   }
 
   @override

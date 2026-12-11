@@ -8,10 +8,13 @@ import 'package:mocktail/mocktail.dart';
 import 'package:mindful/core/theme/app_theme.dart';
 import 'package:mindful/features/ai/domain/food_scan_exception.dart';
 import 'package:mindful/features/ai/presentation/food_scan_retry.dart';
+import 'package:mindful/features/money/data/money_partner_repository.dart';
 import 'package:mindful/features/money/data/money_repository.dart';
 import 'package:mindful/features/money/domain/entry_type.dart';
+import 'package:mindful/features/money/domain/entry_visibility.dart';
 import 'package:mindful/features/money/domain/money_advice.dart';
 import 'package:mindful/features/money/domain/money_entry.dart';
+import 'package:mindful/features/money/domain/money_partner.dart';
 import 'package:mindful/features/money/presentation/money_advice_flow.dart';
 import 'package:mindful/shared/models/sync_status.dart';
 import 'package:mindful/shared/services/ai_activity.dart';
@@ -55,12 +58,16 @@ const _busy = FoodScanException('AI is busy', FoodScanErrorType.busy);
 
 void main() {
   late _MockBox entriesBox;
+  late _MockBox partnerBox;
+  late _MockBox partnerEntriesBox;
   late _MockStorage storage;
   late _MockGemini gemini;
   late _MockNotifications notifications;
 
   setUp(() {
     entriesBox = _MockBox();
+    partnerBox = _MockBox();
+    partnerEntriesBox = _MockBox();
     storage = _MockStorage();
     gemini = _MockGemini();
     notifications = _MockNotifications();
@@ -86,6 +93,12 @@ void main() {
           entriesBox: entriesBox,
           settingsBox: _MockBox(),
           storage: storage,
+        ),
+      ),
+      moneyPartnerRepositoryProvider.overrideWith(
+        (ref) async => MoneyPartnerRepository(
+          partnerBox: partnerBox,
+          entriesBox: partnerEntriesBox,
         ),
       ),
       geminiServiceProvider.overrideWithValue(gemini),
@@ -161,6 +174,44 @@ void main() {
             as String;
     expect(summary, contains('Total spending: 12.50'));
     expect(summary, isNot(contains('99.00')));
+  });
+
+  testWidgets('while linked, sends the partner\'s shared spending', (
+    tester,
+  ) async {
+    when(() => partnerBox.get('partner')).thenReturn(
+      MoneyPartner(
+        id: 'p1',
+        name: 'Ayu Lestari',
+        email: 'ayu@example.com',
+        linkedAt: DateTime(2026),
+      ).toJson(),
+    );
+    when(() => partnerEntriesBox.values).thenReturn([
+      _food
+          .copyWith(
+            id: 'p-m1',
+            userId: 'p1',
+            amount: 40,
+            visibility: EntryVisibility.shared,
+          )
+          .toJson(),
+    ]);
+    when(
+      () => gemini.adviseOnMoney(any()),
+    ).thenAnswer((_) async => const MoneyAdvice(summary: 'ok'));
+
+    await tester.pumpWidget(buildApp());
+    await tester.tap(find.text('advise'));
+    await tester.pumpAndSettle();
+
+    final summary =
+        verify(() => gemini.adviseOnMoney(captureAny())).captured.single
+            as String;
+    expect(summary, contains("Partner's shared spending: 40.00"));
+    expect(summary, contains('Total spending: 12.50'));
+    // Only "partner" — the name and email stay in the app.
+    expect(summary, isNot(contains('Ayu')));
   });
 
   testWidgets('a month sends only that month\'s entries', (tester) async {

@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:intl/intl.dart';
 
 import '../../../../core/constants/spacing.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../money_labels.dart';
+import '../money_amount_format.dart';
 
 /// Spending per category as labelled bars, largest first.
 class CategoryBarChart extends StatelessWidget {
@@ -68,7 +68,7 @@ class CategoryBarRow extends StatelessWidget {
               ),
             ),
             Text(
-              NumberFormat('#,##0.00').format(amount),
+              formatMoneyAmount(amount),
               style: TextStyle(color: glass.textSecondary, fontSize: 13),
             ),
             const SizedBox(width: Spacing.xs),
@@ -144,7 +144,7 @@ class SummaryRow extends StatelessWidget {
           ),
         ),
         Text(
-          NumberFormat('#,##0.00').format(value),
+          formatMoneyAmount(value),
           style: TextStyle(
             color: color,
             fontWeight: bold ? FontWeight.bold : FontWeight.normal,

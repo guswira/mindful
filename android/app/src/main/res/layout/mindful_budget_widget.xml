@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Today's spending widget (4x1): what was spent today + a round "Add
+     spending" button, black and white, straight on the wallpaper with no
+     side padding — the text starts on the launcher's icon column, like its
+     clock and date. Text is filled in by MindfulBudgetWidget
+     from widget_service.dart's data; the English here is only a first-launch
+     fallback. See SPEC.md Home and Lock Screen Widgets. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <!-- Tap → the Money tab. Its own click target (not the root) so it
+         can't swallow the button's. -->
+    <LinearLayout
+        android:id="@+id/budget_info"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center_vertical">
+
+        <TextView
+            android:id="@+id/budget_label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textSize="@dimen/widget_mono_header_size"
+            android:textColor="@color/widget_mono_text_secondary"
+            android:text="Today's spending" />
+
+        <TextView
+            android:id="@+id/budget_remaining"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="14sp"
+            android:autoSizeMaxTextSize="22sp"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            android:textColor="@color/widget_mono_fill"
+            tools:text="IDR 125.100" />
+
+        <!-- Share of the daily budget used; hidden without one. -->
+        <ProgressBar
+            android:id="@+id/budget_progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="3dp"
+            android:layout_marginTop="6dp"
+            android:max="100"
+            android:progressDrawable="@drawable/widget_mono_progress"
+            tools:progress="25" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:id="@+id/budget_add_spending"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:layout_marginStart="16dp"
+        android:background="@drawable/widget_mono_button_background"
+        android:contentDescription="Add spending">
+
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:layout_gravity="center"
+            android:src="@drawable/ic_widget_add"
+            android:importantForAccessibility="no" />
+    </FrameLayout>
+</LinearLayout>

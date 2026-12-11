@@ -29,9 +29,9 @@ const List<GeminiModelChoice> geminiModels = [
   // Newest and best — and the busiest. Refuses MINIMAL thinking ("not
   // supported for this model"), so LOW is its least.
   (name: 'gemini-3.8-flash', thinking: GeminiThinkingLevel.low),
-  // Older, stable, usually has room. Gemini 2.5 has no thinking levels
-  // (it takes a token budget instead), so it thinks at its default.
-  (name: 'gemini-2.5-flash', thinking: null),
+  // The previous Flash: its own free-tier quota (5 RPM / 20 RPD), so it
+  // picks up when 3.8 is busy or used up.
+  (name: 'gemini-3.6-flash', thinking: GeminiThinkingLevel.low),
   // Google's alias for the newest Flash-Lite: fastest, least busy,
   // slightly rougher estimates; the alias never gets retired under us.
   (name: 'gemini-flash-lite-latest', thinking: GeminiThinkingLevel.minimal),
@@ -316,11 +316,16 @@ bool isGeminiOverloaded(GenerativeAIException error) =>
     error.message.contains('overloaded');
 
 /// Whether [error] is a 404 for the model itself — retired, renamed or
-/// never existed ("models/x is not found for API version v1beta").
+/// never existed ("models/x is not found for API version v1beta", "This
+/// model models/x is no longer available to new users"). The SDK drops
+/// the status for 4xx replies and Google's message rarely says NOT_FOUND,
+/// so the known wordings are matched too.
 @visibleForTesting
 bool isGeminiModelMissing(GenerativeAIException error) =>
     error.message.contains('NOT_FOUND') ||
-    error.message.contains('is not found');
+    error.message.contains('is not found') ||
+    error.message.contains('no longer available') ||
+    error.message.contains('not supported for generateContent');
 
 /// Whether [error] is a 429 — that model's quota is used up for now.
 /// Quotas are per model, so another model may still have room.

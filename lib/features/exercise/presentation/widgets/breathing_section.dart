@@ -18,9 +18,13 @@ import 'breathing_exercise_row.dart';
 /// The Mindfulness tab's breathing half: "Breathing exercise" + "History"
 /// (activity calendar), then one glass card listing the first
 /// [collapsedCount] exercises with a "Show all (N more)" row that expands
-/// it to every exercise.
+/// it to every exercise — or every exercise and no toggle with [showAll].
 class BreathingSection extends ConsumerStatefulWidget {
-  const BreathingSection({super.key});
+  const BreathingSection({this.showAll = false, super.key});
+
+  /// Lists every exercise with no "Show all" row — the two-column tab has
+  /// room for them.
+  final bool showAll;
 
   /// Exercises shown before "Show all" is tapped.
   static const int collapsedCount = 3;
@@ -32,10 +36,11 @@ class BreathingSection extends ConsumerStatefulWidget {
 class _BreathingSectionState extends ConsumerState<BreathingSection> {
   bool _expanded = false;
 
-  static final int _hiddenCount =
-      BreathingExercise.values.length - BreathingSection.collapsedCount;
+  int get _hiddenCount => widget.showAll
+      ? 0
+      : BreathingExercise.values.length - BreathingSection.collapsedCount;
 
-  List<BreathingExercise> get _visible => _expanded
+  List<BreathingExercise> get _visible => _expanded || widget.showAll
       ? BreathingExercise.values
       : BreathingExercise.values.take(BreathingSection.collapsedCount).toList();
 

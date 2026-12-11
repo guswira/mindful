@@ -7,6 +7,7 @@ import 'package:mindful/features/journal/data/journal_entries_controller.dart';
 import 'package:mindful/features/journal/domain/journal_entry.dart';
 import 'package:mindful/features/journal/presentation/journal_calendar_card.dart';
 import 'package:mindful/features/journal/presentation/journal_history_screen.dart';
+import 'package:mindful/features/journal/presentation/journal_history_view.dart';
 
 class _FakeJournalEntries extends JournalEntries {
   _FakeJournalEntries(this._entries);
@@ -93,6 +94,7 @@ void main() {
     await pumpScreen(tester);
 
     await tester.enterText(find.byType(TextField), 'thoughts');
+    await tester.pump(journalSearchDebounce);
     await tester.pumpAndSettle();
 
     expect(find.byType(JournalCalendarCard), findsNothing);

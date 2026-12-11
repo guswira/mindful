@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Black and white widgets, matched to a list launcher (app icon,
+         gap, label) so their rows read as part of the app list. Tune here
+         if a launcher's spacing differs. See SPEC.md Home and Lock Screen
+         Widgets. -->
+    <dimen name="widget_mono_icon">26dp</dimen>
+    <dimen name="widget_mono_icon_gap">17dp</dimen>     <!-- icon edge → label: 43dp -->
+    <dimen name="widget_mono_row_height">50dp</dimen>
+    <dimen name="widget_mono_label_size">18sp</dimen>
+    <dimen name="widget_mono_header_size">14sp</dimen>
+</resources>

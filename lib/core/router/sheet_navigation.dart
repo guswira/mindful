@@ -15,6 +15,7 @@ import '../../features/tasks/presentation/add_task_sheet.dart';
 import '../../features/tasks/presentation/task_detail_sheet.dart';
 import '../../shared/widgets/glass_bottom_sheet.dart';
 import '../../shared/widgets/write_options_sheet.dart';
+import 'app_intent_actions.dart';
 
 /// Routes a home/lock screen widget tap (`mindful://<host><path>`, set by
 /// the native widget providers) to the right sheet, habit log or tab. [ref]
@@ -66,6 +67,13 @@ void navigateFromWidgetUri(Ref ref, GoRouter router, Uri? uri) {
         router.go('/home/tasks');
         router.push('/habits/$habitId');
       }
+    // The budget widget. A cold start lands on splash (maybe login) first,
+    // and a sheet opened there is torn down by the redirect to Home — so
+    // both wait until a /home tab is showing.
+    case 'add-spending':
+      runWhenOnHome(router, () => openAddMoneySheet(router));
+    case 'home/money':
+      runWhenOnHome(router, () => router.go('/home/money'));
     case 'home/tasks':
       router.go('/home/tasks');
     // Routines live on the Tasks & Routines tab now; the native widgets

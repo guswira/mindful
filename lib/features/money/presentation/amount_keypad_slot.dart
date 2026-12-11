@@ -97,6 +97,7 @@ class _AmountKeypadSlotState extends State<AmountKeypadSlot>
         height: math.max(keyboard, _keypadExtent * _curve.value),
         keypadExtent: _keypadExtent,
         reveal: _curve.value,
+        opacity: _curve,
         interactive: widget.focusNode.hasFocus,
         keypad: keypad,
       ),
@@ -120,6 +121,7 @@ class _SlotBox extends StatelessWidget {
     required this.height,
     required this.keypadExtent,
     required this.reveal,
+    required this.opacity,
     required this.interactive,
     required this.keypad,
   });
@@ -127,6 +129,9 @@ class _SlotBox extends StatelessWidget {
   final double height;
   final double keypadExtent;
   final double reveal;
+
+  /// Drives the keypad's fade straight on its layer, without rebuilding.
+  final Animation<double> opacity;
 
   /// False while the keypad fades out, so a stray tap can't type into an
   /// amount field that no longer has focus.
@@ -147,7 +152,7 @@ class _SlotBox extends StatelessWidget {
                 maxHeight: keypadExtent,
                 child: IgnorePointer(
                   ignoring: !interactive,
-                  child: Opacity(opacity: reveal, child: keypad),
+                  child: FadeTransition(opacity: opacity, child: keypad),
                 ),
               ),
             ),

@@ -49,16 +49,32 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- supabase-preconnect -->
   <script>
-    // Starts the app's main file downloading now instead of after
-    // flutter_bootstrap.js has run (~0.8s later on a slow phone). Which
-    // file depends on the build flutter.js will pick, so this mirrors its
-    // rules (Flutter 3.47 flutter.js): the WebAssembly build only on Blink
-    // (Chrome/Edge — its default wasmAllowList) with WasmGC and WebGL,
-    // else main.dart.js. Getting it wrong only costs a wasted download, so
-    // re-check after a Flutter upgrade. tool/build_web.sh sets
-    // hasWasmBuild to false for a --no-wasm build.
+    // Starts the app's main file and its renderer downloading now instead
+    // of after flutter_bootstrap.js has run (~0.8s later on a slow phone).
+    // Which files depends on the build flutter.js will pick, so this
+    // mirrors its rules (Flutter 3.50 flutter.js — browser_environment.js,
+    // supports_dart2wasm.js, loader.js, skwasm_loader.js,
+    // canvaskit_loader.js). Getting it wrong only costs a wasted download,
+    // so re-check after a Flutter upgrade. tool/build_web.sh sets
+    // hasWasmBuild to false for a --no-wasm build and fills in
+    // engineRevision (the renderer lives on gstatic under it).
     (function () {
       var hasWasmBuild = true;
+      var engineRevision = '';
+      // Which browser engines may run the WebAssembly build. 3.50 only
+      // enables Blink by default; Safari 26.2+ and Firefox 147+ run it at
+      // about twice the JS build's frame rate. flutter_bootstrap.js passes
+      // this same object to the loader, so the two can't disagree.
+      var wasmAllowList = { blink: true, gecko: true, webkit: true };
+      window.mindfulWasmAllowList = wasmAllowList;
+
+      var ua = navigator.userAgent;
+      var vendor = navigator.vendor;
+      var engine =
+        vendor === 'Google Inc.' || ua.indexOf('Edg/') !== -1 ? 'blink' :
+        vendor === 'Apple Computer, Inc.' ? 'webkit' :
+        vendor === '' && ua.indexOf('Firefox') !== -1 ? 'gecko' : 'unknown';
+
       function add(href, as) {
         var link = document.createElement('link');
         link.href = href;
@@ -71,26 +87,56 @@
         }
         document.head.appendChild(link);
       }
-      function usesWasm() {
-        var blink = navigator.vendor === 'Google Inc.' ||
-          navigator.userAgent.indexOf('Edg/') !== -1;
-        if (!hasWasmBuild || !blink) return false;
-        try {
-          if (!WebAssembly.validate(new Uint8Array(
-              [0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 95, 1, 120, 0]))) {
-            return false;
-          }
-          var canvas = document.createElement('canvas');
-          return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
-        } catch (e) {
-          return false;
-        }
+      function valid(bytes, options) {
+        return WebAssembly.validate(new Uint8Array(bytes), options);
       }
-      if (usesWasm()) {
+      // WasmGC, SIMD, js-string builtins (must NOT validate as a plain
+      // import) and try_table — dart2wasm's own feature check.
+      function supportsDart2Wasm() {
+        if (engine === 'gecko') {
+          // Firefox < 147 miscompiles WasmGC (flutter#186619).
+          var match = ua.match(/firefox\/(\d+)/i);
+          if (!match || parseInt(match[1], 10) < 147) return false;
+        }
+        return valid([0,97,115,109,1,0,0,0,1,5,1,95,1,120,0]) &&
+          valid([0,97,115,109,1,0,0,0,1,5,1,96,0,1,123,3,2,1,0,10,10,1,8,0,65,0,253,15,253,98,11]) &&
+          !valid([0,97,115,109,1,0,0,0,1,4,1,96,0,0,2,23,1,14,119,97,115,109,58,106,115,45,115,116,114,105,110,103,4,99,97,115,116,0,0], { builtins: ['js-string'] }) &&
+          valid([0,97,115,109,1,0,0,0,1,4,1,96,0,0,3,2,1,0,10,13,1,11,0,2,64,31,64,1,2,0,11,11,11]);
+      }
+      function hasWebGL() {
+        var canvas = document.createElement('canvas');
+        return !!(canvas.getContext('webgl2') || canvas.getContext('webgl'));
+      }
+
+      var usesWasm = false;
+      try {
+        usesWasm = hasWasmBuild && wasmAllowList[engine] === true &&
+          supportsDart2Wasm() && hasWebGL();
+      } catch (e) {}
+      // Chrome's image decoder + break iterators let it use the lighter
+      // renderer builds; everything else gets the "heavy" / full ones.
+      var chromiumApis = engine === 'blink' &&
+        typeof ImageDecoder !== 'undefined' &&
+        typeof Intl.v8BreakIterator !== 'undefined' &&
+        typeof Intl.Segmenter !== 'undefined';
+      var renderer = engineRevision &&
+        'https://www.gstatic.com/flutter-canvaskit/' + engineRevision + '/';
+
+      if (usesWasm) {
         add('main.dart.wasm', 'fetch');
         add('main.dart.mjs', 'module');
+        if (renderer) {
+          var skwasm = chromiumApis ? 'skwasm' : 'skwasm_heavy';
+          add(renderer + skwasm + '.js', 'module');
+          add(renderer + skwasm + '.wasm', 'fetch');
+        }
       } else {
         add('main.dart.js', 'script');
+        if (renderer) {
+          var canvasKit = renderer + (chromiumApis ? 'chromium/' : '');
+          add(canvasKit + 'canvaskit.js', 'module');
+          add(canvasKit + 'canvaskit.wasm', 'fetch');
+        }
       }
     })();
   </script>
@@ -105,7 +151,6 @@
   <link rel="preload" href="https://fonts.gstatic.com/s/roboto/v32/KFOmCnqEu92Fr1Me4GZLCzYlKw.woff2" as="fetch" crossorigin>
   <link rel="preload" href="assets/FontManifest.json" as="fetch" crossorigin>
   <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
-  <link rel="preload" href="assets/packages/cupertino_icons/assets/CupertinoIcons.ttf" as="fetch" crossorigin>
   <link rel="preload" href="assets/.env" as="fetch" crossorigin>
 
   <!-- The app's navy (GlassTheme.background) from the first paint, so there's

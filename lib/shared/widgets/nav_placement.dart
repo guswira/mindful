@@ -6,11 +6,17 @@ import '../../core/constants/layout.dart';
 /// Where the shell's tab bar + write button sit — the iOS 26/27 liquid
 /// glass positions. See SPEC.md Floating Island Nav Bar → Placement.
 enum NavPlacement {
-  /// Floating capsule at the bottom, write button beside it: iPhone,
-  /// Android (phones, tablets, foldables), Mac, an iPad in a compact Split
-  /// View column. On iPhone it minimizes to the selected tab while
-  /// scrolling down.
+  /// Floating capsule at the bottom, write button beside it: phones
+  /// (iPhone, Android, a phone's browser), an iPad in a compact Split View
+  /// column, a narrow desktop window. On iPhone it minimizes to the
+  /// selected tab while scrolling down.
   bottom,
+
+  /// A vertical rail on the leading edge, write button at its top, tabs
+  /// centered below — Material's navigation rail: Android tablets and
+  /// unfolded foldables, and desktop-size Mac / browser windows, where a
+  /// bar along the bottom of a wide window sits far from everything.
+  rail,
 
   /// Floating capsule centered at the top, write button at the trailing
   /// end of the same row — iPadOS's tab bar, at regular width.
@@ -26,8 +32,9 @@ enum NavPlacement {
 /// [hasVerticalBar]: the device reserves a vertical bar strip
 /// ([lg.GlassVerticalBar.maybeOf] — iPhone Duo, built against the iOS 27.1
 /// SDK). [splitByHinge]: a hinge / half-open fold splits the window
-/// ([AppLayout.verticalSeparator]), which keeps the bottom bar on the right
-/// half.
+/// ([AppLayout.verticalSeparator]), which keeps an iPad's bar off the top
+/// (and a phone's bottom bar on the right half). The rail sits on the
+/// leading edge, clear of any hinge.
 NavPlacement resolveNavPlacement({
   required TargetPlatform platform,
   required Size size,
@@ -46,6 +53,18 @@ NavPlacement resolveNavPlacement({
       size.shortestSide >= AppLayout.tabletMinShortestSide;
   if (regularIPad && !splitByHinge) {
     return NavPlacement.top;
+  }
+  final androidTablet =
+      platform == TargetPlatform.android &&
+      size.shortestSide >= AppLayout.tabletMinShortestSide;
+  // Mac, and the web on a desktop (a browser reports the OS it runs on).
+  final desktopWindow =
+      (platform == TargetPlatform.macOS ||
+          platform == TargetPlatform.windows ||
+          platform == TargetPlatform.linux) &&
+      size.width >= AppLayout.twoPaneMinWidth;
+  if (androidTablet || desktopWindow) {
+    return NavPlacement.rail;
   }
   return NavPlacement.bottom;
 }

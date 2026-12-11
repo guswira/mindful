@@ -20,7 +20,7 @@ class BreathingCircle extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
-    final reduceMotion = MediaQuery.of(context).disableAnimations;
+    final reduceMotion = MediaQuery.disableAnimationsOf(context);
     return RepaintBoundary(
       child: ListenableBuilder(
         listenable: controller,

@@ -11,6 +11,7 @@ import '../../../../shared/widgets/month_calendar.dart';
 import '../../data/money_repository.dart';
 import '../money_months.dart';
 import '../money_providers.dart';
+import '../money_amount_format.dart';
 
 /// [month]'s days tinted by how much was spent on each; tapping a day
 /// shows its total spending below the grid (tap again to clear). Used by
@@ -60,10 +61,7 @@ class _MoneySpendingCalendarState extends ConsumerState<MoneySpendingCalendar> {
     if (spent == null) {
       return l10n.moneyRecapDayEmpty(date);
     }
-    return l10n.moneyRecapDaySpent(
-      date,
-      NumberFormat('#,##0.00').format(spent),
-    );
+    return l10n.moneyRecapDaySpent(date, formatMoneyAmount(spent));
   }
 
   @override

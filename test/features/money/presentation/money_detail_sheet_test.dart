@@ -12,7 +12,7 @@ final _spending = MoneyEntry(
   id: 'm1',
   userId: 'u1',
   type: EntryType.spending,
-  amount: 12.5,
+  amount: 12,
   category: 'Food',
   note: 'Lunch',
   date: DateTime(2026, 1, 1),
@@ -33,7 +33,7 @@ void main() {
     await tester.pumpWidget(buildSheet(_spending));
 
     expect(find.text('Spending'), findsOneWidget);
-    expect(find.text('-12.50'), findsOneWidget);
+    expect(find.text('-12'), findsOneWidget);
     expect(find.text('Food'), findsOneWidget);
     expect(find.text('Lunch'), findsOneWidget);
   });

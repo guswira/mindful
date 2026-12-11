@@ -13,11 +13,12 @@ import '../../../shared/widgets/nav_tabs.dart';
 
 /// Shell for the /home/today, /home/tasks (tasks & routines),
 /// /home/journal (journal & exercise), /home/money and /home/ai branches,
-/// in that order, with the nav overlaid in the user's [GlassStyle]: the
-/// liquid glass tab bar where the platform puts it ([navPlacementOf] —
-/// bottom on iPhone, Android and Mac, top on iPad, the vertical bar strip
-/// on iPhone Duo), or the frosted island, always at the bottom. See SPEC.md Navigation and Floating
-/// Island Nav Bar sections.
+/// in that order, with the nav overlaid in the user's [GlassStyle] where
+/// the device puts it ([navPlacementOf]): bottom on phones, a rail on the
+/// leading edge on Android tablets and desktop-size Mac / browser windows,
+/// and — liquid glass only — the top bar on iPad and the vertical bar
+/// strip on iPhone Duo (frosted keeps its bottom island there). See
+/// SPEC.md Navigation and Floating Island Nav Bar sections.
 class HomeScreen extends StatefulWidget {
   const HomeScreen({required this.navigationShell, super.key});
 
@@ -54,9 +55,14 @@ class _HomeScreenState extends State<HomeScreen> {
   @override
   Widget build(BuildContext context) {
     final liquid = GlassStyleScope.of(context) == GlassStyle.liquid;
-    // The platform positions are part of liquid glass; frosted keeps its
-    // bottom island everywhere.
-    final placement = liquid ? navPlacementOf(context) : NavPlacement.bottom;
+    final devicePlacement = navPlacementOf(context);
+    // The iPad top bar and the iPhone Duo strip are liquid glass's; frosted
+    // keeps its bottom island there, and stands it on end for the rail.
+    final placement = liquid || devicePlacement == NavPlacement.rail
+        ? devicePlacement
+        : NavPlacement.bottom;
+    final rail = placement == NavPlacement.rail;
+    final ltr = Directionality.of(context) == TextDirection.ltr;
     // Minimizing on scroll is the iPhone liquid tab bar's behavior;
     // Android, Mac and the frosted island stay expanded.
     _minimize.behavior =
@@ -72,9 +78,13 @@ class _HomeScreenState extends State<HomeScreen> {
           NotificationListener<ScrollNotification>(
             onNotification: _onScroll,
             child: _ContentInset(
-              top: placement == NavPlacement.top
-                  ? NavBarMetrics.topBarExtent
-                  : 0,
+              inset: EdgeInsets.only(
+                top: placement == NavPlacement.top
+                    ? NavBarMetrics.topBarExtent
+                    : 0,
+                left: rail && ltr ? NavBarMetrics.railWidth : 0,
+                right: rail && !ltr ? NavBarMetrics.railWidth : 0,
+              ),
               child: shell,
             ),
           ),
@@ -103,6 +113,20 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTabChanged: _goBranch,
               ),
             ),
+            NavPlacement.rail => Positioned.fill(
+              child: liquid
+                  ? RailNavBar(
+                      currentIndex: shell.currentIndex,
+                      onTabChanged: _goBranch,
+                    )
+                  : Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: FrostedRailNavBar(
+                        currentIndex: shell.currentIndex,
+                        onTabChanged: _goBranch,
+                      ),
+                    ),
+            ),
             NavPlacement.verticalStrip => Positioned.fill(
               child: StripNavBar(
                 currentIndex: shell.currentIndex,
@@ -121,22 +145,27 @@ class _HomeScreenState extends State<HomeScreen> {
       AppLayout.verticalSeparator(context)?.right ?? 0;
 }
 
-/// Pushes the tabs' content [top] further down — below [TopNavBar] on
-/// iPad. Every tab insets itself with a SafeArea, so growing the top
-/// padding is enough.
+/// Pushes the tabs' content in by [inset] — down below [TopNavBar] on
+/// iPad, over beside the rail. Every tab insets itself with a SafeArea, so
+/// growing the padding is enough.
+///
+/// With nothing to add (the bottom bar and the Duo strip, whose space the
+/// system already reserves) it returns [child] as is, so it never depends
+/// on the ambient [MediaQuery] — which would rebuild it on every keyboard
+/// frame. The shell keeps its state either way: go_router keys it with a
+/// GlobalKey.
 class _ContentInset extends StatelessWidget {
-  const _ContentInset({required this.top, required this.child});
+  const _ContentInset({required this.inset, required this.child});
 
-  final double top;
+  final EdgeInsets inset;
   final Widget child;
 
   @override
   Widget build(BuildContext context) {
+    if (inset == EdgeInsets.zero) return child;
     final media = MediaQuery.of(context);
     return MediaQuery(
-      data: media.copyWith(
-        padding: media.padding.copyWith(top: media.padding.top + top),
-      ),
+      data: media.copyWith(padding: media.padding + inset),
       child: child,
     );
   }

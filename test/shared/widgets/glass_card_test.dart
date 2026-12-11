@@ -37,14 +37,14 @@ void main() {
   testWidgets('liquid style draws liquid glass', (tester) async {
     await tester.pumpWidget(buildCard(style: GlassStyle.liquid));
 
-    expect(find.byType(lg.GlassCard), findsOneWidget);
+    expect(find.byType(lg.GlassContainer), findsOneWidget);
     expect(find.byType(BackdropFilter), findsNothing);
   });
 
   testWidgets('frosted style draws a blurred card', (tester) async {
     await tester.pumpWidget(buildCard(style: GlassStyle.frosted));
 
-    expect(find.byType(lg.GlassCard), findsNothing);
+    expect(find.byType(lg.GlassContainer), findsNothing);
     expect(find.byType(BackdropFilter), findsOneWidget);
     expect(find.text('Inside the card'), findsOneWidget);
   });

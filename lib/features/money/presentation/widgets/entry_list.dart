@@ -6,18 +6,17 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../../shared/widgets/intro_card.dart';
-import '../../domain/entry_type.dart';
-import '../../domain/money_entry.dart';
 import '../../domain/money_partner.dart';
 import '../add_money_sheet.dart';
+import '../money_list_providers.dart';
 import '../money_partner_providers.dart';
 import '../money_period.dart';
-import '../money_providers.dart';
-import 'grouped_entries.dart';
+import 'money_entry_rows.dart';
 
 /// Money entries filtered by a glass pill period selector and grouped by
-/// date, newest first. See SPEC.md Money Flow Feature Money Flow Tab,
-/// Entry List.
+/// date, newest first — a sliver for the Money tab's CustomScrollView, so
+/// only the entry cards on screen are built. See SPEC.md Money Flow
+/// Feature Money Flow Tab, Entry List.
 class EntryList extends ConsumerWidget {
   const EntryList({super.key});
 
@@ -46,87 +45,65 @@ class EntryList extends ConsumerWidget {
     final scope = partner == null
         ? MoneyScope.mine
         : ref.watch(moneyScopeProvider);
-    final allEntries = ref.watch(moneyEntriesProvider(null)).valueOrNull;
+    final presence = ref.watch(moneyEntriesPresenceProvider);
     // Nothing recorded at all (and no partner's to show) — the intro
     // replaces the pills and an empty list, which would have nothing to
     // filter.
-    if (partner == null && allEntries != null && allEntries.isEmpty) {
-      return const _SpendingIntro();
+    if (partner == null && presence?.any == false) {
+      return const SliverToBoxAdapter(child: _SpendingIntro());
     }
-    final noSpending =
-        allEntries != null &&
-        !allEntries.any((entry) => entry.type == EntryType.spending);
-    final entriesAsync = _visibleEntries(
-      ref,
-      period.rangeEndingAt(DateTime.now()),
-      scope,
-    );
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        if (noSpending) ...[
-          const _SpendingIntro(),
-          const SizedBox(height: Spacing.md),
-        ],
-        if (partner != null) ...[
-          _PillRow<MoneyScope>(
-            values: MoneyScope.values,
-            selected: scope,
-            labelFor: (scope) => _scopeLabel(context.l10n, scope, partner),
-            onChanged: ref.read(moneyScopeProvider.notifier).select,
-          ),
-          const SizedBox(height: Spacing.sm),
-        ],
-        _PillRow<MoneyPeriod>(
-          values: MoneyPeriod.values,
-          selected: period,
-          labelFor: (period) => _labelFor(context.l10n, period),
-          onChanged: ref.read(moneyPeriodProvider.notifier).select,
-        ),
-        const SizedBox(height: Spacing.sm),
-        switch (entriesAsync) {
-          AsyncData(:final value) => GroupedEntries(
-            entries: value,
+    final query = (range: period.rangeEndingAt(DateTime.now()), scope: scope);
+    return SliverMainAxisGroup(
+      slivers: [
+        SliverToBoxAdapter(
+          child: _controls(
+            context,
+            ref,
+            period: period,
+            scope: scope,
             partner: partner,
+            noSpending: presence != null && !presence.anySpending,
           ),
-          AsyncError() => const SizedBox.shrink(),
-          _ => const Center(child: CircularProgressIndicator()),
-        },
+        ),
+        MoneyEntryRows(query: query, partner: partner),
       ],
     );
   }
 
-  /// This user's and/or the partner's entries in [range], per [scope],
-  /// newest first.
-  static AsyncValue<List<MoneyEntry>> _visibleEntries(
-    WidgetRef ref,
-    DateTimeRange? range,
-    MoneyScope scope,
-  ) {
-    const none = AsyncData<List<MoneyEntry>>([]);
-    final mine = scope == MoneyScope.partner
-        ? none
-        : ref.watch(moneyEntriesProvider(range));
-    final theirs = scope == MoneyScope.mine
-        ? none
-        : ref.watch(partnerEntriesProvider(range));
-    return switch ((mine, theirs)) {
-      (AsyncData(value: final a), AsyncData(value: final b)) => AsyncData(
-        [...a, ...b]..sort(_newestFirst),
+  /// The spending intro (until the first spending), the scope pills
+  /// (while linked) and the period pills, above the list.
+  Widget _controls(
+    BuildContext context,
+    WidgetRef ref, {
+    required MoneyPeriod period,
+    required MoneyScope scope,
+    required MoneyPartner? partner,
+    required bool noSpending,
+  }) => Column(
+    crossAxisAlignment: CrossAxisAlignment.start,
+    children: [
+      if (noSpending) ...[
+        const _SpendingIntro(),
+        const SizedBox(height: Spacing.md),
+      ],
+      if (partner != null) ...[
+        _PillRow<MoneyScope>(
+          values: MoneyScope.values,
+          selected: scope,
+          labelFor: (scope) => _scopeLabel(context.l10n, scope, partner),
+          onChanged: ref.read(moneyScopeProvider.notifier).select,
+        ),
+        const SizedBox(height: Spacing.sm),
+      ],
+      _PillRow<MoneyPeriod>(
+        values: MoneyPeriod.values,
+        selected: period,
+        labelFor: (period) => _labelFor(context.l10n, period),
+        onChanged: ref.read(moneyPeriodProvider.notifier).select,
       ),
-      (AsyncError(:final error, :final stackTrace), _) ||
-      (
-        _,
-        AsyncError(:final error, :final stackTrace),
-      ) => AsyncError(error, stackTrace),
-      _ => const AsyncLoading(),
-    };
-  }
-
-  static int _newestFirst(MoneyEntry a, MoneyEntry b) {
-    final byDate = b.date.compareTo(a.date);
-    return byDate != 0 ? byDate : b.createdAt.compareTo(a.createdAt);
-  }
+      const SizedBox(height: Spacing.sm),
+    ],
+  );
 }
 
 /// Shown until the first spending entry is recorded.
