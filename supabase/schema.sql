@@ -202,3 +202,31 @@ grant execute on function unlink_money_partner() to authenticated;
 -- drop any check constraint on budget_settings.budget_type that only allows
 --   'monthly' | 'daily'; then create money_links / money_link_invites, the
 --   partner policy and functions above.
+
+-- Mindful moments (SPEC.md) ----------------------------------------------
+-- Migration for an existing project: run this block on its own.
+create table if not exists mood_checkins (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid references auth.users not null,
+  weather text not null,           -- InnerWeather json name
+  tags text[] not null default '{}',
+  note text,
+  checked_at timestamptz not null,
+  sync_status text default 'synced',
+  created_at timestamptz default now()
+);
+
+create table if not exists daily_intentions (
+  user_id uuid references auth.users not null,
+  day date not null,               -- local date the word is for
+  word text not null,
+  reflection text,                 -- lived | partly | not_today
+  sync_status text default 'synced',
+  updated_at timestamptz default now(),
+  primary key (user_id, day)
+);
+
+alter table mood_checkins enable row level security;
+alter table daily_intentions enable row level security;
+create policy "own" on mood_checkins for all using (auth.uid()=user_id);
+create policy "own" on daily_intentions for all using (auth.uid()=user_id);

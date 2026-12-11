@@ -2174,4 +2174,299 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get loginFeatureRecapBody =>
       'Look back on your month, story-style, and keep the streak going.';
+
+  @override
+  String get weatherSunny => 'Bright';
+
+  @override
+  String get weatherPartlyCloudy => 'Mixed';
+
+  @override
+  String get weatherCloudy => 'Flat';
+
+  @override
+  String get weatherFoggy => 'Tired';
+
+  @override
+  String get weatherRainy => 'Low';
+
+  @override
+  String get weatherStormy => 'Tense';
+
+  @override
+  String get weatherReplySunny => 'Soak it up.';
+
+  @override
+  String get weatherReplyPartlyCloudy => 'A bit of everything — that\'s okay.';
+
+  @override
+  String get weatherReplyCloudy => 'Flat days count too.';
+
+  @override
+  String get weatherReplyFoggy => 'Go easy. Rest is allowed.';
+
+  @override
+  String get weatherReplyRainy => 'Rain passes. Be gentle with yourself.';
+
+  @override
+  String get weatherReplyStormy => 'Storms pass. One breath at a time.';
+
+  @override
+  String get checkinTagSleep => 'Sleep';
+
+  @override
+  String get checkinTagWork => 'Work';
+
+  @override
+  String get checkinTagFamily => 'Family';
+
+  @override
+  String get checkinTagFriends => 'Friends';
+
+  @override
+  String get checkinTagHealth => 'Health';
+
+  @override
+  String get checkinTagFood => 'Food';
+
+  @override
+  String get checkinTagMoney => 'Money';
+
+  @override
+  String get checkinTagMeTime => 'Me time';
+
+  @override
+  String get checkInTitle => 'What\'s the weather inside?';
+
+  @override
+  String get checkInBehindIt => 'What\'s behind it?';
+
+  @override
+  String get checkInNoteHint => 'Anything else? (optional)';
+
+  @override
+  String get checkInSave => 'Check in';
+
+  @override
+  String get checkInTryPause => 'Try a 1-minute pause';
+
+  @override
+  String get checkInSaved => 'Checked in';
+
+  @override
+  String get checkInDeleteTitle => 'Delete this check-in?';
+
+  @override
+  String get checkInDeleteBody => 'This can\'t be undone.';
+
+  @override
+  String get checkInDeleteError =>
+      'Couldn\'t delete. Check your connection and try again.';
+
+  @override
+  String get innerWeatherTitle => 'Inner weather';
+
+  @override
+  String get innerWeatherPrompt => 'How\'s the weather inside?';
+
+  @override
+  String get innerWeatherPromptSubtitle => 'A two-second check-in';
+
+  @override
+  String get innerWeatherToday => 'Today\'s forecast';
+
+  @override
+  String get innerWeatherWeek => 'This week';
+
+  @override
+  String get innerWeatherAgain => 'Check in again';
+
+  @override
+  String innerWeatherAt(String weather, String time) {
+    return '$weather at $time';
+  }
+
+  @override
+  String get innerWeatherNone => 'No check-in';
+
+  @override
+  String get homeMindfulPauseTitle => '1-minute pause';
+
+  @override
+  String get homeMindfulPauseSubtitle => 'Reset in a minute';
+
+  @override
+  String get homeMindfulPauseAction => 'Pause';
+
+  @override
+  String get writeCheckIn => 'Check in';
+
+  @override
+  String get intentionPickTitle => 'Pick a word for today';
+
+  @override
+  String intentionTodayPill(String word) {
+    return 'Today\'s word · $word';
+  }
+
+  @override
+  String intentionReflectPill(String word) {
+    return 'Did you live \"$word\" today?';
+  }
+
+  @override
+  String get intentionSurprise => 'Surprise me';
+
+  @override
+  String get intentionOwnHint => 'Or write your own';
+
+  @override
+  String get intentionSet => 'Set word';
+
+  @override
+  String get intentionReflectTitle => 'Did you live it?';
+
+  @override
+  String get intentionLived => 'Yes!';
+
+  @override
+  String get intentionPartly => 'A little';
+
+  @override
+  String get intentionNotToday => 'Not today';
+
+  @override
+  String get intentionReplyLived => 'Lovely. Keep it close tomorrow too.';
+
+  @override
+  String get intentionReplyPartly => 'A little counts.';
+
+  @override
+  String get intentionReplyNotToday => 'Tomorrow\'s a new word.';
+
+  @override
+  String get intentionChange => 'Change word';
+
+  @override
+  String get intentionSuggestions =>
+      'Patient|Present|Kind|Brave|Gentle|Focused|Curious|Grateful|Calm|Playful|Honest|Steady';
+
+  @override
+  String get settingsMindfulBellTitle => 'Mindful bell';
+
+  @override
+  String get settingsMindfulBellOff => 'A gentle pause a few times a day';
+
+  @override
+  String settingsMindfulBellOn(int count) {
+    return '$count× a day, between 9:00 and 20:00';
+  }
+
+  @override
+  String settingsMindfulBellCount(int count) {
+    return '$count× a day';
+  }
+
+  @override
+  String get notifMindfulBellChannelName => 'Mindful bell';
+
+  @override
+  String get notifMindfulBellChannelDescription =>
+      'Gentle pauses during the day';
+
+  @override
+  String get notifMindfulBellTitle => 'Mindful bell';
+
+  @override
+  String get bellPromptBreaths => 'Pause. Take three slow breaths.';
+
+  @override
+  String get bellPromptHear => 'What can you hear right now?';
+
+  @override
+  String get bellPromptShoulders => 'Unclench your jaw. Drop your shoulders.';
+
+  @override
+  String get bellPromptFeet => 'Feel your feet on the ground.';
+
+  @override
+  String get bellPromptBeauty => 'Look up. Find one thing that\'s beautiful.';
+
+  @override
+  String get pauseTitle => 'Take a pause';
+
+  @override
+  String get pauseSubtitle => 'One minute. Nothing to get right.';
+
+  @override
+  String get pauseBreathsTitle => 'Three breaths';
+
+  @override
+  String get pauseBreathsSubtitle => 'About 30 seconds';
+
+  @override
+  String get pauseGroundingTitle => '5-4-3-2-1';
+
+  @override
+  String get pauseGroundingSubtitle => 'Come back to your senses';
+
+  @override
+  String get pauseBodyTitle => 'Body check';
+
+  @override
+  String get pauseBodySubtitle => 'Soften from head to toe';
+
+  @override
+  String get pauseBreatheIn => 'Breathe in';
+
+  @override
+  String get pauseBreatheOut => 'Breathe out';
+
+  @override
+  String get pauseTapToStart => 'Tap to start';
+
+  @override
+  String get pauseSenseSee => '5 things you can see';
+
+  @override
+  String get pauseSenseTouch => '4 things you can touch';
+
+  @override
+  String get pauseSenseHear => '3 things you can hear';
+
+  @override
+  String get pauseSenseSmell => '2 things you can smell';
+
+  @override
+  String get pauseSenseTaste => '1 thing you can taste';
+
+  @override
+  String get pauseGroundingTap => 'Tap for each one you notice';
+
+  @override
+  String get pauseBodyJaw => 'Soften your jaw';
+
+  @override
+  String get pauseBodyShoulders => 'Let your shoulders drop';
+
+  @override
+  String get pauseBodyHands => 'Unclench your hands';
+
+  @override
+  String get pauseBodyBelly => 'Let your belly be soft';
+
+  @override
+  String get pauseBodyFeet => 'Feel your feet, heavy and warm';
+
+  @override
+  String get pauseTapToSkip => 'Tap to move on';
+
+  @override
+  String get pauseDoneTitle => 'Welcome back.';
+
+  @override
+  String get pauseDoneWeather => 'How\'s the weather now?';
+
+  @override
+  String get pauseAgain => 'Another one';
 }

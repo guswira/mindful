@@ -7,6 +7,7 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../../../../shared/widgets/glass_icon_button.dart';
 import '../../../auth/domain/auth_state.dart';
+import '../../../mindful/presentation/widgets/intention_pill.dart';
 import 'quote_widget.dart';
 
 /// Date, time-based greeting with first name, the quote of the day, and
@@ -59,7 +60,9 @@ class GreetingHeader extends ConsumerWidget {
                   height: 1.1,
                 ),
               ),
-              const SizedBox(height: 24),
+              const SizedBox(height: 14),
+              const IntentionPill(),
+              const SizedBox(height: 18),
               const QuoteWidget(),
               const SizedBox(height: 24),
             ],

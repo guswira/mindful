@@ -8,6 +8,7 @@ import '../../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../../journal/presentation/journal_prompt_rows.dart';
+import '../../../mindful/presentation/widgets/pause_row.dart';
 import '../../domain/breathing_exercise.dart';
 import '../../domain/breathing_pattern.dart';
 import '../../domain/breathing_preferences.dart';
@@ -80,8 +81,9 @@ class _BreathingSectionState extends ConsumerState<BreathingSection> {
               alignment: Alignment.topCenter,
               child: Column(
                 children: [
-                  for (final (index, exercise) in _visible.indexed) ...[
-                    if (index > 0) const PromptRowDivider(),
+                  const PauseRow(),
+                  for (final exercise in _visible) ...[
+                    const PromptRowDivider(),
                     _row(exercise, custom),
                   ],
                   if (_hiddenCount > 0) ...[

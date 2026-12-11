@@ -21,6 +21,7 @@ class SettingsRepository {
       'journal_evening_reminder_enabled';
   static const String _appLanguageKey = 'app_language';
   static const String _glassStyleKey = 'glass_style';
+  static const String _mindfulBellKey = 'mindful_bell';
 
   /// Whether the 8:00 AM journal reminder is on. Defaults to true.
   Future<bool> isJournalMorningReminderEnabled() =>
@@ -52,6 +53,13 @@ class SettingsRepository {
 
   Future<void> writeGlassStyle(GlassStyle style) =>
       _storage.write(key: _glassStyleKey, value: style.name);
+
+  /// Mindful bells a day; 0 (off) when never set or unreadable.
+  Future<int> readMindfulBellCount() async =>
+      int.tryParse(await _storage.read(key: _mindfulBellKey) ?? '') ?? 0;
+
+  Future<void> writeMindfulBellCount(int count) =>
+      _storage.write(key: _mindfulBellKey, value: '$count');
 
   Future<bool> _readBool(String key) async {
     final value = await _storage.read(key: key);

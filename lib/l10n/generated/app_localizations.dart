@@ -3836,6 +3836,570 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Look back on your month, story-style, and keep the streak going.'**
   String get loginFeatureRecapBody;
+
+  /// No description provided for @weatherSunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright'**
+  String get weatherSunny;
+
+  /// No description provided for @weatherPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get weatherPartlyCloudy;
+
+  /// No description provided for @weatherCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat'**
+  String get weatherCloudy;
+
+  /// No description provided for @weatherFoggy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tired'**
+  String get weatherFoggy;
+
+  /// No description provided for @weatherRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'Low'**
+  String get weatherRainy;
+
+  /// No description provided for @weatherStormy.
+  ///
+  /// In en, this message translates to:
+  /// **'Tense'**
+  String get weatherStormy;
+
+  /// No description provided for @weatherReplySunny.
+  ///
+  /// In en, this message translates to:
+  /// **'Soak it up.'**
+  String get weatherReplySunny;
+
+  /// No description provided for @weatherReplyPartlyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit of everything — that\'s okay.'**
+  String get weatherReplyPartlyCloudy;
+
+  /// No description provided for @weatherReplyCloudy.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat days count too.'**
+  String get weatherReplyCloudy;
+
+  /// No description provided for @weatherReplyFoggy.
+  ///
+  /// In en, this message translates to:
+  /// **'Go easy. Rest is allowed.'**
+  String get weatherReplyFoggy;
+
+  /// No description provided for @weatherReplyRainy.
+  ///
+  /// In en, this message translates to:
+  /// **'Rain passes. Be gentle with yourself.'**
+  String get weatherReplyRainy;
+
+  /// No description provided for @weatherReplyStormy.
+  ///
+  /// In en, this message translates to:
+  /// **'Storms pass. One breath at a time.'**
+  String get weatherReplyStormy;
+
+  /// No description provided for @checkinTagSleep.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep'**
+  String get checkinTagSleep;
+
+  /// No description provided for @checkinTagWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work'**
+  String get checkinTagWork;
+
+  /// No description provided for @checkinTagFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get checkinTagFamily;
+
+  /// No description provided for @checkinTagFriends.
+  ///
+  /// In en, this message translates to:
+  /// **'Friends'**
+  String get checkinTagFriends;
+
+  /// No description provided for @checkinTagHealth.
+  ///
+  /// In en, this message translates to:
+  /// **'Health'**
+  String get checkinTagHealth;
+
+  /// No description provided for @checkinTagFood.
+  ///
+  /// In en, this message translates to:
+  /// **'Food'**
+  String get checkinTagFood;
+
+  /// No description provided for @checkinTagMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get checkinTagMoney;
+
+  /// No description provided for @checkinTagMeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Me time'**
+  String get checkinTagMeTime;
+
+  /// No description provided for @checkInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s the weather inside?'**
+  String get checkInTitle;
+
+  /// No description provided for @checkInBehindIt.
+  ///
+  /// In en, this message translates to:
+  /// **'What\'s behind it?'**
+  String get checkInBehindIt;
+
+  /// No description provided for @checkInNoteHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Anything else? (optional)'**
+  String get checkInNoteHint;
+
+  /// No description provided for @checkInSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get checkInSave;
+
+  /// No description provided for @checkInTryPause.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a 1-minute pause'**
+  String get checkInTryPause;
+
+  /// No description provided for @checkInSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Checked in'**
+  String get checkInSaved;
+
+  /// No description provided for @checkInDeleteTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this check-in?'**
+  String get checkInDeleteTitle;
+
+  /// No description provided for @checkInDeleteBody.
+  ///
+  /// In en, this message translates to:
+  /// **'This can\'t be undone.'**
+  String get checkInDeleteBody;
+
+  /// No description provided for @checkInDeleteError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t delete. Check your connection and try again.'**
+  String get checkInDeleteError;
+
+  /// No description provided for @innerWeatherTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner weather'**
+  String get innerWeatherTitle;
+
+  /// No description provided for @innerWeatherPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'How\'s the weather inside?'**
+  String get innerWeatherPrompt;
+
+  /// No description provided for @innerWeatherPromptSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A two-second check-in'**
+  String get innerWeatherPromptSubtitle;
+
+  /// No description provided for @innerWeatherToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s forecast'**
+  String get innerWeatherToday;
+
+  /// No description provided for @innerWeatherWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'This week'**
+  String get innerWeatherWeek;
+
+  /// No description provided for @innerWeatherAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in again'**
+  String get innerWeatherAgain;
+
+  /// No description provided for @innerWeatherAt.
+  ///
+  /// In en, this message translates to:
+  /// **'{weather} at {time}'**
+  String innerWeatherAt(String weather, String time);
+
+  /// No description provided for @innerWeatherNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No check-in'**
+  String get innerWeatherNone;
+
+  /// No description provided for @homeMindfulPauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'1-minute pause'**
+  String get homeMindfulPauseTitle;
+
+  /// No description provided for @homeMindfulPauseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset in a minute'**
+  String get homeMindfulPauseSubtitle;
+
+  /// No description provided for @homeMindfulPauseAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause'**
+  String get homeMindfulPauseAction;
+
+  /// No description provided for @writeCheckIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Check in'**
+  String get writeCheckIn;
+
+  /// No description provided for @intentionPickTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a word for today'**
+  String get intentionPickTitle;
+
+  /// No description provided for @intentionTodayPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s word · {word}'**
+  String intentionTodayPill(String word);
+
+  /// No description provided for @intentionReflectPill.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you live \"{word}\" today?'**
+  String intentionReflectPill(String word);
+
+  /// No description provided for @intentionSurprise.
+  ///
+  /// In en, this message translates to:
+  /// **'Surprise me'**
+  String get intentionSurprise;
+
+  /// No description provided for @intentionOwnHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Or write your own'**
+  String get intentionOwnHint;
+
+  /// No description provided for @intentionSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Set word'**
+  String get intentionSet;
+
+  /// No description provided for @intentionReflectTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Did you live it?'**
+  String get intentionReflectTitle;
+
+  /// No description provided for @intentionLived.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes!'**
+  String get intentionLived;
+
+  /// No description provided for @intentionPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'A little'**
+  String get intentionPartly;
+
+  /// No description provided for @intentionNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Not today'**
+  String get intentionNotToday;
+
+  /// No description provided for @intentionReplyLived.
+  ///
+  /// In en, this message translates to:
+  /// **'Lovely. Keep it close tomorrow too.'**
+  String get intentionReplyLived;
+
+  /// No description provided for @intentionReplyPartly.
+  ///
+  /// In en, this message translates to:
+  /// **'A little counts.'**
+  String get intentionReplyPartly;
+
+  /// No description provided for @intentionReplyNotToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow\'s a new word.'**
+  String get intentionReplyNotToday;
+
+  /// No description provided for @intentionChange.
+  ///
+  /// In en, this message translates to:
+  /// **'Change word'**
+  String get intentionChange;
+
+  /// No description provided for @intentionSuggestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Patient|Present|Kind|Brave|Gentle|Focused|Curious|Grateful|Calm|Playful|Honest|Steady'**
+  String get intentionSuggestions;
+
+  /// No description provided for @settingsMindfulBellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindful bell'**
+  String get settingsMindfulBellTitle;
+
+  /// No description provided for @settingsMindfulBellOff.
+  ///
+  /// In en, this message translates to:
+  /// **'A gentle pause a few times a day'**
+  String get settingsMindfulBellOff;
+
+  /// No description provided for @settingsMindfulBellOn.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}× a day, between 9:00 and 20:00'**
+  String settingsMindfulBellOn(int count);
+
+  /// No description provided for @settingsMindfulBellCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count}× a day'**
+  String settingsMindfulBellCount(int count);
+
+  /// No description provided for @notifMindfulBellChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindful bell'**
+  String get notifMindfulBellChannelName;
+
+  /// No description provided for @notifMindfulBellChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Gentle pauses during the day'**
+  String get notifMindfulBellChannelDescription;
+
+  /// No description provided for @notifMindfulBellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindful bell'**
+  String get notifMindfulBellTitle;
+
+  /// No description provided for @bellPromptBreaths.
+  ///
+  /// In en, this message translates to:
+  /// **'Pause. Take three slow breaths.'**
+  String get bellPromptBreaths;
+
+  /// No description provided for @bellPromptHear.
+  ///
+  /// In en, this message translates to:
+  /// **'What can you hear right now?'**
+  String get bellPromptHear;
+
+  /// No description provided for @bellPromptShoulders.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclench your jaw. Drop your shoulders.'**
+  String get bellPromptShoulders;
+
+  /// No description provided for @bellPromptFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel your feet on the ground.'**
+  String get bellPromptFeet;
+
+  /// No description provided for @bellPromptBeauty.
+  ///
+  /// In en, this message translates to:
+  /// **'Look up. Find one thing that\'s beautiful.'**
+  String get bellPromptBeauty;
+
+  /// No description provided for @pauseTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a pause'**
+  String get pauseTitle;
+
+  /// No description provided for @pauseSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One minute. Nothing to get right.'**
+  String get pauseSubtitle;
+
+  /// No description provided for @pauseBreathsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three breaths'**
+  String get pauseBreathsTitle;
+
+  /// No description provided for @pauseBreathsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About 30 seconds'**
+  String get pauseBreathsSubtitle;
+
+  /// No description provided for @pauseGroundingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'5-4-3-2-1'**
+  String get pauseGroundingTitle;
+
+  /// No description provided for @pauseGroundingSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Come back to your senses'**
+  String get pauseGroundingSubtitle;
+
+  /// No description provided for @pauseBodyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Body check'**
+  String get pauseBodyTitle;
+
+  /// No description provided for @pauseBodySubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Soften from head to toe'**
+  String get pauseBodySubtitle;
+
+  /// No description provided for @pauseBreatheIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe in'**
+  String get pauseBreatheIn;
+
+  /// No description provided for @pauseBreatheOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe out'**
+  String get pauseBreatheOut;
+
+  /// No description provided for @pauseTapToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to start'**
+  String get pauseTapToStart;
+
+  /// No description provided for @pauseSenseSee.
+  ///
+  /// In en, this message translates to:
+  /// **'5 things you can see'**
+  String get pauseSenseSee;
+
+  /// No description provided for @pauseSenseTouch.
+  ///
+  /// In en, this message translates to:
+  /// **'4 things you can touch'**
+  String get pauseSenseTouch;
+
+  /// No description provided for @pauseSenseHear.
+  ///
+  /// In en, this message translates to:
+  /// **'3 things you can hear'**
+  String get pauseSenseHear;
+
+  /// No description provided for @pauseSenseSmell.
+  ///
+  /// In en, this message translates to:
+  /// **'2 things you can smell'**
+  String get pauseSenseSmell;
+
+  /// No description provided for @pauseSenseTaste.
+  ///
+  /// In en, this message translates to:
+  /// **'1 thing you can taste'**
+  String get pauseSenseTaste;
+
+  /// No description provided for @pauseGroundingTap.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap for each one you notice'**
+  String get pauseGroundingTap;
+
+  /// No description provided for @pauseBodyJaw.
+  ///
+  /// In en, this message translates to:
+  /// **'Soften your jaw'**
+  String get pauseBodyJaw;
+
+  /// No description provided for @pauseBodyShoulders.
+  ///
+  /// In en, this message translates to:
+  /// **'Let your shoulders drop'**
+  String get pauseBodyShoulders;
+
+  /// No description provided for @pauseBodyHands.
+  ///
+  /// In en, this message translates to:
+  /// **'Unclench your hands'**
+  String get pauseBodyHands;
+
+  /// No description provided for @pauseBodyBelly.
+  ///
+  /// In en, this message translates to:
+  /// **'Let your belly be soft'**
+  String get pauseBodyBelly;
+
+  /// No description provided for @pauseBodyFeet.
+  ///
+  /// In en, this message translates to:
+  /// **'Feel your feet, heavy and warm'**
+  String get pauseBodyFeet;
+
+  /// No description provided for @pauseTapToSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap to move on'**
+  String get pauseTapToSkip;
+
+  /// No description provided for @pauseDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Welcome back.'**
+  String get pauseDoneTitle;
+
+  /// No description provided for @pauseDoneWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'How\'s the weather now?'**
+  String get pauseDoneWeather;
+
+  /// No description provided for @pauseAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Another one'**
+  String get pauseAgain;
 }
 
 class _AppLocalizationsDelegate

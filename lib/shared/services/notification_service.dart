@@ -52,7 +52,8 @@ const AndroidBitmap<Object> _largeIcon = DrawableResourceAndroidBitmap(
 /// habit, one per weekday), 3000-3999 for task reminders, 4001 for the
 /// monthly budget reset reminder, 4002 for a food scan's progress/failure
 /// (see [showFoodScanProgress]), 4003 for a money advice request's
-/// progress/failure (see [showMoneyAdviceProgress]), 9001 for the Settings debug screen's test
+/// progress/failure (see [showMoneyAdviceProgress]), 5000-5034 for mindful
+/// bells (see [scheduleMindfulBells]), 9001 for the Settings debug screen's test
 /// notification (see [scheduleTestNotification]). Habit/task ids are
 /// assigned per-item, via [_habitIdAllocator]/[_taskIdAllocator] — see
 /// [NotificationIdAllocator]'s doc comment for why an item's position in
@@ -78,6 +79,11 @@ class NotificationService {
   static const int foodScanNotificationId = 4002;
   static const int moneyAdviceNotificationId = 4003;
   static const int debugTestNotificationId = 9001;
+
+  /// Mindful bells: up to 5 a day, 7 days ahead — see SPEC.md Mindful
+  /// moments.
+  static const int mindfulBellIdBase = 5000;
+  static const int mindfulBellIdCount = 35;
 
   /// Reserved ranges for the per-item allocators — see class doc.
   static const int taskIdBase = 3000;
@@ -118,6 +124,13 @@ class NotificationService {
   /// "Retry" action — both reopen the Money tab, per
   /// [showMoneyAdviceFailed].
   static const String moneyAdvicePayload = 'money_advice';
+
+  /// Payload of a mindful bell — opens the pause screen.
+  static const String pausePayload = 'pause';
+
+  /// Payload of the "How's the weather inside?" bell — opens the check-in
+  /// sheet.
+  static const String checkInPayload = 'checkin';
 
   bool _initialized = false;
 
@@ -324,6 +337,38 @@ class NotificationService {
             body: currentL10n.notifJournalEveningBody,
           )
         : _plugin.cancel(id: journalEveningReminderId);
+  }
+
+  /// Replaces every scheduled mindful bell with [bells] (none = off).
+  /// One-shot and inexact: a gentle nudge needn't be on the minute, and the
+  /// schedule is re-made on every start (`mindfulBellProvider`).
+  Future<void> scheduleMindfulBells(
+    List<({DateTime at, String title, String body, String payload})> bells,
+  ) async {
+    for (var i = 0; i < mindfulBellIdCount; i++) {
+      await _plugin.cancel(id: mindfulBellIdBase + i);
+    }
+    final details = NotificationDetails(
+      android: AndroidNotificationDetails(
+        'mindful_bell',
+        currentL10n.notifMindfulBellChannelName,
+        largeIcon: _largeIcon,
+        color: _accentColor,
+        channelDescription: currentL10n.notifMindfulBellChannelDescription,
+      ),
+      iOS: const DarwinNotificationDetails(),
+    );
+    for (final (index, bell) in bells.take(mindfulBellIdCount).indexed) {
+      await _plugin.zonedSchedule(
+        id: mindfulBellIdBase + index,
+        title: bell.title,
+        body: bell.body,
+        scheduledDate: tz.TZDateTime.from(bell.at, tz.local),
+        notificationDetails: details,
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+        payload: bell.payload,
+      );
+    }
   }
 
   Future<void> _scheduleDaily({

@@ -10,11 +10,12 @@ import '../../../shared/widgets/split_tab_layout.dart';
 import '../../exercise/presentation/exercise_providers.dart';
 import '../../exercise/presentation/widgets/breathing_section.dart';
 import '../../exercise/presentation/widgets/exercise_stats_row.dart';
+import '../../mindful/presentation/widgets/inner_weather_section.dart';
 import 'journal_history_view.dart';
 import 'journal_today_section.dart';
 
-/// The Mindfulness tab (`/home/journal`): today's journal entries, then
-/// the breathing exercises, each headed by a link to its full by-date
+/// The Mindfulness tab (`/home/journal`): inner weather, today's journal
+/// entries, then the breathing exercises, each headed by a link to its full by-date
 /// view. See SPEC.md Mindfulness Tab.
 ///
 /// Two columns where there's room ([SplitTabLayout]): today's journal and
@@ -46,6 +47,8 @@ class JournalTab extends StatelessWidget {
                 padding: padding,
                 children: const [
                   _Title(),
+                  InnerWeatherSection(),
+                  SizedBox(height: Spacing.lg),
                   JournalTodaySection(),
                   SizedBox(height: Spacing.lg),
                   BreathingSection(),
@@ -54,6 +57,8 @@ class JournalTab extends StatelessWidget {
               primary: (padding) => ListView(
                 padding: padding,
                 children: const [
+                  InnerWeatherSection(),
+                  SizedBox(height: Spacing.lg),
                   JournalTodaySection(wide: true),
                   SizedBox(height: Spacing.lg),
                   BreathingSection(showAll: true),

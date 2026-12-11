@@ -12,6 +12,7 @@ import '../../auth/domain/auth_state.dart';
 import '../data/journal_reminders_controller.dart';
 import 'background_section.dart';
 import 'glass_style_section.dart';
+import 'mindful_bell_section.dart';
 import 'backup_settings_controller.dart';
 import 'debug_section.dart';
 import 'monthly_recap_section.dart';
@@ -33,7 +34,11 @@ class SettingsScreen extends ConsumerWidget {
           BackgroundSection(),
           GlassStyleSection(),
           // No reminders in a browser — see SPEC.md Web.
-          if (!kIsWeb) ...[Divider(height: 1), _NotificationsSection()],
+          if (!kIsWeb) ...[
+            Divider(height: 1),
+            _NotificationsSection(),
+            MindfulBellSection(),
+          ],
           Divider(height: 1),
           MonthlyRecapSection(),
           Divider(height: 1),

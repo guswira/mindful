@@ -22,6 +22,9 @@ import '../../features/home/presentation/home_tab.dart';
 import '../../features/journal/presentation/journal_editor_screen.dart';
 import '../../features/journal/presentation/journal_history_screen.dart';
 import '../../features/journal/presentation/journal_tab.dart';
+import '../../features/mindful/presentation/mindful_bell_controller.dart';
+import '../../features/mindful/presentation/pause_screen.dart'
+    deferred as pause;
 import '../../features/money/presentation/money_tab.dart';
 import '../../features/plan/presentation/plan_tab.dart';
 import '../../features/recap/domain/recap_window.dart';
@@ -82,6 +85,8 @@ GoRouter _appRouter(Ref ref) {
   // taskReminders/habitReminders' own doc comments for why).
   ref.read(taskRemindersProvider);
   ref.read(habitRemindersProvider);
+  // Mindful bells are one-shot, 7 days ahead — re-made on every start.
+  ref.read(mindfulBellProvider);
 
   final router = GoRouter(
     navigatorKey: GlobalKey<NavigatorState>(),
@@ -200,6 +205,13 @@ GoRouter _appRouter(Ref ref) {
         ),
       ),
       GoRoute(
+        path: '/pause',
+        builder: (context, state) => DeferredScreen(
+          load: pause.loadLibrary,
+          builder: (_) => pause.PauseScreen(),
+        ),
+      ),
+      GoRoute(
         path: '/recap/:month',
         builder: (context, state) => DeferredScreen(
           load: monthly_recap.loadLibrary,
@@ -232,6 +244,14 @@ GoRouter _appRouter(Ref ref) {
     }
     if (payload == NotificationService.moneyAdvicePayload) {
       router.go('/home/money');
+      return;
+    }
+    if (payload == NotificationService.pausePayload) {
+      openPauseScreen(router);
+      return;
+    }
+    if (payload == NotificationService.checkInPayload) {
+      openCheckInSheet(router);
       return;
     }
     try {

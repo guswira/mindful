@@ -52,13 +52,14 @@ void main() {
     expect(menuLabels(tester), ['Build new routine', 'Do new task']);
   });
 
-  testWidgets('Mindfulness shows the three journal types', (tester) async {
+  testWidgets('Mindfulness shows the journal types and Check in', (tester) async {
     await openMenu(tester, tabIndex: WriteMenuTab.mindfulness);
 
     expect(menuLabels(tester), [
       "Write today's plan",
       'Review today',
       'Gratitude journal',
+      'Check in',
     ]);
   });
 

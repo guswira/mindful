@@ -39,6 +39,12 @@ class _FakeSettingsRepository implements SettingsRepository {
 
   @override
   Future<void> writeGlassStyle(GlassStyle style) async {}
+
+  @override
+  Future<int> readMindfulBellCount() async => 0;
+
+  @override
+  Future<void> writeMindfulBellCount(int count) async {}
 }
 
 class _MockNotificationService extends Mock implements NotificationService {}

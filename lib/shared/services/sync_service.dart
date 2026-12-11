@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../features/exercise/data/breathing_session_repository.dart';
 import '../../features/habits/data/habit_repository.dart';
 import '../../features/journal/data/journal_repository.dart';
+import '../../features/mindful/data/mindful_repositories.dart';
 import '../../features/money/data/money_partner_repository.dart';
 import '../../features/money/data/money_repository.dart';
 import '../../features/tasks/data/task_repository.dart';
@@ -85,6 +86,12 @@ Future<SyncService> syncService(Ref ref) async {
   final breathingRepository = await ref.watch(
     breathingSessionRepositoryProvider.future,
   );
+  final checkinRepository = await ref.watch(
+    moodCheckinRepositoryProvider.future,
+  );
+  final intentionRepository = await ref.watch(
+    dailyIntentionRepositoryProvider.future,
+  );
   return SyncService(
     pull: [
       () async {
@@ -97,6 +104,8 @@ Future<SyncService> syncService(Ref ref) async {
       () => moneyRepository.refresh(),
       () => moneyPartnerRepository.refresh(),
       () => breathingRepository.refresh(),
+      () => checkinRepository.refresh(),
+      () => intentionRepository.refresh(),
     ],
     retryPending: [
       () => journalRepository.retryPendingEntries(),
@@ -104,6 +113,8 @@ Future<SyncService> syncService(Ref ref) async {
       () => taskRepository.retryPendingTasks(),
       () => moneyRepository.retryPendingEntries(),
       () => breathingRepository.retryPendingSessions(),
+      () => checkinRepository.retryPending(),
+      () => intentionRepository.retryPending(),
     ],
     updateWidgetData: () =>
         refreshWidgetsBestEffort(() => ref.read(widgetServiceProvider.future)),

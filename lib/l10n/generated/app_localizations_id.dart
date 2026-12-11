@@ -2162,4 +2162,301 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get loginFeatureRecapBody =>
       'Lihat kembali bulanmu ala story, dan jaga runtutanmu.';
+
+  @override
+  String get weatherSunny => 'Cerah';
+
+  @override
+  String get weatherPartlyCloudy => 'Campur aduk';
+
+  @override
+  String get weatherCloudy => 'Datar';
+
+  @override
+  String get weatherFoggy => 'Lelah';
+
+  @override
+  String get weatherRainy => 'Sedih';
+
+  @override
+  String get weatherStormy => 'Tegang';
+
+  @override
+  String get weatherReplySunny => 'Nikmati selagi cerah.';
+
+  @override
+  String get weatherReplyPartlyCloudy => 'Sedikit dari semuanya — itu wajar.';
+
+  @override
+  String get weatherReplyCloudy => 'Hari yang datar juga berarti.';
+
+  @override
+  String get weatherReplyFoggy => 'Pelan-pelan saja. Istirahat itu boleh.';
+
+  @override
+  String get weatherReplyRainy => 'Hujan pasti reda. Lembutlah pada dirimu.';
+
+  @override
+  String get weatherReplyStormy =>
+      'Badai pasti berlalu. Satu napas demi satu napas.';
+
+  @override
+  String get checkinTagSleep => 'Tidur';
+
+  @override
+  String get checkinTagWork => 'Kerja';
+
+  @override
+  String get checkinTagFamily => 'Keluarga';
+
+  @override
+  String get checkinTagFriends => 'Teman';
+
+  @override
+  String get checkinTagHealth => 'Kesehatan';
+
+  @override
+  String get checkinTagFood => 'Makanan';
+
+  @override
+  String get checkinTagMoney => 'Uang';
+
+  @override
+  String get checkinTagMeTime => 'Waktu sendiri';
+
+  @override
+  String get checkInTitle => 'Bagaimana cuaca di hatimu?';
+
+  @override
+  String get checkInBehindIt => 'Apa penyebabnya?';
+
+  @override
+  String get checkInNoteHint => 'Ada lagi? (opsional)';
+
+  @override
+  String get checkInSave => 'Catat';
+
+  @override
+  String get checkInTryPause => 'Coba jeda 1 menit';
+
+  @override
+  String get checkInSaved => 'Tercatat';
+
+  @override
+  String get checkInDeleteTitle => 'Hapus check-in ini?';
+
+  @override
+  String get checkInDeleteBody => 'Ini tidak bisa dibatalkan.';
+
+  @override
+  String get checkInDeleteError =>
+      'Gagal menghapus. Periksa koneksimu lalu coba lagi.';
+
+  @override
+  String get innerWeatherTitle => 'Cuaca hati';
+
+  @override
+  String get innerWeatherPrompt => 'Bagaimana cuaca hatimu?';
+
+  @override
+  String get innerWeatherPromptSubtitle => 'Check-in dua detik';
+
+  @override
+  String get innerWeatherToday => 'Prakiraan hari ini';
+
+  @override
+  String get innerWeatherWeek => 'Minggu ini';
+
+  @override
+  String get innerWeatherAgain => 'Check-in lagi';
+
+  @override
+  String innerWeatherAt(String weather, String time) {
+    return '$weather pukul $time';
+  }
+
+  @override
+  String get innerWeatherNone => 'Belum ada check-in';
+
+  @override
+  String get homeMindfulPauseTitle => 'Jeda 1 menit';
+
+  @override
+  String get homeMindfulPauseSubtitle => 'Segarkan diri dalam semenit';
+
+  @override
+  String get homeMindfulPauseAction => 'Jeda';
+
+  @override
+  String get writeCheckIn => 'Check-in cuaca hati';
+
+  @override
+  String get intentionPickTitle => 'Pilih kata untuk hari ini';
+
+  @override
+  String intentionTodayPill(String word) {
+    return 'Kata hari ini · $word';
+  }
+
+  @override
+  String intentionReflectPill(String word) {
+    return 'Sudahkah kamu \"$word\" hari ini?';
+  }
+
+  @override
+  String get intentionSurprise => 'Kejutkan aku';
+
+  @override
+  String get intentionOwnHint => 'Atau tulis sendiri';
+
+  @override
+  String get intentionSet => 'Pakai kata ini';
+
+  @override
+  String get intentionReflectTitle => 'Sudah kamu jalani?';
+
+  @override
+  String get intentionLived => 'Ya!';
+
+  @override
+  String get intentionPartly => 'Sedikit';
+
+  @override
+  String get intentionNotToday => 'Belum hari ini';
+
+  @override
+  String get intentionReplyLived => 'Hebat. Bawa juga ke hari esok.';
+
+  @override
+  String get intentionReplyPartly => 'Sedikit pun berarti.';
+
+  @override
+  String get intentionReplyNotToday => 'Besok ada kata baru.';
+
+  @override
+  String get intentionChange => 'Ganti kata';
+
+  @override
+  String get intentionSuggestions =>
+      'Sabar|Hadir|Baik hati|Berani|Lembut|Fokus|Ingin tahu|Bersyukur|Tenang|Ceria|Jujur|Teguh';
+
+  @override
+  String get settingsMindfulBellTitle => 'Lonceng sadar';
+
+  @override
+  String get settingsMindfulBellOff => 'Jeda lembut beberapa kali sehari';
+
+  @override
+  String settingsMindfulBellOn(int count) {
+    return '$count× sehari, antara 09.00 dan 20.00';
+  }
+
+  @override
+  String settingsMindfulBellCount(int count) {
+    return '$count× sehari';
+  }
+
+  @override
+  String get notifMindfulBellChannelName => 'Lonceng sadar';
+
+  @override
+  String get notifMindfulBellChannelDescription =>
+      'Jeda lembut di sepanjang hari';
+
+  @override
+  String get notifMindfulBellTitle => 'Lonceng sadar';
+
+  @override
+  String get bellPromptBreaths => 'Jeda. Tarik tiga napas pelan.';
+
+  @override
+  String get bellPromptHear => 'Apa yang kamu dengar sekarang?';
+
+  @override
+  String get bellPromptShoulders => 'Lemaskan rahangmu. Turunkan bahumu.';
+
+  @override
+  String get bellPromptFeet => 'Rasakan kakimu menapak di lantai.';
+
+  @override
+  String get bellPromptBeauty =>
+      'Lihat sekeliling. Temukan satu hal yang indah.';
+
+  @override
+  String get pauseTitle => 'Ambil jeda';
+
+  @override
+  String get pauseSubtitle => 'Satu menit. Tak ada yang harus benar.';
+
+  @override
+  String get pauseBreathsTitle => 'Tiga napas';
+
+  @override
+  String get pauseBreathsSubtitle => 'Sekitar 30 detik';
+
+  @override
+  String get pauseGroundingTitle => '5-4-3-2-1';
+
+  @override
+  String get pauseGroundingSubtitle => 'Kembali ke indramu';
+
+  @override
+  String get pauseBodyTitle => 'Cek tubuh';
+
+  @override
+  String get pauseBodySubtitle => 'Lemaskan dari kepala sampai kaki';
+
+  @override
+  String get pauseBreatheIn => 'Tarik napas';
+
+  @override
+  String get pauseBreatheOut => 'Hembuskan';
+
+  @override
+  String get pauseTapToStart => 'Ketuk untuk mulai';
+
+  @override
+  String get pauseSenseSee => '5 hal yang bisa kamu lihat';
+
+  @override
+  String get pauseSenseTouch => '4 hal yang bisa kamu sentuh';
+
+  @override
+  String get pauseSenseHear => '3 hal yang bisa kamu dengar';
+
+  @override
+  String get pauseSenseSmell => '2 hal yang bisa kamu cium';
+
+  @override
+  String get pauseSenseTaste => '1 hal yang bisa kamu kecap';
+
+  @override
+  String get pauseGroundingTap => 'Ketuk untuk setiap hal yang kamu sadari';
+
+  @override
+  String get pauseBodyJaw => 'Lemaskan rahangmu';
+
+  @override
+  String get pauseBodyShoulders => 'Turunkan bahumu';
+
+  @override
+  String get pauseBodyHands => 'Buka genggaman tanganmu';
+
+  @override
+  String get pauseBodyBelly => 'Biarkan perutmu rileks';
+
+  @override
+  String get pauseBodyFeet => 'Rasakan kakimu, berat dan hangat';
+
+  @override
+  String get pauseTapToSkip => 'Ketuk untuk lanjut';
+
+  @override
+  String get pauseDoneTitle => 'Selamat datang kembali.';
+
+  @override
+  String get pauseDoneWeather => 'Bagaimana cuacanya sekarang?';
+
+  @override
+  String get pauseAgain => 'Sekali lagi';
 }

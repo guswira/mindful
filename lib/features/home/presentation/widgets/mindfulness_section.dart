@@ -5,10 +5,12 @@ import '../../../../core/theme/glass_theme.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../../exercise/presentation/breathing_picker_sheet.dart';
 import '../../../journal/presentation/journal_prompt_rows.dart';
+import '../../../mindful/presentation/widgets/inner_weather_section.dart';
+import '../../../mindful/presentation/widgets/pause_row.dart';
 
-/// Mindfulness glass card: write today's plan, review today (both open
-/// the quick journal sheet on the matching journal type), or pick a
-/// breathing exercise to start. See SPEC.md Home Screen.
+/// Mindfulness glass card: inner weather, write today's plan, review
+/// today (both open the quick journal sheet on the matching journal type),
+/// pick a breathing exercise, or take a 1-minute pause. See SPEC.md Home.
 class MindfulnessSection extends StatelessWidget {
   const MindfulnessSection({super.key});
 
@@ -20,6 +22,8 @@ class MindfulnessSection extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: Column(
         children: [
+          const InnerWeatherRow(),
+          const PromptRowDivider(),
           const JournalPromptRows(),
           const PromptRowDivider(),
           PromptRow(
@@ -31,6 +35,8 @@ class MindfulnessSection extends StatelessWidget {
             pillColor: glass.exerciseAccent,
             onTap: () => pickBreathingExercise(context),
           ),
+          const PromptRowDivider(),
+          const PauseRow(),
         ],
       ),
     );

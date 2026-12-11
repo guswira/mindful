@@ -10,6 +10,7 @@ import '../../features/habits/presentation/add_habit_sheet.dart';
 import '../../features/habits/presentation/habit_tab.dart';
 import '../../features/habits/presentation/widget_habit_log_sync.dart';
 import '../../features/journal/presentation/add_journal_sheet.dart';
+import '../../features/mindful/presentation/check_in_sheet.dart';
 import '../../features/money/presentation/add_money_sheet.dart';
 import '../../features/tasks/presentation/add_task_sheet.dart';
 import '../../features/tasks/presentation/task_detail_sheet.dart';
@@ -175,6 +176,25 @@ void openAddTaskSheet(GoRouter router) {
 /// Opens [AddJournalSheet] as a modal over whatever's currently on
 /// screen — used by journal reminder taps and the "New Journal" app
 /// shortcut, since `/journal/new` isn't a route any more.
+/// Opens the inner-weather [CheckInSheet] once a /home tab is showing —
+/// used by the "How's the weather inside?" mindful bell.
+void openCheckInSheet(GoRouter router) {
+  runWhenOnHome(router, () {
+    final context = _rootContext(router);
+    if (context == null) {
+      return;
+    }
+    showGlassBottomSheet(
+      context: context,
+      builder: (_) => const CheckInSheet(),
+    );
+  });
+}
+
+/// Pushes /pause once a /home tab is showing — used by the mindful bell.
+void openPauseScreen(GoRouter router) =>
+    runWhenOnHome(router, () => router.push('/pause'));
+
 void openAddJournalSheet(GoRouter router) {
   final context = _rootContext(router);
   if (context == null) {

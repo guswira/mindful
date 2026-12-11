@@ -1,7 +1,8 @@
 # Mindful App
 
 Personal productivity app: journaling, routines (habits), tasks, money,
-guided breathing, AI food scans and a monthly recap. Glass dark theme
+guided breathing, mood check-ins and mindful pauses, AI food scans and a
+monthly recap. Glass dark theme
 (liquid glass by default, frosted optional). Google Sign-In → Supabase.
 Runs on iOS, Android, macOS and the web.
 
@@ -96,7 +97,8 @@ detail view and the home-screen widgets update together:
 Monthly auto + on-demand from Settings. JSON export to
 `/AppFolder/backups/YYYY-MM/`. Restore is explicit opt-in with a
 skip-existing rule. Device preferences (background, glass style, breathing
-prefs) and breathing sessions are not backed up.
+prefs, mindful bell), breathing sessions, mood check-ins and daily
+intentions are not backed up.
 
 ---
 
@@ -113,12 +115,14 @@ prefs) and breathing sessions are not backed up.
     (`NotificationService.forgetAllItemReminders`)
   - every box in `AuthNotifier.userDataBoxNames` cleared (journal, habits,
     habit logs, tasks, money entries, budget settings, money partner +
-    partner entries, breathing sessions) — **add every new account box
+    partner entries, breathing sessions, mood check-ins, daily
+    intentions) — **add every new account box
     there**
   - SyncService recreated (so its throttle can't skip the next account's
     first sync); home/lock widgets redrawn empty
   - unsynced writes are dropped; device preferences (language, background,
-    glass style, breathing sounds, journal reminder toggles) are kept.
+    glass style, breathing sounds, journal reminder toggles, mindful bell)
+    are kept.
 
 ---
 
@@ -256,6 +260,7 @@ clearer (visibly bends content under it).
 /recap/:month                 MonthlyRecapScreen (month = yyyy-MM)
 /exercise/activity            ExerciseActivityScreen
 /exercise/breathing/:exercise BreathingSessionScreen (unknown → equal)
+/pause                        PauseScreen (1-minute reset)
 ```
 - Redirects: unauthenticated → /login (except /onboarding); authenticated
   on /login or /splash → /home/today; `/home/exercise` → `/home/journal`.
@@ -317,7 +322,8 @@ Items (`writeOptionsFor`, write_options_sheet.dart):
 - Home / AI / no tab: Build new routine, Do new task, Write journal, Record
   spending
 - Tasks & Routines: Build new routine, Do new task
-- Mindfulness: Write today's plan / Review today / Gratitude journal
+- Mindfulness: Write today's plan / Review today / Gratitude journal /
+  Check in
 - Money: Add spending / Add income
 
 ### Big screens & two-pane
@@ -384,7 +390,7 @@ with Google" (writeAccent) with a spinner while signing in.
 ### Home (/home/today)
 CustomScrollView in BlobBackground. Top → bottom:
 1. **Header** (not a card): date (13px), "Good morning, <firstName>"
-   (26px bold), QuoteWidget; Settings gear GlassIconButton top-right →
+   (26px bold), Today's word pill, QuoteWidget; Settings gear GlassIconButton top-right →
    /settings.
 2. **Unsynced banner** (pending > 24h) and **monthly recap banner**.
 3. **Remaining budget card** — only when a budget is set: one
@@ -405,9 +411,11 @@ CustomScrollView in BlobBackground. Top → bottom:
    row leaves). Done items never show on Home. Empty → dashed "What needs
    to be done today?"; all done → "All done!". Pills "Add todo" / "Add
    routine". Tasks and routines load independently.
-6. **Mindfulness** card (MindfulnessSection): "Write today's plan" (→
-   journal plan), "Review today" (→ journal review), "Breathing exercise"
-   (→ BreathingPickerSheet → session). Header "view all" → /home/journal.
+6. **Mindfulness** card (MindfulnessSection): Inner weather row (see
+   Mindful moments), "Write today's plan" (→ journal plan), "Review
+   today" (→ journal review), "Breathing exercise" (→
+   BreathingPickerSheet → session), "1-minute pause" (→ /pause). Header
+   "view all" → /home/journal.
 
 **Quotes**: assets/quotes.json (`{ "quotes": [{ "quote", "author" }] }`).
 `QuoteService.dailyQuote()` = index `dayOfYear % length` (changes at
@@ -473,6 +481,8 @@ Journal + breathing on one tab. `JournalType`: review ("Today review",
 default; unknown/null reads as review), plan, gratitude.
 
 Phone layout:
+- **Inner weather** (InnerWeatherSection): forecast + This week + "Check
+  in" — see Mindful moments.
 - **Today's journal** (JournalTodaySection): horizontal 132px strip of
   today's entries (JournalTodayCard: type badge, mood, 3 lines, time,
   unsynced dot → JournalDetailSheet) + a trailing "+ Write" card; "view
@@ -502,6 +512,107 @@ Pure logic: journal/domain/journal_grouping.dart.
   (`resizeToAvoidBottomInset`).
 - Moods: `moodIcon` (journal_labels.dart); selected scales 1.3x + accent
   dot, others at 40%.
+
+### Mindful moments (inner weather · today's word · bell · pause)
+Small, playful check-ins through the day — each takes seconds, none
+scolds. Code: features/mindful/ (domain pure, data, presentation).
+
+**Inner weather** (mood check-in) — "What's the weather inside?"
+- `InnerWeather` (stored as its json name): sunny "Bright" (journalAccent),
+  partlyCloudy "Mixed" (writeAccent), cloudy "Flat" (accentBlue), foggy
+  "Tired" (textSecondary), rainy "Low" (aiAccent), stormy "Tense"
+  (habitAccent). Icons: wb_sunny / wb_twilight / cloud / foggy /
+  umbrella / thunderstorm (outlined). `weatherColor` / `weatherIcon`
+  are the only maps.
+- **CheckInSheet**: 3×2 grid of weather tiles. Picking one fills it with
+  its color (22%), bounces the icon (1.0 → 1.15, elasticOut) and dims the
+  rest to 45%; a reply line fades in ("Rain passes. Be gentle with
+  yourself."). Rainy / foggy / stormy also show "Try a 1-minute pause",
+  which saves, then opens /pause. Then optional "What's behind it?" chips
+  (sleep, work, family, friends, health, food, money, me time — stored in
+  English) and an optional one-line note. "Check in" pill in the weather's
+  color; no weather picked → ShakeWidget.
+- **Today's forecast**: today's check-ins left → right by time, each an
+  icon in its color over "9:12" — like a weather app's hourly strip. Tap
+  one → CheckInDetailSheet (weather, time, tags, note, Delete with
+  AlertDialog). Trailing "+" chip checks in again.
+- **This week** (Mindfulness tab only): Mon–Sun, each day's dominant
+  weather (most frequent, ties → latest; pure `dominantWeather`), a faint
+  dot for no check-in, today ringed.
+- Data: `MoodCheckin` {id, userId, weather, tags, note?, checkedAt (UTC),
+  createdAt, syncStatus}; table `mood_checkins`; Hive box `mood_checkins`
+  (account box). Optimistic + upsert like breathing sessions; SyncService
+  retries pending and refreshes. Providers: `moodCheckinsProvider` (all,
+  newest first), `todayCheckinsProvider`, `weekWeatherProvider`; every
+  write goes through `MoodCheckinsController` (save / delete).
+
+**Today's word** (daily intention)
+- One word or short phrase (≤ 24 chars) to carry through the day.
+- **IntentionSheet** "Pick a word for today": the word shown big (32 bold,
+  journalAccent), popping in (scale + fade, 250ms) on every change; a
+  "Surprise me" dice button (casino_outlined) picks a random suggestion;
+  suggestion chips (Patient, Present, Kind, Brave, Gentle, Focused,
+  Curious, Grateful, Calm, Playful, Honest, Steady — localized, stored as
+  shown); "Or your own" field; "Set word". Empty → ShakeWidget.
+- **Evening** (from 17:00, word set, not reflected): "Did you live
+  <word> today?" — Yes! / A little / Not today. Each pops with a reply
+  ("Lovely.", "A little counts.", "Tomorrow's a new word.").
+- **Home header pill** (under the greeting, above the quote), by
+  `intentionPhase(intention, now)` (pure): none → "Pick a word for today"
+  (outlined); set → "Today's word · Patient"; evening → "Did you live
+  Patient today?"; reflected → "Patient" + the reflection icon. Tap opens
+  the sheet in the matching mode.
+- Data: `DailyIntention` {day (local yyyy-MM-dd), word, reflection?
+  (lived | partly | notToday), updatedAt, syncStatus}; table
+  `daily_intentions` (unique user_id + day, upsert on it); Hive box
+  `daily_intentions` keyed by day (account box). Controller:
+  `DailyIntentionController` (setWord / reflect), provider
+  `todayIntentionProvider`.
+
+**Mindful bell** (phones; hidden on web)
+- Settings → Notifications: "Mindful bell" switch + "1 / 3 / 5 a day"
+  chips; secure storage `mindful_bell` = 0 (off, default) / 1 / 3 / 5.
+  Device preference — kept on sign-out.
+- Times: between 09:00 and 20:00, the window split into N equal slots,
+  one random minute in each (so bells are never bunched). Seeded by the
+  date (`bellTimesFor(day, count)`, pure), so re-scheduling on every start
+  never moves a bell. Scheduled 7 days ahead (ids 5000–5034), one-shot,
+  inexact; reconciled on start + language change (`mindfulBellProvider`,
+  read from router.dart). Not opening the app for a week lets the bell go
+  quiet — fine.
+- Each bell is one of 6 prompts, rotating by day + slot: "Pause. Take
+  three slow breaths." / "What can you hear right now?" / "Unclench your
+  jaw. Drop your shoulders." / "Feel your feet on the ground." / "Look up.
+  Find one thing that's beautiful." / "How's the weather inside?". Payload
+  `pause` → /pause; the weather prompt's `checkin` → CheckInSheet.
+- Android channel `mindful_bell` (default importance).
+
+**Pause** (/pause, deferred) — a 1-minute reset
+GlassPageScaffold, exerciseAccent. Three practices as big cards:
+- **Three breaths** (~30s): a soft disc grows for 4s ("Breathe in"),
+  shrinks for 6s ("Breathe out"), × 3; three dots fill one per breath.
+- **5-4-3-2-1** (~1 min): one sense at a time — "5 things you can see",
+  4 touch, 3 hear, 2 smell, 1 taste. N empty dots; each tap anywhere fills
+  one with a pop; when full, the next sense slides in. Segment bar on top.
+- **Body check** (~40s): jaw → shoulders → hands → belly → feet, 8s each
+  ("Soften your jaw"), a progress ring per step; tap to skip ahead.
+Ending → "Welcome back." + "How's the weather now?" (→ CheckInSheet) +
+Done. Leaving early is fine; nothing is saved (pauses aren't tracked).
+Each practice is a small StatefulWidget driven by one
+AnimationController (no engine class). `disableAnimations` → no bounce/pop/slide; timers
+still run.
+
+**Where they show**
+- Home Mindfulness card (top → bottom): Inner weather row (forecast or
+  "How's the weather inside?" + "Check in"), plan, review, breathing,
+  "1-minute pause" (→ /pause).
+- Mindfulness tab: **Inner weather** section first (forecast + This week +
+  "Check in"), then Today's journal, then Breathing (whose card gains a
+  "1-minute pause" row on top). Two-pane: in the left column, same order.
+- Write menu on Mindfulness gains "Check in" (4th item).
+
+Not yet: weather in the recap / widgets / AI, intention history view,
+bell window or quiet days, Drive backup of check-ins / intentions.
 
 ### Exercise (breathing)
 No tab of its own — BreathingSection on Mindfulness.
@@ -753,7 +864,8 @@ Opened only from the Home gear. Rows:
 - Drive backup: connect/disconnect, last backup, pending count, back up
   now, auto-backup. Drive restore: month picker, preview, warning,
   skip-existing import.
-- Notifications (hidden on web): journal 8am and 10pm toggles.
+- Notifications (hidden on web): journal 8am and 10pm toggles; mindful
+  bell (off / 1 / 3 / 5 a day).
 - Monthly recap: revisit.
 - Account: photo, name, email, sign out.
 - Debug (kDebugMode): reset onboarding; schedule a test notification (id
@@ -773,6 +885,7 @@ Opened only from the Home gear. Rows:
 | 4001 | budget reset (1st of month) — "New month, new budget…" |
 | 4002 | food scan progress/failure (payload → /home/ai) |
 | 4003 | money advice progress/failure (payload `money_advice` → /home/money) |
+| 5000–5034 | mindful bell (≤ 5 a day × 7 days ahead) |
 | 9001 | Settings debug test |
 
 - Habit/task ids come from `NotificationIdAllocator` (Hive-backed): stable
@@ -1005,5 +1118,7 @@ horizon #F1E9D8):
   not financial advice and is never stored.
 - AI Lab: see its "Not" line.
 - Recap: not stored, no notification, no preferences, no sharing.
+- Mindful moments: no streaks or scores for moods/intentions, no
+  tracking of pauses, no AI reading moods (see its "Not yet" line).
 - Exercise: breathing only; no reminders, no Monthly Recap/Home stats, no
   custom ambience upload, no Drive backup, no background playback.

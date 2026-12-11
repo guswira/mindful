@@ -11,5 +11,7 @@ class SupabaseConstants {
   static const String moneyLinksTable = 'money_links';
   static const String foodScansTable = 'food_scans';
   static const String breathingSessionsTable = 'breathing_sessions';
+  static const String moodCheckinsTable = 'mood_checkins';
+  static const String dailyIntentionsTable = 'daily_intentions';
   static const String photosBucket = 'photos';
 }

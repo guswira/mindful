@@ -6,6 +6,7 @@ import '../../features/habits/presentation/add_habit_sheet.dart';
 import '../../features/journal/domain/journal_entry.dart';
 import '../../features/journal/presentation/add_journal_sheet.dart';
 import '../../features/journal/presentation/journal_labels.dart';
+import '../../features/mindful/presentation/check_in_sheet.dart';
 import '../../features/money/domain/entry_type.dart';
 import '../../features/money/presentation/add_money_sheet.dart';
 import '../../features/tasks/presentation/add_task_sheet.dart';
@@ -90,6 +91,12 @@ List<WriteOption> writeOptionsFor(BuildContext context, int? tabIndex) {
       journal(JournalType.plan, l10n.writeTodayPlan),
       journal(JournalType.review, l10n.writeReviewToday),
       journal(JournalType.gratitude, l10n.writeGratitude),
+      (
+        icon: Icons.wb_twilight_outlined,
+        color: glass.writeAccent,
+        label: l10n.writeCheckIn,
+        sheet: const CheckInSheet(),
+      ),
     ],
     WriteMenuTab.money => [
       money(EntryType.spending, l10n.writeAddSpending, glass.moneySpending),

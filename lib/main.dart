@@ -21,6 +21,7 @@ import 'core/theme/glass_style.dart';
 import 'core/theme/glass_style_controller.dart';
 import 'features/habits/data/habit_reminders_controller.dart';
 import 'features/habits/presentation/widget_habit_log_sync.dart';
+import 'features/mindful/presentation/mindful_bell_controller.dart';
 import 'features/settings/data/journal_reminders_controller.dart';
 import 'features/tasks/data/task_reminders_controller.dart';
 import 'shared/services/notification_service.dart';
@@ -106,7 +107,8 @@ Future<void> main() async {
     container
       ..refresh(journalRemindersProvider)
       ..refresh(taskRemindersProvider)
-      ..refresh(habitRemindersProvider);
+      ..refresh(habitRemindersProvider)
+      ..refresh(mindfulBellProvider);
     final notifications = await container.read(
       notificationServiceProvider.future,
     );

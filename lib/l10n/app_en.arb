@@ -1299,5 +1299,137 @@
   "loginFeatureAiTitle": "AI food check",
   "loginFeatureAiBody": "Snap a photo of your meal for a quick nutrition estimate.",
   "loginFeatureRecapTitle": "Monthly recap",
-  "loginFeatureRecapBody": "Look back on your month, story-style, and keep the streak going."
+  "loginFeatureRecapBody": "Look back on your month, story-style, and keep the streak going.",
+  "weatherSunny": "Bright",
+  "weatherPartlyCloudy": "Mixed",
+  "weatherCloudy": "Flat",
+  "weatherFoggy": "Tired",
+  "weatherRainy": "Low",
+  "weatherStormy": "Tense",
+  "weatherReplySunny": "Soak it up.",
+  "weatherReplyPartlyCloudy": "A bit of everything — that's okay.",
+  "weatherReplyCloudy": "Flat days count too.",
+  "weatherReplyFoggy": "Go easy. Rest is allowed.",
+  "weatherReplyRainy": "Rain passes. Be gentle with yourself.",
+  "weatherReplyStormy": "Storms pass. One breath at a time.",
+  "checkinTagSleep": "Sleep",
+  "checkinTagWork": "Work",
+  "checkinTagFamily": "Family",
+  "checkinTagFriends": "Friends",
+  "checkinTagHealth": "Health",
+  "checkinTagFood": "Food",
+  "checkinTagMoney": "Money",
+  "checkinTagMeTime": "Me time",
+  "checkInTitle": "What's the weather inside?",
+  "checkInBehindIt": "What's behind it?",
+  "checkInNoteHint": "Anything else? (optional)",
+  "checkInSave": "Check in",
+  "checkInTryPause": "Try a 1-minute pause",
+  "checkInSaved": "Checked in",
+  "checkInDeleteTitle": "Delete this check-in?",
+  "checkInDeleteBody": "This can't be undone.",
+  "checkInDeleteError": "Couldn't delete. Check your connection and try again.",
+  "innerWeatherTitle": "Inner weather",
+  "innerWeatherPrompt": "How's the weather inside?",
+  "innerWeatherPromptSubtitle": "A two-second check-in",
+  "innerWeatherToday": "Today's forecast",
+  "innerWeatherWeek": "This week",
+  "innerWeatherAgain": "Check in again",
+  "innerWeatherAt": "{weather} at {time}",
+  "@innerWeatherAt": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "innerWeatherNone": "No check-in",
+  "homeMindfulPauseTitle": "1-minute pause",
+  "homeMindfulPauseSubtitle": "Reset in a minute",
+  "homeMindfulPauseAction": "Pause",
+  "writeCheckIn": "Check in",
+  "intentionPickTitle": "Pick a word for today",
+  "intentionTodayPill": "Today's word · {word}",
+  "@intentionTodayPill": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "intentionReflectPill": "Did you live \"{word}\" today?",
+  "@intentionReflectPill": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "intentionSurprise": "Surprise me",
+  "intentionOwnHint": "Or write your own",
+  "intentionSet": "Set word",
+  "intentionReflectTitle": "Did you live it?",
+  "intentionLived": "Yes!",
+  "intentionPartly": "A little",
+  "intentionNotToday": "Not today",
+  "intentionReplyLived": "Lovely. Keep it close tomorrow too.",
+  "intentionReplyPartly": "A little counts.",
+  "intentionReplyNotToday": "Tomorrow's a new word.",
+  "intentionChange": "Change word",
+  "intentionSuggestions": "Patient|Present|Kind|Brave|Gentle|Focused|Curious|Grateful|Calm|Playful|Honest|Steady",
+  "settingsMindfulBellTitle": "Mindful bell",
+  "settingsMindfulBellOff": "A gentle pause a few times a day",
+  "settingsMindfulBellOn": "{count}× a day, between 9:00 and 20:00",
+  "@settingsMindfulBellOn": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "settingsMindfulBellCount": "{count}× a day",
+  "@settingsMindfulBellCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "notifMindfulBellChannelName": "Mindful bell",
+  "notifMindfulBellChannelDescription": "Gentle pauses during the day",
+  "notifMindfulBellTitle": "Mindful bell",
+  "bellPromptBreaths": "Pause. Take three slow breaths.",
+  "bellPromptHear": "What can you hear right now?",
+  "bellPromptShoulders": "Unclench your jaw. Drop your shoulders.",
+  "bellPromptFeet": "Feel your feet on the ground.",
+  "bellPromptBeauty": "Look up. Find one thing that's beautiful.",
+  "pauseTitle": "Take a pause",
+  "pauseSubtitle": "One minute. Nothing to get right.",
+  "pauseBreathsTitle": "Three breaths",
+  "pauseBreathsSubtitle": "About 30 seconds",
+  "pauseGroundingTitle": "5-4-3-2-1",
+  "pauseGroundingSubtitle": "Come back to your senses",
+  "pauseBodyTitle": "Body check",
+  "pauseBodySubtitle": "Soften from head to toe",
+  "pauseBreatheIn": "Breathe in",
+  "pauseBreatheOut": "Breathe out",
+  "pauseTapToStart": "Tap to start",
+  "pauseSenseSee": "5 things you can see",
+  "pauseSenseTouch": "4 things you can touch",
+  "pauseSenseHear": "3 things you can hear",
+  "pauseSenseSmell": "2 things you can smell",
+  "pauseSenseTaste": "1 thing you can taste",
+  "pauseGroundingTap": "Tap for each one you notice",
+  "pauseBodyJaw": "Soften your jaw",
+  "pauseBodyShoulders": "Let your shoulders drop",
+  "pauseBodyHands": "Unclench your hands",
+  "pauseBodyBelly": "Let your belly be soft",
+  "pauseBodyFeet": "Feel your feet, heavy and warm",
+  "pauseTapToSkip": "Tap to move on",
+  "pauseDoneTitle": "Welcome back.",
+  "pauseDoneWeather": "How's the weather now?",
+  "pauseAgain": "Another one"
 }

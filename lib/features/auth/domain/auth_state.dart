@@ -11,6 +11,7 @@ import '../../../shared/services/widget_service.dart';
 import '../../exercise/data/breathing_session_repository.dart';
 import '../../habits/data/habit_repository.dart';
 import '../../journal/data/journal_repository.dart';
+import '../../mindful/data/mindful_repositories.dart';
 import '../../money/data/money_partner_repository.dart';
 import '../../money/data/money_repository.dart';
 import '../../tasks/data/task_repository.dart';
@@ -129,6 +130,8 @@ class AuthNotifier extends _$AuthNotifier {
     MoneyPartnerRepository.partnerBoxName,
     MoneyPartnerRepository.entriesBoxName,
     BreathingSessionRepository.boxName,
+    MoodCheckinRepository.boxName,
+    DailyIntentionRepository.boxName,
   ];
 
   /// Signs out, then drops everything that belonged to the account: its
