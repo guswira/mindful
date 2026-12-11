@@ -2601,4 +2601,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String aiHistoryTokens(int prompt, int reply) {
     return '$prompt → $reply tokens';
   }
+
+  @override
+  String get recapWeatherHeroLabel => 'check-ins with yourself';
+
+  @override
+  String get recapStatMostCommonWeather => 'Most often';
+
+  @override
+  String get recapStatDaysCheckedIn => 'Days checked in';
+
+  @override
+  String get recapStatBrightDays => 'Bright days';
+
+  @override
+  String recapWeatherInsight(String routine) {
+    return 'On days you did $routine, your inner weather was brighter.';
+  }
+
+  @override
+  String get recapWeatherGreat =>
+      'You checked in with yourself almost every day. That\'s the practice.';
+
+  @override
+  String get recapWeatherGood =>
+      'You kept noticing how you feel. Keep it going.';
+
+  @override
+  String get recapWeatherStarting =>
+      'A few check-ins already — every one counts.';
+
+  @override
+  String get recapWeatherEmpty =>
+      'Try a two-second check-in: how\'s the weather inside?';
 }

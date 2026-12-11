@@ -1,3 +1,5 @@
+import 'weather_recap.dart';
+
 /// How well a recap slide's month went — picks that slide's motivation
 /// line, so a quiet month gets encouragement instead of a scolding.
 enum RecapTone { great, good, starting, empty }
@@ -12,6 +14,11 @@ class MonthlyRecap {
     required this.tasks,
     required this.cashflow,
     required this.ai,
+    this.weather = const WeatherRecap(
+      checkIns: 0,
+      daysCheckedIn: 0,
+      brightDays: 0,
+    ),
   });
 
   /// The 1st of the recapped month.
@@ -28,6 +35,9 @@ class MonthlyRecap {
   /// Null when the scans couldn't be loaded (they live in Supabase only,
   /// with no offline cache).
   final AiRecap? ai;
+
+  /// Inner-weather check-ins and which routine lined up with brighter days.
+  final WeatherRecap weather;
 }
 
 /// Habit check-ins over the month.

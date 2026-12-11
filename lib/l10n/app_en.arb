@@ -1512,5 +1512,21 @@
         "type": "int"
       }
     }
-  }
+  },
+  "recapWeatherHeroLabel": "check-ins with yourself",
+  "recapStatMostCommonWeather": "Most often",
+  "recapStatDaysCheckedIn": "Days checked in",
+  "recapStatBrightDays": "Bright days",
+  "recapWeatherInsight": "On days you did {routine}, your inner weather was brighter.",
+  "@recapWeatherInsight": {
+    "placeholders": {
+      "routine": {
+        "type": "String"
+      }
+    }
+  },
+  "recapWeatherGreat": "You checked in with yourself almost every day. That's the practice.",
+  "recapWeatherGood": "You kept noticing how you feel. Keep it going.",
+  "recapWeatherStarting": "A few check-ins already — every one counts.",
+  "recapWeatherEmpty": "Try a two-second check-in: how's the weather inside?"
 }

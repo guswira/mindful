@@ -2,11 +2,13 @@ import '../../../shared/domain/gentle_streak.dart';
 import '../../ai/domain/food_scan.dart';
 import '../../habits/domain/habit.dart';
 import '../../habits/domain/habit_log.dart';
+import '../../mindful/domain/mood_checkin.dart';
 import '../../money/domain/budget_type.dart';
 import '../../money/domain/entry_type.dart';
 import '../../money/domain/money_entry.dart';
 import '../../tasks/domain/task.dart';
 import 'monthly_recap.dart';
+import 'weather_recap.dart';
 
 /// Computes [month]'s recap from already-loaded data. Pure, so the stats
 /// can be tested without Hive or Supabase.
@@ -23,6 +25,7 @@ MonthlyRecap buildMonthlyRecap({
   required String currency,
   double? monthlyBudget,
   List<FoodScan>? foodScans,
+  List<MoodCheckin> moodCheckins = const [],
 }) {
   final start = DateTime(month.year, month.month);
   final monthEnd = DateTime(month.year, month.month + 1, 0);
@@ -36,6 +39,13 @@ MonthlyRecap buildMonthlyRecap({
     tasks: _tasks(start, monthEnd, lastDay, tasks),
     cashflow: _cashflow(start, lastDay, moneyEntries, currency, monthlyBudget),
     ai: foodScans == null ? null : _ai(start, monthEnd, foodScans),
+    weather: buildWeatherRecap(
+      start: start,
+      lastDay: lastDay,
+      checkins: moodCheckins,
+      habits: habits,
+      habitLogs: habitLogs,
+    ),
   );
 }
 

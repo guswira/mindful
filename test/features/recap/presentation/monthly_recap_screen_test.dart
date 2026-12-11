@@ -81,6 +81,11 @@ void main() {
     expect(find.text('83%'), findsOneWidget);
     expect(find.textContaining('Incredible consistency!'), findsOneWidget);
 
+    // Inner weather — no check-ins in this recap.
+    await _tapNext(tester);
+    expect(find.text('INNER WEATHER'), findsOneWidget);
+    expect(find.textContaining('Try a two-second check-in'), findsOneWidget);
+
     await _tapNext(tester);
     expect(find.text('9'), findsOneWidget);
     expect(find.textContaining('You crushed your to-do list'), findsOneWidget);

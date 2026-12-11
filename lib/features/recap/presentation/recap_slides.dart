@@ -3,11 +3,14 @@ import 'package:intl/intl.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
+import '../../mindful/presentation/mindful_labels.dart';
 import '../../money/presentation/money_labels.dart';
 import '../domain/monthly_recap.dart';
+import '../domain/weather_recap.dart';
 import 'recap_slide_data.dart';
 
-/// The slideshow for [recap]: intro, routines, tasks, cashflow, AI, outro.
+/// The slideshow for [recap]: intro, routines, inner weather, tasks,
+/// cashflow, AI, outro.
 List<RecapSlideData> buildRecapSlides(
   MonthlyRecap recap,
   AppLocalizations l10n,
@@ -29,6 +32,7 @@ List<RecapSlideData> buildRecapSlides(
       motivation: l10n.recapIntroMotivation,
     ),
     _routines(recap.routines, l10n, glass),
+    _weather(recap.weather, l10n, glass),
     _tasks(recap.tasks, l10n, glass),
     _cashflow(recap.cashflow, l10n, glass),
     _ai(recap.ai, l10n, glass),
@@ -160,6 +164,43 @@ RecapSlideData _cashflow(
     ),
   );
 }
+
+RecapSlideData _weather(
+  WeatherRecap w,
+  AppLocalizations l10n,
+  GlassTheme glass,
+) => RecapSlideData(
+  accent: glass.writeAccent,
+  icon: Icons.wb_twilight_outlined,
+  title: l10n.innerWeatherTitle,
+  heroValue: w.checkIns.toDouble(),
+  formatHero: _count,
+  heroLabel: l10n.recapWeatherHeroLabel,
+  stats: [
+    if (w.mostCommon case final weather?)
+      (
+        value: weatherLabel(l10n, weather),
+        label: l10n.recapStatMostCommonWeather,
+      ),
+    if (w.checkIns > 0) ...[
+      (
+        value: l10n.recapDays(w.daysCheckedIn),
+        label: l10n.recapStatDaysCheckedIn,
+      ),
+      (value: l10n.recapDays(w.brightDays), label: l10n.recapStatBrightDays),
+    ],
+  ],
+  motivation: switch (w.brightestRoutine) {
+    final routine? => l10n.recapWeatherInsight(routine),
+    null => _toneLine(
+      w.tone,
+      great: l10n.recapWeatherGreat,
+      good: l10n.recapWeatherGood,
+      starting: l10n.recapWeatherStarting,
+      empty: l10n.recapWeatherEmpty,
+    ),
+  },
+);
 
 RecapSlideData _ai(AiRecap? a, AppLocalizations l10n, GlassTheme glass) =>
     RecapSlideData(

@@ -755,5 +755,14 @@
   "aiHistoryApiError": "Galat AI",
   "aiHistoryKcal": "{name} · {kcal} kkal",
   "aiHistorySeconds": "{seconds} dtk",
-  "aiHistoryTokens": "{prompt} → {reply} token"
+  "aiHistoryTokens": "{prompt} → {reply} token",
+  "recapWeatherHeroLabel": "check-in dengan dirimu",
+  "recapStatMostCommonWeather": "Paling sering",
+  "recapStatDaysCheckedIn": "Hari check-in",
+  "recapStatBrightDays": "Hari cerah",
+  "recapWeatherInsight": "Di hari kamu melakukan {routine}, cuaca hatimu lebih cerah.",
+  "recapWeatherGreat": "Kamu menyapa dirimu hampir setiap hari. Itulah latihannya.",
+  "recapWeatherGood": "Kamu terus memperhatikan perasaanmu. Lanjutkan.",
+  "recapWeatherStarting": "Sudah beberapa check-in — setiap satu berarti.",
+  "recapWeatherEmpty": "Coba check-in dua detik: bagaimana cuaca hatimu?"
 }

@@ -5,6 +5,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../ai/data/food_scan_repository.dart';
 import '../../ai/domain/food_scan.dart';
 import '../../habits/data/habit_repository.dart';
+import '../../mindful/data/mindful_repositories.dart';
 import '../../money/data/money_repository.dart';
 import '../../money/domain/budget_type.dart';
 import '../../tasks/data/task_repository.dart';
@@ -48,6 +49,9 @@ Future<MonthlyRecap> monthlyRecap(Ref ref, DateTime month) async {
         .getBudgetSettings(BudgetType.monthly)
         ?.amount,
     foodScans: foodScans,
+    moodCheckins: (await ref.watch(
+      moodCheckinRepositoryProvider.future,
+    )).getAll(),
   );
 }
 

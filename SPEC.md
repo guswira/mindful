@@ -632,7 +632,7 @@ survives leaving; a numbered badge turns into a check, the next step gets
   "1-minute pause" row on top). Two-pane: in the left column, same order.
 - Write menu on Mindfulness gains "Check in" (4th item).
 
-Not yet: weather in the recap / widgets / AI, intention history view,
+Not yet: weather on widgets, intention history view,
 bell window or quiet days, Drive backup of check-ins / intentions.
 
 ### Exercise (breathing)
@@ -882,11 +882,19 @@ Story-style look back at one month, computed on demand, never stored.
     spendingTowardBudget), no-spend days, top category
   - AI: scans, total/avg kcal, most-scanned food (Supabase only, 10s;
     null → "couldn't load")
+  - inner weather (recap/domain/weather_recap.dart): check-ins, days
+    checked in, bright days (dominant sunny / partly cloudy), most
+    common weather, and the routine whose done days averaged ≥ 0.5
+    brighter (0 stormy – 5 sunny) than other check-in days, with ≥ 3
+    days on each side → "On days you did Gym, your inner weather was
+    brighter." Tone counts check-ins (≥ 20 great, ≥ 8 good) — feelings
+    are never graded.
 - **Tone** per section (great / good / starting / empty) picks an
   encouraging line — never a scolding. Routines/tasks ≥ 80% great, ≥ 50%
   good; cashflow under budget (or net ≥ 0 without one) great, net ≥ 0
   good; AI ≥ 10 great, ≥ 4 good, ≥ 1 starting.
-- **Slides**: Intro, Routines, Tasks, Cashflow, AI Lab, Outro ("Keep
+- **Slides**: Intro, Routines, Inner weather, Tasks, Cashflow, AI Lab,
+  Outro ("Keep
   going!", Done). Each: accent icon badge, label, count-up hero (1.2s),
   stat chips, motivation card. Segment progress bars + close; auto-advance
   7s; tap right ⅔ next / left ⅓ back; swipe; hold to pause.

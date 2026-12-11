@@ -4640,6 +4640,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{prompt} → {reply} tokens'**
   String aiHistoryTokens(int prompt, int reply);
+
+  /// No description provided for @recapWeatherHeroLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'check-ins with yourself'**
+  String get recapWeatherHeroLabel;
+
+  /// No description provided for @recapStatMostCommonWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Most often'**
+  String get recapStatMostCommonWeather;
+
+  /// No description provided for @recapStatDaysCheckedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Days checked in'**
+  String get recapStatDaysCheckedIn;
+
+  /// No description provided for @recapStatBrightDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright days'**
+  String get recapStatBrightDays;
+
+  /// No description provided for @recapWeatherInsight.
+  ///
+  /// In en, this message translates to:
+  /// **'On days you did {routine}, your inner weather was brighter.'**
+  String recapWeatherInsight(String routine);
+
+  /// No description provided for @recapWeatherGreat.
+  ///
+  /// In en, this message translates to:
+  /// **'You checked in with yourself almost every day. That\'s the practice.'**
+  String get recapWeatherGreat;
+
+  /// No description provided for @recapWeatherGood.
+  ///
+  /// In en, this message translates to:
+  /// **'You kept noticing how you feel. Keep it going.'**
+  String get recapWeatherGood;
+
+  /// No description provided for @recapWeatherStarting.
+  ///
+  /// In en, this message translates to:
+  /// **'A few check-ins already — every one counts.'**
+  String get recapWeatherStarting;
+
+  /// No description provided for @recapWeatherEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Try a two-second check-in: how\'s the weather inside?'**
+  String get recapWeatherEmpty;
 }
 
 class _AppLocalizationsDelegate
