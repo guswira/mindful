@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/spacing.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
+import '../../../shared/domain/gentle_streak.dart';
 import '../../../shared/widgets/glass_bottom_sheet.dart';
 import '../domain/habit.dart';
 import '../domain/habit_action_summary.dart';
@@ -15,38 +16,17 @@ import 'habit_detail_controller.dart';
 import 'habit_detail_screen.dart';
 import 'habit_form.dart';
 
-/// A habit's current and longest streak, computed over whichever months are
-/// loaded — not necessarily the habit's entire history. See
-/// [HabitDetailController].
+/// A habit's current and longest gentle streak (a rest day a week doesn't
+/// break it), computed over whichever months are loaded — not necessarily
+/// the habit's entire history. See [HabitDetailController].
 ({int current, int longest}) _computeStreaks(
   Map<DateTime, HabitLog> logsByDate,
 ) {
-  if (logsByDate.isEmpty) {
-    return (current: 0, longest: 0);
-  }
-  final days = logsByDate.keys.toList()..sort();
-
-  var longest = 1;
-  var run = 1;
-  for (var i = 1; i < days.length; i++) {
-    run = days[i].difference(days[i - 1]).inDays == 1 ? run + 1 : 1;
-    if (run > longest) {
-      longest = run;
-    }
-  }
-
-  var cursor = DateTime.now();
-  cursor = DateTime(cursor.year, cursor.month, cursor.day);
-  if (!logsByDate.containsKey(cursor)) {
-    cursor = cursor.subtract(const Duration(days: 1));
-  }
-  var current = 0;
-  while (logsByDate.containsKey(cursor)) {
-    current++;
-    cursor = cursor.subtract(const Duration(days: 1));
-  }
-
-  return (current: current, longest: longest);
+  final days = logsByDate.keys.toSet();
+  return (
+    current: gentleCurrentStreak(days, DateTime.now()),
+    longest: gentleLongestStreak(days),
+  );
 }
 
 /// Streaks, the swipeable month calendar (tap a day to view/change its

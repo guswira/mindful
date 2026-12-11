@@ -1,3 +1,4 @@
+import '../../../shared/domain/gentle_streak.dart';
 import 'breathing_session.dart';
 
 /// Sessions and time spent on one calendar day.
@@ -69,20 +70,7 @@ ExerciseStats buildExerciseStats(
   return ExerciseStats(
     totalSessions: sessions.length,
     totalTime: totalTime,
-    currentStreak: _streak(byDay.keys.toSet(), now),
+    currentStreak: gentleCurrentStreak(byDay.keys.toSet(), now),
     byDay: byDay,
   );
-}
-
-int _streak(Set<DateTime> days, DateTime now) {
-  var day = DateTime(now.year, now.month, now.day);
-  if (!days.contains(day)) {
-    day = DateTime(day.year, day.month, day.day - 1);
-  }
-  var streak = 0;
-  while (days.contains(day)) {
-    streak++;
-    day = DateTime(day.year, day.month, day.day - 1);
-  }
-  return streak;
 }

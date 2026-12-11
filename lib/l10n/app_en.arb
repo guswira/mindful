@@ -1442,5 +1442,7 @@
         "type": "String"
       }
     }
-  }
+  },
+  "habitFreshStart": "Fresh start",
+  "habitRestDayHint": "One rest day a week won't break a streak."
 }

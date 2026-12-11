@@ -1083,6 +1083,13 @@ context). Never edit lib/l10n/generated/.
   that starts it) — never a bare "No X yet".
 - Unsynced dot: small and subtle.
 - Respect `MediaQuery.disableAnimations` everywhere motion is decorative.
+- **Gentle streaks** (shared/domain/gentle_streak.dart — the only streak
+  rule: routines, breathing, recap): one missed day a week is a rest day —
+  kept, not counted; two misses in a row (or two rests within 7 days) end
+  it. Today still open counts back from yesterday, which may be the rest.
+  A broken streak reads "Fresh start", never 0; the routine detail notes
+  "One rest day a week won't break a streak." (Native widgets' journal
+  streak is still strict.)
 
 ---
 

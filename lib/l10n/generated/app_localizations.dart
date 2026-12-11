@@ -4424,6 +4424,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From {date}'**
   String gratitudeMemoryFrom(String date);
+
+  /// No description provided for @habitFreshStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Fresh start'**
+  String get habitFreshStart;
+
+  /// No description provided for @habitRestDayHint.
+  ///
+  /// In en, this message translates to:
+  /// **'One rest day a week won\'t break a streak.'**
+  String get habitRestDayHint;
 }
 
 class _AppLocalizationsDelegate

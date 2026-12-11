@@ -2473,4 +2473,11 @@ class AppLocalizationsId extends AppLocalizations {
   String gratitudeMemoryFrom(String date) {
     return 'Dari $date';
   }
+
+  @override
+  String get habitFreshStart => 'Mulai lagi';
+
+  @override
+  String get habitRestDayHint =>
+      'Satu hari istirahat seminggu tak memutus runtutan.';
 }

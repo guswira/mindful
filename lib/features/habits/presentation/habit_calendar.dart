@@ -6,7 +6,8 @@ import '../../../core/theme/glass_theme.dart';
 import 'habit_form.dart';
 import '../domain/habit_log.dart';
 
-/// Current and longest streak, side by side, both in habitAccent.
+/// Current and longest streak, side by side, both in habitAccent, over a
+/// line on rest days. A broken streak reads "Fresh start", not 0.
 class HabitStreakRow extends StatelessWidget {
   const HabitStreakRow({
     required this.current,
@@ -20,18 +21,31 @@ class HabitStreakRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+    final l10n = context.l10n;
+    return Column(
       children: [
-        _StreakStat(
-          label: context.l10n.habitCurrentStreak,
-          value: current,
-          color: glass.habitAccent,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          children: [
+            _StreakStat(
+              label: l10n.habitCurrentStreak,
+              value: current == 0 && longest > 0
+                  ? l10n.habitFreshStart
+                  : '$current',
+              color: glass.habitAccent,
+            ),
+            _StreakStat(
+              label: l10n.habitLongestStreak,
+              value: '$longest',
+              color: glass.habitAccent,
+            ),
+          ],
         ),
-        _StreakStat(
-          label: context.l10n.habitLongestStreak,
-          value: longest,
-          color: glass.habitAccent,
+        const SizedBox(height: 6),
+        Text(
+          l10n.habitRestDayHint,
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 12, color: glass.textMuted),
         ),
       ],
     );
@@ -46,7 +60,7 @@ class _StreakStat extends StatelessWidget {
   });
 
   final String label;
-  final int value;
+  final String value;
   final Color color;
 
   @override
@@ -54,7 +68,7 @@ class _StreakStat extends StatelessWidget {
     return Column(
       children: [
         Text(
-          '$value',
+          value,
           style: Theme.of(
             context,
           ).textTheme.headlineMedium?.copyWith(color: color),

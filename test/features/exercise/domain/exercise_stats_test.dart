@@ -32,19 +32,19 @@ void main() {
     expect(stats.monthActivity(DateTime(2026, 9)).time.inSeconds, 30);
   });
 
-  test('streak counts back from yesterday when today has no session', () {
+  test('streak counts back from yesterday, over one rest day', () {
     final stats = buildExerciseStats([
       testSession(id: 'a', startedAt: DateTime(2026, 10, 14, 7)),
       testSession(id: 'b', startedAt: DateTime(2026, 10, 13, 7)),
       testSession(id: 'c', startedAt: DateTime(2026, 10, 11, 7)),
     ], now);
 
-    expect(stats.currentStreak, 2);
+    expect(stats.currentStreak, 3);
   });
 
-  test('a gap before yesterday ends the streak', () {
+  test('two missed days in a row end the streak', () {
     final stats = buildExerciseStats([
-      testSession(id: 'a', startedAt: DateTime(2026, 10, 13, 7)),
+      testSession(id: 'a', startedAt: DateTime(2026, 10, 12, 7)),
     ], now);
 
     expect(stats.currentStreak, 0);

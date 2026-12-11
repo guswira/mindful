@@ -1,3 +1,4 @@
+import '../../../shared/domain/gentle_streak.dart';
 import '../../ai/domain/food_scan.dart';
 import '../../habits/domain/habit.dart';
 import '../../habits/domain/habit_log.dart';
@@ -83,11 +84,8 @@ RoutineRecap _routines(
       best = habit;
       bestCount = habitDays.length;
     }
-    var run = 0;
-    for (final day in days) {
-      run = habitDays.contains(day) ? run + 1 : 0;
-      if (run > longestStreak) longestStreak = run;
-    }
+    final run = gentleLongestStreak(habitDays);
+    if (run > longestStreak) longestStreak = run;
   }
 
   return RoutineRecap(

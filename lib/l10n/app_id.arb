@@ -719,5 +719,7 @@
   "gratitudeMemoryTitle": "Kenangan baik",
   "gratitudeMemoryYearAgo": "Setahun lalu hari ini",
   "gratitudeMemoryMonthAgo": "Sebulan lalu hari ini",
-  "gratitudeMemoryFrom": "Dari {date}"
+  "gratitudeMemoryFrom": "Dari {date}",
+  "habitFreshStart": "Mulai lagi",
+  "habitRestDayHint": "Satu hari istirahat seminggu tak memutus runtutan."
 }
