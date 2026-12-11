@@ -834,8 +834,13 @@ running → "Still working on your advice…".
 ### AI Lab (/home/ai) — experimental
 Always-visible ExperimentalBanner ("AI estimates may not be accurate…
 not medical advice"). Food Calorie Checker card: "Check food calories"
-(camera) + "Choose from gallery". "Recent scans" — last 10 FoodScanCards.
-Two-pane (SplitTabLayout): the lab on the left, AI history on the right.
+(camera) + "Choose from gallery". "More with AI" (AiFeaturesCard) — every
+other AI feature, one row each: Money advice (this month → money advice
+flow), Reflect on my week, Journal prompts (opens AddJournalSheet, where
+"Suggest a prompt" is). Phone: then "Recent scans" (last 10
+FoodScanCards) and the AI history preview. Two-pane (SplitTabLayout):
+the features on the left, the whole AI history on the right — saved
+scans included, so no Recent scans list there.
 
 **Gemini**
 - Calls go through Edge Function `gemini-proxy` (holds `GEMINI_API_KEY`;
@@ -891,6 +896,12 @@ Holds the root navigator/messenger/container, since it outlives the tab.
   throws.
 - Hive box `ai_requests` (account box, cleared on sign-out), newest
   200 kept. Device-local: not synced, not backed up.
+- Saved food scans are folded in (`mergeAiHistory`,
+  ai/domain/ai_history_merge.dart; last 100 scans): a scan with the same
+  food saved ≤ 30 min after a logged request attaches to it (the row
+  opens the scan); any other — saved before the log existed or on
+  another device — is its own row with no duration. "Clear history"
+  clears only the log; scans stay.
 - Shown on the AI tab: two-pane → the right column (`AiHistoryView`:
   day headers, one glass card per request, "Clear history" with a
   confirm); phone → `AiHistorySection` under Recent scans (latest 3 +

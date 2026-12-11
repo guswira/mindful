@@ -2747,4 +2747,21 @@ class AppLocalizationsId extends AppLocalizations {
   String journalPromptsFailed(String message) {
     return 'Gagal mendapat ide: $message';
   }
+
+  @override
+  String get aiFeaturesTitle => 'Lainnya dengan AI';
+
+  @override
+  String get aiFeatureAdviceSubtitle =>
+      'Ke mana uang bulan ini, dan cara berhemat';
+
+  @override
+  String get aiFeatureAdviceAction => 'Tanya';
+
+  @override
+  String get aiFeaturePromptsSubtitle =>
+      'Ide untuk mulai menulis, di lembar jurnal';
+
+  @override
+  String get aiFeaturePromptsAction => 'Tulis';
 }

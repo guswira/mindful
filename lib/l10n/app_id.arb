@@ -800,5 +800,10 @@
   "notifReflectionResultChannelDescription": "Saat refleksi mingguan gagal ditulis",
   "journalSuggestPrompt": "Sarankan ide",
   "journalSuggestingPrompts": "Mencari ide…",
-  "journalPromptsFailed": "Gagal mendapat ide: {message}"
+  "journalPromptsFailed": "Gagal mendapat ide: {message}",
+  "aiFeaturesTitle": "Lainnya dengan AI",
+  "aiFeatureAdviceSubtitle": "Ke mana uang bulan ini, dan cara berhemat",
+  "aiFeatureAdviceAction": "Tanya",
+  "aiFeaturePromptsSubtitle": "Ide untuk mulai menulis, di lembar jurnal",
+  "aiFeaturePromptsAction": "Tulis"
 }

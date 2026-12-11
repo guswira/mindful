@@ -4910,6 +4910,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t get prompts: {message}'**
   String journalPromptsFailed(String message);
+
+  /// No description provided for @aiFeaturesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More with AI'**
+  String get aiFeaturesTitle;
+
+  /// No description provided for @aiFeatureAdviceSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where this month\'s money goes, and how to save'**
+  String get aiFeatureAdviceSubtitle;
+
+  /// No description provided for @aiFeatureAdviceAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask'**
+  String get aiFeatureAdviceAction;
+
+  /// No description provided for @aiFeaturePromptsSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ideas to get you writing, in the journal sheet'**
+  String get aiFeaturePromptsSubtitle;
+
+  /// No description provided for @aiFeaturePromptsAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Write'**
+  String get aiFeaturePromptsAction;
 }
 
 class _AppLocalizationsDelegate

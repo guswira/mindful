@@ -36,9 +36,12 @@ String _failureLabel(AppLocalizations l10n, String? errorType) =>
 /// One AI request: what it was for and what came back, when and how long
 /// it took, which model answered and the tokens used, and how it ended.
 class AiHistoryRow extends StatelessWidget {
-  const AiHistoryRow({required this.record, super.key});
+  const AiHistoryRow({required this.record, this.onTap, super.key});
 
   final AiRequestRecord record;
+
+  /// Opens what came back (a saved scan); null = not tappable.
+  final VoidCallback? onTap;
 
   String _title(AppLocalizations l10n) {
     final summary = record.summary;
@@ -53,7 +56,9 @@ class AiHistoryRow extends StatelessWidget {
     final seconds = record.duration.inMilliseconds / 1000;
     final parts = [
       DateFormat.jm().format(record.startedAt.toLocal()),
-      l10n.aiHistorySeconds(seconds.toStringAsFixed(1)),
+      // Zero for a saved scan whose request wasn't logged.
+      if (record.duration > Duration.zero)
+        l10n.aiHistorySeconds(seconds.toStringAsFixed(1)),
       ?record.model,
       if (record.promptTokens != null && record.replyTokens != null)
         l10n.aiHistoryTokens(record.promptTokens!, record.replyTokens!),
@@ -82,63 +87,66 @@ class AiHistoryRow extends StatelessWidget {
         _failureLabel(l10n, record.errorType),
       ),
     };
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Container(
-            width: 36,
-            height: 36,
-            alignment: Alignment.center,
-            decoration: BoxDecoration(
-              color: glass.aiAccent.withValues(alpha: 0.16),
-              borderRadius: BorderRadius.circular(10),
+    return InkWell(
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        child: Row(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Container(
+              width: 36,
+              height: 36,
+              alignment: Alignment.center,
+              decoration: BoxDecoration(
+                color: glass.aiAccent.withValues(alpha: 0.16),
+                borderRadius: BorderRadius.circular(10),
+              ),
+              child: Icon(
+                _kindIcon(record.kind),
+                size: 18,
+                color: glass.aiAccent,
+              ),
             ),
-            child: Icon(
-              _kindIcon(record.kind),
-              size: 18,
-              color: glass.aiAccent,
-            ),
-          ),
-          const SizedBox(width: 12),
-          Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  _title(l10n),
-                  maxLines: 2,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                    color: Colors.white,
+            const SizedBox(width: 12),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    _title(l10n),
+                    maxLines: 2,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: Colors.white,
+                    ),
                   ),
-                ),
-                const SizedBox(height: 3),
-                Text(
-                  _details(l10n),
-                  style: TextStyle(fontSize: 11, color: glass.textMuted),
-                ),
-              ],
+                  const SizedBox(height: 3),
+                  Text(
+                    _details(l10n),
+                    style: TextStyle(fontSize: 11, color: glass.textMuted),
+                  ),
+                ],
+              ),
             ),
-          ),
-          const SizedBox(width: 8),
-          Tooltip(
-            message: statusLabel,
-            child: Column(
-              children: [
-                Icon(statusIcon, size: 18, color: statusColor),
-                const SizedBox(height: 2),
-                Text(
-                  statusLabel,
-                  style: TextStyle(fontSize: 10, color: statusColor),
-                ),
-              ],
+            const SizedBox(width: 8),
+            Tooltip(
+              message: statusLabel,
+              child: Column(
+                children: [
+                  Icon(statusIcon, size: 18, color: statusColor),
+                  const SizedBox(height: 2),
+                  Text(
+                    statusLabel,
+                    style: TextStyle(fontSize: 10, color: statusColor),
+                  ),
+                ],
+              ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

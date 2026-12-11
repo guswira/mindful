@@ -2757,4 +2757,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String journalPromptsFailed(String message) {
     return 'Couldn\'t get prompts: $message';
   }
+
+  @override
+  String get aiFeaturesTitle => 'More with AI';
+
+  @override
+  String get aiFeatureAdviceSubtitle =>
+      'Where this month\'s money goes, and how to save';
+
+  @override
+  String get aiFeatureAdviceAction => 'Ask';
+
+  @override
+  String get aiFeaturePromptsSubtitle =>
+      'Ideas to get you writing, in the journal sheet';
+
+  @override
+  String get aiFeaturePromptsAction => 'Write';
 }

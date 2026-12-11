@@ -1592,5 +1592,10 @@
         "type": "String"
       }
     }
-  }
+  },
+  "aiFeaturesTitle": "More with AI",
+  "aiFeatureAdviceSubtitle": "Where this month's money goes, and how to save",
+  "aiFeatureAdviceAction": "Ask",
+  "aiFeaturePromptsSubtitle": "Ideas to get you writing, in the journal sheet",
+  "aiFeaturePromptsAction": "Write"
 }

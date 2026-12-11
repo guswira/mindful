@@ -9,7 +9,9 @@ import '../../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../../journal/presentation/journal_prompt_rows.dart';
+import '../../domain/ai_history_merge.dart';
 import 'ai_history_row.dart';
+import 'recent_scans_section.dart';
 
 /// Rows shown on the phone's AI tab before "View all".
 const int aiHistoryPreviewCount = 3;
@@ -77,7 +79,12 @@ class AiHistoryView extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
     final glass = Theme.of(context).extension<GlassTheme>()!;
-    final records = ref.watch(aiRequestHistoryProvider).valueOrNull ?? const [];
+    final logged = ref.watch(aiRequestHistoryProvider).valueOrNull ?? const [];
+    final history = mergeAiHistory(
+      logged,
+      ref.watch(historyScansProvider).valueOrNull ?? const [],
+    );
+    final records = history.records;
     final items = aiHistoryItems(records, DateTime.now(), l10n);
     return ListView.builder(
       padding: padding,
@@ -85,7 +92,8 @@ class AiHistoryView extends ConsumerWidget {
       itemBuilder: (context, index) {
         if (index == 0) {
           return _Header(
-            onClear: records.isEmpty ? null : () => _confirmClear(context, ref),
+            // Clears the log only — saved scans stay (they're the scans).
+            onClear: logged.isEmpty ? null : () => _confirmClear(context, ref),
             empty: records.isEmpty,
           );
         }
@@ -105,7 +113,13 @@ class AiHistoryView extends ConsumerWidget {
             padding: const EdgeInsets.only(bottom: 8),
             child: GlassCard(
               padding: EdgeInsets.zero,
-              child: AiHistoryRow(record: record),
+              child: AiHistoryRow(
+                record: record,
+                onTap: switch (history.scanFor[record.id]) {
+                  final scan? => () => showSavedScan(context, scan),
+                  null => null,
+                },
+              ),
             ),
           ),
           _ => const SizedBox.shrink(),
