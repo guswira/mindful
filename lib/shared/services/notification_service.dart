@@ -32,6 +32,7 @@ const String _foodScanRetryActionId = '_food_scan_retry';
 /// Action id for the money advice failure notification's "Retry" button —
 /// see [NotificationService.showMoneyAdviceFailed].
 const String _moneyAdviceRetryActionId = '_money_advice_retry';
+const String _reflectionRetryActionId = '_weekly_reflection_retry';
 
 /// Monochrome app-icon silhouette (res/drawable-*/ic_stat_notification.png).
 const String _smallIcon = 'ic_stat_notification';
@@ -52,7 +53,8 @@ const AndroidBitmap<Object> _largeIcon = DrawableResourceAndroidBitmap(
 /// habit, one per weekday), 3000-3999 for task reminders, 4001 for the
 /// monthly budget reset reminder, 4002 for a food scan's progress/failure
 /// (see [showFoodScanProgress]), 4003 for a money advice request's
-/// progress/failure (see [showMoneyAdviceProgress]), 5000-5034 for mindful
+/// progress/failure (see [showMoneyAdviceProgress]), 4004 for a weekly
+/// reflection's (see [showReflectionProgress]), 5000-5034 for mindful
 /// bells (see [scheduleMindfulBells]), 9001 for the Settings debug screen's test
 /// notification (see [scheduleTestNotification]). Habit/task ids are
 /// assigned per-item, via [_habitIdAllocator]/[_taskIdAllocator] — see
@@ -78,6 +80,7 @@ class NotificationService {
   static const int budgetResetReminderId = 4001;
   static const int foodScanNotificationId = 4002;
   static const int moneyAdviceNotificationId = 4003;
+  static const int reflectionNotificationId = 4004;
   static const int debugTestNotificationId = 9001;
 
   /// Mindful bells: up to 5 a day, 7 days ahead — see SPEC.md Mindful
@@ -124,6 +127,10 @@ class NotificationService {
   /// "Retry" action — both reopen the Money tab, per
   /// [showMoneyAdviceFailed].
   static const String moneyAdvicePayload = 'money_advice';
+
+  /// Payload of the weekly reflection failure notification and its
+  /// "Retry" — both reopen the Mindfulness tab.
+  static const String reflectionPayload = 'weekly_reflection';
 
   /// Payload of a mindful bell — opens the pause screen.
   static const String pausePayload = 'pause';
@@ -705,6 +712,33 @@ class NotificationService {
   /// Clears the money advice notification.
   Future<void> cancelMoneyAdviceNotification() =>
       _plugin.cancel(id: moneyAdviceNotificationId);
+
+  /// Same as [showMoneyAdviceProgress], for a weekly reflection.
+  Future<void> showReflectionProgress(String body) => _showAiProgress(
+    id: reflectionNotificationId,
+    title: currentL10n.notifReflectionProgressTitle,
+    body: body,
+    channelId: 'weekly_reflection_progress',
+    channelName: currentL10n.notifReflectionProgressChannelName,
+    channelDescription: currentL10n.notifReflectionProgressChannelDescription,
+  );
+
+  /// Same as [showMoneyAdviceFailed], for a weekly reflection — reopens
+  /// the Mindfulness tab (see [reflectionPayload]).
+  Future<void> showReflectionFailed(String message) => _showAiFailed(
+    id: reflectionNotificationId,
+    title: currentL10n.notifReflectionFailedTitle,
+    body: message,
+    channelId: 'weekly_reflection_result',
+    channelName: currentL10n.notifReflectionResultChannelName,
+    channelDescription: currentL10n.notifReflectionResultChannelDescription,
+    retryActionId: _reflectionRetryActionId,
+    payload: reflectionPayload,
+  );
+
+  /// Clears the weekly reflection notification.
+  Future<void> cancelReflectionNotification() =>
+      _plugin.cancel(id: reflectionNotificationId);
 
   Future<void> _showAiProgress({
     required int id,

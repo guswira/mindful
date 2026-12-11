@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 /// Which AI request an [AiActivity] tracks.
-enum AiActivityKind { foodScan, moneyAdvice }
+enum AiActivityKind { foodScan, moneyAdvice, weeklyReflection }
 
 /// One AI request the app-wide indicator (AiActivityIndicator) is showing —
 /// running (possibly retrying), or finished and waiting for the user to

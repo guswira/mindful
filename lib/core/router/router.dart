@@ -255,6 +255,10 @@ GoRouter _appRouter(Ref ref) {
       router.go('/home/money');
       return;
     }
+    if (payload == NotificationService.reflectionPayload) {
+      router.go('/home/journal');
+      return;
+    }
     if (payload == NotificationService.pausePayload) {
       openPauseScreen(router);
       return;

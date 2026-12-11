@@ -14,6 +14,7 @@ import '../data/journal_photo_mime_type.dart';
 import '../domain/journal_entry.dart';
 import 'journal_editor_widgets.dart';
 import 'journal_labels.dart';
+import 'journal_prompt_suggestions.dart';
 import 'journal_type_selector.dart';
 
 /// Bottom sheet for a quick journal entry: type, body, mood and optional
@@ -37,6 +38,10 @@ class _AddJournalSheetState extends ConsumerState<AddJournalSheet> {
 
   late JournalType _type = widget.initialType;
   Mood? _mood;
+
+  /// An AI-suggested prompt the user picked — the body's hint, and saved
+  /// as the entry's title.
+  String? _prompt;
   final List<XFile> _newPhotos = [];
   bool _saving = false;
 
@@ -101,6 +106,7 @@ class _AddJournalSheetState extends ConsumerState<AddJournalSheet> {
     }
     await notifier.createEntry(
       body: body,
+      title: _prompt,
       mood: _mood,
       type: _type,
       photoUrls: uploadedIds,
@@ -129,7 +135,11 @@ class _AddJournalSheetState extends ConsumerState<AddJournalSheet> {
             selected: _type,
             onChanged: (type) => setState(() => _type = type),
           ),
-          const SizedBox(height: Spacing.sm),
+          JournalPromptSuggestions(
+            type: _type,
+            selected: _prompt,
+            onSelected: (prompt) => setState(() => _prompt = prompt),
+          ),
           ShakeWidget(
             key: _bodyShake,
             child: TextField(
@@ -144,7 +154,7 @@ class _AddJournalSheetState extends ConsumerState<AddJournalSheet> {
                 height: 1.6,
               ),
               decoration: InputDecoration(
-                hintText: context.l10n.journalTypeHint(_type),
+                hintText: _prompt ?? context.l10n.journalTypeHint(_type),
                 hintStyle: TextStyle(color: glass.textHint),
                 border: InputBorder.none,
               ),

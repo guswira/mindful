@@ -10,6 +10,7 @@ import '../../../shared/widgets/split_tab_layout.dart';
 import '../../exercise/presentation/exercise_providers.dart';
 import '../../exercise/presentation/widgets/breathing_section.dart';
 import '../../exercise/presentation/widgets/exercise_stats_row.dart';
+import '../../mindful/presentation/weekly_reflection_sheet.dart';
 import '../../mindful/presentation/widgets/inner_weather_section.dart';
 import '../../mindful/presentation/widgets/wind_down_step_row.dart';
 import 'gratitude_memory_card.dart';
@@ -56,6 +57,7 @@ class JournalTab extends StatelessWidget {
                   GratitudeMemoryCard(
                     padding: EdgeInsets.fromLTRB(20, Spacing.md, 20, 0),
                   ),
+                  ReflectWeekCard(),
                   SizedBox(height: Spacing.lg),
                   BreathingSection(),
                 ],
@@ -70,6 +72,7 @@ class JournalTab extends StatelessWidget {
                   GratitudeMemoryCard(
                     padding: EdgeInsets.fromLTRB(20, Spacing.md, 20, 0),
                   ),
+                  ReflectWeekCard(),
                   SizedBox(height: Spacing.lg),
                   BreathingSection(showAll: true),
                   SizedBox(height: Spacing.sm),

@@ -2676,4 +2676,85 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get aiScanSavedNotHungry =>
       'Saved. Eating without hunger? A 1-minute pause can help next time.';
+
+  @override
+  String weeklyReflectionPrompt(String data) {
+    return 'You are a warm, gentle journaling companion. Below is one week of someone\'s journal entries, mood check-ins (as inner weather), words of the day, routines and breathing.\n\n$data\n\nWrite a short, kind reflection on their week. Notice patterns and good moments. Never judge, diagnose or give medical advice, and never scold about missed routines or heavy weather — feelings are not good or bad. Speak to them as \"you\". Don\'t quote the data back word for word.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on how the week went,\n\"highlights\": an array of 2 to 3 short strings, each a good moment or pattern worth noticing,\n\"suggestion\": a string with one small, gentle thing to try next week,\n\"question\": a string with one open question to reflect on.';
+  }
+
+  @override
+  String journalPromptsPrompt(String data) {
+    return 'You suggest journal prompts. Here is what\'s known about the person right now:\n\n$data\n\nSuggest 3 short, open, kind journal prompts that fit the entry type and how they seem to feel — one sentence each, under 12 words. No advice, no judgment, no questions about health.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly one key:\n\"prompts\": an array of 3 strings.';
+  }
+
+  @override
+  String get reflectWeekTitle => 'Reflect on my week';
+
+  @override
+  String get reflectWeekSubtitle =>
+      'AI reads this week\'s journal and check-ins — only when you tap';
+
+  @override
+  String get reflectWeekAction => 'Reflect';
+
+  @override
+  String get reflectWeekLoading => 'Reflecting on your week…';
+
+  @override
+  String get reflectWeekInProgress => 'Still reflecting on your week…';
+
+  @override
+  String get reflectWeekEmpty =>
+      'Write a journal entry or check in first — then there\'s a week to reflect on.';
+
+  @override
+  String get reflectWeekReady =>
+      'Your week\'s reflection is ready — tap to view';
+
+  @override
+  String get reflectSheetTitle => 'Your week';
+
+  @override
+  String get reflectHighlights => 'Good moments';
+
+  @override
+  String get reflectSuggestion => 'Something gentle to try';
+
+  @override
+  String get reflectQuestion => 'A question to sit with';
+
+  @override
+  String get reflectDisclaimer =>
+      'AI reflections can be off. They\'re never stored.';
+
+  @override
+  String get notifReflectionProgressTitle => 'Weekly reflection';
+
+  @override
+  String get notifReflectionFailedTitle => 'Couldn\'t reflect on your week';
+
+  @override
+  String get notifReflectionProgressChannelName => 'Weekly reflection progress';
+
+  @override
+  String get notifReflectionProgressChannelDescription =>
+      'Shows while your weekly reflection is being written';
+
+  @override
+  String get notifReflectionResultChannelName => 'Weekly reflection results';
+
+  @override
+  String get notifReflectionResultChannelDescription =>
+      'When a weekly reflection couldn\'t be written';
+
+  @override
+  String get journalSuggestPrompt => 'Suggest a prompt';
+
+  @override
+  String get journalSuggestingPrompts => 'Thinking of prompts…';
+
+  @override
+  String journalPromptsFailed(String message) {
+    return 'Couldn\'t get prompts: $message';
+  }
 }

@@ -12,6 +12,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../core/l10n/l10n.dart';
 import '../../features/ai/domain/food_analysis.dart';
 import '../../features/ai/domain/food_scan_exception.dart';
+import '../../features/mindful/domain/weekly_reflection.dart';
 import '../../features/money/domain/money_advice.dart';
 import 'ai_request_log.dart';
 import 'gemini_proxy_client.dart';
@@ -140,6 +141,9 @@ class GeminiService {
   /// entries and the reply is several paragraphs.
   static const Duration _adviceTimeout = Duration(seconds: 60);
 
+  /// Short: three one-line prompts, asked while the sheet is open.
+  static const Duration _promptsTimeout = Duration(seconds: 20);
+
   /// Returns null when Gemini reports the photo isn't food. Throws
   /// [FoodScanException] for every other failure — timeout, no
   /// connection, an API-side error, or a response that isn't valid JSON.
@@ -187,6 +191,62 @@ class GeminiService {
     (advice) => (
       outcome: AiRequestOutcome.success,
       summary: advice.summary,
+      calories: null,
+    ),
+  );
+
+  /// A gentle look back at [weekSummary] (see `buildWeekSummary`), in the
+  /// app language. Throws [FoodScanException] on any failure.
+  Future<WeeklyReflection> reflectOnWeek(String weekSummary) => _track(
+    AiRequestKind.weeklyReflection,
+    (call) async {
+      final text = await _generate(call, _adviceModels, _adviceTimeout, [
+        Content.text(currentL10n.weeklyReflectionPrompt(weekSummary)),
+      ]);
+      if (text == null || text.isEmpty) {
+        throw FoodScanException(
+          currentL10n.geminiErrorUnknown,
+          FoodScanErrorType.unknown,
+        );
+      }
+      return _decodeJson(text, WeeklyReflection.fromJson);
+    },
+    (reflection) => (
+      outcome: AiRequestOutcome.success,
+      summary: reflection.summary,
+      calories: null,
+    ),
+  );
+
+  /// Three short journal prompts fitting [context] (see
+  /// `buildPromptContext`), in the app language. Throws
+  /// [FoodScanException] on any failure.
+  Future<List<String>> suggestJournalPrompts(String context) => _track(
+    AiRequestKind.journalPrompts,
+    (call) async {
+      final text = await _generate(call, _adviceModels, _promptsTimeout, [
+        Content.text(currentL10n.journalPromptsPrompt(context)),
+      ]);
+      final prompts = text == null || text.isEmpty
+          ? const <String>[]
+          : _decodeJson(
+              text,
+              (json) => [
+                for (final item in json['prompts'] as List<dynamic>? ?? [])
+                  if ('$item'.trim().isNotEmpty) '$item'.trim(),
+              ],
+            );
+      if (prompts.isEmpty) {
+        throw FoodScanException(
+          currentL10n.geminiErrorUnknown,
+          FoodScanErrorType.unknown,
+        );
+      }
+      return prompts.take(3).toList();
+    },
+    (prompts) => (
+      outcome: AiRequestOutcome.success,
+      summary: prompts.first,
       calories: null,
     ),
   );

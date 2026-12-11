@@ -4772,6 +4772,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Saved. Eating without hunger? A 1-minute pause can help next time.'**
   String get aiScanSavedNotHungry;
+
+  /// No description provided for @weeklyReflectionPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'You are a warm, gentle journaling companion. Below is one week of someone\'s journal entries, mood check-ins (as inner weather), words of the day, routines and breathing.\n\n{data}\n\nWrite a short, kind reflection on their week. Notice patterns and good moments. Never judge, diagnose or give medical advice, and never scold about missed routines or heavy weather — feelings are not good or bad. Speak to them as \"you\". Don\'t quote the data back word for word.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on how the week went,\n\"highlights\": an array of 2 to 3 short strings, each a good moment or pattern worth noticing,\n\"suggestion\": a string with one small, gentle thing to try next week,\n\"question\": a string with one open question to reflect on.'**
+  String weeklyReflectionPrompt(String data);
+
+  /// No description provided for @journalPromptsPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'You suggest journal prompts. Here is what\'s known about the person right now:\n\n{data}\n\nSuggest 3 short, open, kind journal prompts that fit the entry type and how they seem to feel — one sentence each, under 12 words. No advice, no judgment, no questions about health.\nReply in English.\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly one key:\n\"prompts\": an array of 3 strings.'**
+  String journalPromptsPrompt(String data);
+
+  /// No description provided for @reflectWeekTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect on my week'**
+  String get reflectWeekTitle;
+
+  /// No description provided for @reflectWeekSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reads this week\'s journal and check-ins — only when you tap'**
+  String get reflectWeekSubtitle;
+
+  /// No description provided for @reflectWeekAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflect'**
+  String get reflectWeekAction;
+
+  /// No description provided for @reflectWeekLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Reflecting on your week…'**
+  String get reflectWeekLoading;
+
+  /// No description provided for @reflectWeekInProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Still reflecting on your week…'**
+  String get reflectWeekInProgress;
+
+  /// No description provided for @reflectWeekEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a journal entry or check in first — then there\'s a week to reflect on.'**
+  String get reflectWeekEmpty;
+
+  /// No description provided for @reflectWeekReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week\'s reflection is ready — tap to view'**
+  String get reflectWeekReady;
+
+  /// No description provided for @reflectSheetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your week'**
+  String get reflectSheetTitle;
+
+  /// No description provided for @reflectHighlights.
+  ///
+  /// In en, this message translates to:
+  /// **'Good moments'**
+  String get reflectHighlights;
+
+  /// No description provided for @reflectSuggestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Something gentle to try'**
+  String get reflectSuggestion;
+
+  /// No description provided for @reflectQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'A question to sit with'**
+  String get reflectQuestion;
+
+  /// No description provided for @reflectDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'AI reflections can be off. They\'re never stored.'**
+  String get reflectDisclaimer;
+
+  /// No description provided for @notifReflectionProgressTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly reflection'**
+  String get notifReflectionProgressTitle;
+
+  /// No description provided for @notifReflectionFailedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t reflect on your week'**
+  String get notifReflectionFailedTitle;
+
+  /// No description provided for @notifReflectionProgressChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly reflection progress'**
+  String get notifReflectionProgressChannelName;
+
+  /// No description provided for @notifReflectionProgressChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Shows while your weekly reflection is being written'**
+  String get notifReflectionProgressChannelDescription;
+
+  /// No description provided for @notifReflectionResultChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly reflection results'**
+  String get notifReflectionResultChannelName;
+
+  /// No description provided for @notifReflectionResultChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'When a weekly reflection couldn\'t be written'**
+  String get notifReflectionResultChannelDescription;
+
+  /// No description provided for @journalSuggestPrompt.
+  ///
+  /// In en, this message translates to:
+  /// **'Suggest a prompt'**
+  String get journalSuggestPrompt;
+
+  /// No description provided for @journalSuggestingPrompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Thinking of prompts…'**
+  String get journalSuggestingPrompts;
+
+  /// No description provided for @journalPromptsFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t get prompts: {message}'**
+  String journalPromptsFailed(String message);
 }
 
 class _AppLocalizationsDelegate

@@ -624,6 +624,29 @@ after 17:00 today, tomorrow's word set), so it works out of order and
 survives leaving; a numbered badge turns into a check, the next step gets
 "Start". All done → moon, "Sleep well. The day is done. You did enough."
 
+**Weekly reflection** (AI, opt-in per tap)
+"Reflect on my week" card on the Mindfulness tab (under A good memory).
+Nothing leaves the device until it's tapped. `buildWeekSummary`
+(mindful/domain/weekly_reflection.dart, pure): the last 7 days' journal
+entries (type, mood, text cut to 400 chars, newest 20), check-ins
+(weather + tags), words of the day + reflections, routines (days done
+of 7) and breathing (sessions, minutes) — no names or emails; empty →
+SnackBar "Write a journal entry or check in first…". Prompt is ARB
+`weeklyReflectionPrompt({data})` (reply in the app language; kind, never
+judging, no medical advice). Result `WeeklyReflection {summary,
+highlights (2–3), suggestion, question}` → WeeklyReflectionSheet ("Your
+week": Good moments, Something gentle to try, A question to sit with;
+"AI reflections can be off. They're never stored."). Flow mirrors money
+advice: AI activity pill, notification 4004 (payload
+`weekly_reflection` → /home/journal), retries, one at a time.
+
+**Journal prompts** (AI, opt-in per tap) — AddJournalSheet's "Suggest a
+prompt" (lightbulb, aiAccent) asks `suggestJournalPrompts` (20s) with
+`buildPromptContext`: entry type, today's latest weather and word, the
+last 3 entries' openings. Three prompts come back as chips; picking one
+becomes the body's hint and is saved as the entry's title (tap again to
+drop it). Failure → SnackBar; the sheet stays usable.
+
 **Where they show**
 - Home Mindfulness card (top → bottom): Inner weather row (forecast or
   "How's the weather inside?" + "Check in"), plan, review, breathing,
@@ -955,6 +978,7 @@ Opened only from the Home gear. Rows:
 | 4001 | budget reset (1st of month) — "New month, new budget…" |
 | 4002 | food scan progress/failure (payload → /home/ai) |
 | 4003 | money advice progress/failure (payload `money_advice` → /home/money) |
+| 4004 | weekly reflection progress/failure (payload `weekly_reflection` → /home/journal) |
 | 5000–5034 | mindful bell (≤ 5 a day × 7 days ahead) |
 | 9001 | Settings debug test |
 
@@ -1196,6 +1220,7 @@ horizon #F1E9D8):
 - AI Lab: see its "Not" line.
 - Recap: not stored, no notification, no preferences, no sharing.
 - Mindful moments: no streaks or scores for moods/intentions, no
-  tracking of pauses, no AI reading moods (see its "Not yet" line).
+  tracking of pauses; AI only reads moods/journal when the user taps
+  Reflect or Suggest a prompt, and its replies are never stored.
 - Exercise: breathing only; no reminders, no Monthly Recap/Home stats, no
   custom ambience upload, no Drive backup, no background playback.

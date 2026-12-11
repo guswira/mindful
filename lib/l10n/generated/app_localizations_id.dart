@@ -2667,4 +2667,84 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get aiScanSavedNotHungry =>
       'Tersimpan. Makan tanpa lapar? Jeda 1 menit bisa membantu lain kali.';
+
+  @override
+  String weeklyReflectionPrompt(String data) {
+    return 'You are a warm, gentle journaling companion. Below is one week of someone\'s journal entries, mood check-ins (as inner weather), words of the day, routines and breathing.\n\n$data\n\nWrite a short, kind reflection on their week. Notice patterns and good moments. Never judge, diagnose or give medical advice, and never scold about missed routines or heavy weather — feelings are not good or bad. Speak to them as \"you\". Don\'t quote the data back word for word.\nReply in Indonesian (casual, using \"kamu\").\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly these keys:\n\"summary\": a string of two or three sentences on how the week went,\n\"highlights\": an array of 2 to 3 short strings, each a good moment or pattern worth noticing,\n\"suggestion\": a string with one small, gentle thing to try next week,\n\"question\": a string with one open question to reflect on.';
+  }
+
+  @override
+  String journalPromptsPrompt(String data) {
+    return 'You suggest journal prompts. Here is what\'s known about the person right now:\n\n$data\n\nSuggest 3 short, open, kind journal prompts that fit the entry type and how they seem to feel — one sentence each, under 12 words. No advice, no judgment, no questions about health.\nReply in Indonesian (casual, using \"kamu\").\nRespond with a single JSON object only — no markdown, no explanation, no code blocks — with exactly one key:\n\"prompts\": an array of 3 strings.';
+  }
+
+  @override
+  String get reflectWeekTitle => 'Refleksikan mingguku';
+
+  @override
+  String get reflectWeekSubtitle =>
+      'AI membaca jurnal & check-in minggu ini — hanya saat kamu ketuk';
+
+  @override
+  String get reflectWeekAction => 'Refleksi';
+
+  @override
+  String get reflectWeekLoading => 'Merefleksikan minggumu…';
+
+  @override
+  String get reflectWeekInProgress => 'Masih merefleksikan minggumu…';
+
+  @override
+  String get reflectWeekEmpty =>
+      'Tulis jurnal atau check-in dulu — lalu ada minggu untuk direfleksikan.';
+
+  @override
+  String get reflectWeekReady => 'Refleksi minggumu siap — ketuk untuk lihat';
+
+  @override
+  String get reflectSheetTitle => 'Minggumu';
+
+  @override
+  String get reflectHighlights => 'Momen baik';
+
+  @override
+  String get reflectSuggestion => 'Hal kecil untuk dicoba';
+
+  @override
+  String get reflectQuestion => 'Pertanyaan untuk direnungkan';
+
+  @override
+  String get reflectDisclaimer =>
+      'Refleksi AI bisa keliru. Tidak pernah disimpan.';
+
+  @override
+  String get notifReflectionProgressTitle => 'Refleksi mingguan';
+
+  @override
+  String get notifReflectionFailedTitle => 'Gagal merefleksikan minggumu';
+
+  @override
+  String get notifReflectionProgressChannelName => 'Progres refleksi mingguan';
+
+  @override
+  String get notifReflectionProgressChannelDescription =>
+      'Tampil saat refleksi mingguanmu sedang ditulis';
+
+  @override
+  String get notifReflectionResultChannelName => 'Hasil refleksi mingguan';
+
+  @override
+  String get notifReflectionResultChannelDescription =>
+      'Saat refleksi mingguan gagal ditulis';
+
+  @override
+  String get journalSuggestPrompt => 'Sarankan ide';
+
+  @override
+  String get journalSuggestingPrompts => 'Mencari ide…';
+
+  @override
+  String journalPromptsFailed(String message) {
+    return 'Gagal mendapat ide: $message';
+  }
 }

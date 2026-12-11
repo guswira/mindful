@@ -127,11 +127,13 @@ class _AiActivityPill extends StatelessWidget {
       return switch (activity.kind) {
         AiActivityKind.foodScan => l10n.aiActivityFoodReady,
         AiActivityKind.moneyAdvice => l10n.aiActivityAdviceReady,
+        AiActivityKind.weeklyReflection => l10n.reflectWeekReady,
       };
     }
     final running = switch (activity.kind) {
       AiActivityKind.foodScan => l10n.aiAnalyzingTitle,
       AiActivityKind.moneyAdvice => l10n.moneyAdviceLoading,
+      AiActivityKind.weeklyReflection => l10n.reflectWeekLoading,
     };
     if (activity.attempt <= 1) {
       return running;
