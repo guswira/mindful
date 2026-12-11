@@ -2469,4 +2469,18 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pauseAgain => 'Another one';
+
+  @override
+  String get gratitudeMemoryTitle => 'A good memory';
+
+  @override
+  String get gratitudeMemoryYearAgo => 'A year ago today';
+
+  @override
+  String get gratitudeMemoryMonthAgo => 'A month ago today';
+
+  @override
+  String gratitudeMemoryFrom(String date) {
+    return 'From $date';
+  }
 }

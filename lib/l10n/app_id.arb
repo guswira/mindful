@@ -715,5 +715,9 @@
   "pauseTapToSkip": "Ketuk untuk lanjut",
   "pauseDoneTitle": "Selamat datang kembali.",
   "pauseDoneWeather": "Bagaimana cuacanya sekarang?",
-  "pauseAgain": "Sekali lagi"
+  "pauseAgain": "Sekali lagi",
+  "gratitudeMemoryTitle": "Kenangan baik",
+  "gratitudeMemoryYearAgo": "Setahun lalu hari ini",
+  "gratitudeMemoryMonthAgo": "Sebulan lalu hari ini",
+  "gratitudeMemoryFrom": "Dari {date}"
 }

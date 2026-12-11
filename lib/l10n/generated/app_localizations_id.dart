@@ -2459,4 +2459,18 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pauseAgain => 'Sekali lagi';
+
+  @override
+  String get gratitudeMemoryTitle => 'Kenangan baik';
+
+  @override
+  String get gratitudeMemoryYearAgo => 'Setahun lalu hari ini';
+
+  @override
+  String get gratitudeMemoryMonthAgo => 'Sebulan lalu hari ini';
+
+  @override
+  String gratitudeMemoryFrom(String date) {
+    return 'Dari $date';
+  }
 }

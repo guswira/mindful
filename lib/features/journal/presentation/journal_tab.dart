@@ -11,6 +11,7 @@ import '../../exercise/presentation/exercise_providers.dart';
 import '../../exercise/presentation/widgets/breathing_section.dart';
 import '../../exercise/presentation/widgets/exercise_stats_row.dart';
 import '../../mindful/presentation/widgets/inner_weather_section.dart';
+import 'gratitude_memory_card.dart';
 import 'journal_history_view.dart';
 import 'journal_today_section.dart';
 
@@ -50,6 +51,9 @@ class JournalTab extends StatelessWidget {
                   InnerWeatherSection(),
                   SizedBox(height: Spacing.lg),
                   JournalTodaySection(),
+                  GratitudeMemoryCard(
+                    padding: EdgeInsets.fromLTRB(20, Spacing.md, 20, 0),
+                  ),
                   SizedBox(height: Spacing.lg),
                   BreathingSection(),
                 ],
@@ -60,6 +64,9 @@ class JournalTab extends StatelessWidget {
                   InnerWeatherSection(),
                   SizedBox(height: Spacing.lg),
                   JournalTodaySection(wide: true),
+                  GratitudeMemoryCard(
+                    padding: EdgeInsets.fromLTRB(20, Spacing.md, 20, 0),
+                  ),
                   SizedBox(height: Spacing.lg),
                   BreathingSection(showAll: true),
                   SizedBox(height: Spacing.sm),

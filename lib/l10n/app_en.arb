@@ -1431,5 +1431,16 @@
   "pauseTapToSkip": "Tap to move on",
   "pauseDoneTitle": "Welcome back.",
   "pauseDoneWeather": "How's the weather now?",
-  "pauseAgain": "Another one"
+  "pauseAgain": "Another one",
+  "gratitudeMemoryTitle": "A good memory",
+  "gratitudeMemoryYearAgo": "A year ago today",
+  "gratitudeMemoryMonthAgo": "A month ago today",
+  "gratitudeMemoryFrom": "From {date}",
+  "@gratitudeMemoryFrom": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  }
 }

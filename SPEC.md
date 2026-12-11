@@ -415,7 +415,8 @@ CustomScrollView in BlobBackground. Top → bottom:
    Mindful moments), "Write today's plan" (→ journal plan), "Review
    today" (→ journal review), "Breathing exercise" (→
    BreathingPickerSheet → session), "1-minute pause" (→ /pause). Header
-   "view all" → /home/journal.
+   "view all" → /home/journal. Below it, GratitudeMemoryCard (see
+   Mindfulness).
 
 **Quotes**: assets/quotes.json (`{ "quotes": [{ "quote", "author" }] }`).
 `QuoteService.dailyQuote()` = index `dayOfYear % length` (changes at
@@ -487,6 +488,12 @@ Phone layout:
   today's entries (JournalTodayCard: type badge, mood, 3 lines, time,
   unsynced dot → JournalDetailSheet) + a trailing "+ Write" card; "view
   all" → /journal/history. Empty → JournalPromptRows (plan / review).
+- **A good memory** (GratitudeMemoryCard, also on Home): a past
+  gratitude entry resurfaced — this day a year ago (any year), else a
+  month ago, else a random one ≥ 7 days old, seeded by the date so it
+  holds all day (pure: journal/domain/gratitude_memory.dart). Header,
+  when ("A year ago today" / "From Mar 3, 2026"), 3 lines italic; tap →
+  JournalDetailSheet. Hidden when there's none.
 - **Breathing** (BreathingSection): header + "History" →
   /exercise/activity; card of the first 3 exercises + "Show all (N more)" /
   "Show less".

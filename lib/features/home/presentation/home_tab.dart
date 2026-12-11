@@ -6,6 +6,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/blob_background.dart';
 import '../../../shared/widgets/section_header.dart';
+import '../../journal/presentation/gratitude_memory_card.dart';
 import '../../money/presentation/widgets/remaining_budget_widget.dart';
 import '../../plan/presentation/list_detail_layout.dart';
 import '../../recap/presentation/widgets/monthly_recap_banner.dart';
@@ -80,6 +81,7 @@ class _HomeList extends StatelessWidget {
                 onAction: () => context.go('/home/journal'),
               ),
               const MindfulnessSection(),
+              const GratitudeMemoryCard(padding: EdgeInsets.only(top: 16)),
             ]),
           ),
         ),

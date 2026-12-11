@@ -4400,6 +4400,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another one'**
   String get pauseAgain;
+
+  /// No description provided for @gratitudeMemoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A good memory'**
+  String get gratitudeMemoryTitle;
+
+  /// No description provided for @gratitudeMemoryYearAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'A year ago today'**
+  String get gratitudeMemoryYearAgo;
+
+  /// No description provided for @gratitudeMemoryMonthAgo.
+  ///
+  /// In en, this message translates to:
+  /// **'A month ago today'**
+  String get gratitudeMemoryMonthAgo;
+
+  /// No description provided for @gratitudeMemoryFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String gratitudeMemoryFrom(String date);
 }
 
 class _AppLocalizationsDelegate
