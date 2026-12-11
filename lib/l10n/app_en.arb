@@ -1465,5 +1465,52 @@
     }
   },
   "windDownDoneTitle": "Sleep well.",
-  "windDownDoneBody": "The day is done. You did enough."
+  "windDownDoneBody": "The day is done. You did enough.",
+  "aiHistoryTitle": "AI history",
+  "aiHistoryNote": "Every AI request on this device, retries included.",
+  "aiHistoryEmpty": "Your AI requests will show here.",
+  "aiHistoryClear": "Clear history",
+  "aiHistoryClearTitle": "Clear AI history?",
+  "aiHistoryClearBody": "Only this list is cleared — saved scans and advice stay.",
+  "aiHistoryFoodScan": "Food scan",
+  "aiHistoryMoneyAdvice": "Money advice",
+  "aiHistoryReflection": "Weekly reflection",
+  "aiHistoryPrompts": "Journal prompts",
+  "aiHistorySuccess": "Done",
+  "aiHistoryNoResult": "No result",
+  "aiHistoryFailed": "Failed",
+  "aiHistoryTimeout": "Timed out",
+  "aiHistoryOffline": "Offline",
+  "aiHistoryBusy": "AI busy",
+  "aiHistoryApiError": "AI error",
+  "aiHistoryKcal": "{name} · {kcal} kcal",
+  "@aiHistoryKcal": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "kcal": {
+        "type": "int"
+      }
+    }
+  },
+  "aiHistorySeconds": "{seconds}s",
+  "@aiHistorySeconds": {
+    "placeholders": {
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "aiHistoryTokens": "{prompt} → {reply} tokens",
+  "@aiHistoryTokens": {
+    "placeholders": {
+      "prompt": {
+        "type": "int"
+      },
+      "reply": {
+        "type": "int"
+      }
+    }
+  }
 }

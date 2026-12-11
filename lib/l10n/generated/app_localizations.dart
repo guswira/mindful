@@ -4520,6 +4520,126 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The day is done. You did enough.'**
   String get windDownDoneBody;
+
+  /// No description provided for @aiHistoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI history'**
+  String get aiHistoryTitle;
+
+  /// No description provided for @aiHistoryNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Every AI request on this device, retries included.'**
+  String get aiHistoryNote;
+
+  /// No description provided for @aiHistoryEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your AI requests will show here.'**
+  String get aiHistoryEmpty;
+
+  /// No description provided for @aiHistoryClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear history'**
+  String get aiHistoryClear;
+
+  /// No description provided for @aiHistoryClearTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear AI history?'**
+  String get aiHistoryClearTitle;
+
+  /// No description provided for @aiHistoryClearBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Only this list is cleared — saved scans and advice stay.'**
+  String get aiHistoryClearBody;
+
+  /// No description provided for @aiHistoryFoodScan.
+  ///
+  /// In en, this message translates to:
+  /// **'Food scan'**
+  String get aiHistoryFoodScan;
+
+  /// No description provided for @aiHistoryMoneyAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'Money advice'**
+  String get aiHistoryMoneyAdvice;
+
+  /// No description provided for @aiHistoryReflection.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekly reflection'**
+  String get aiHistoryReflection;
+
+  /// No description provided for @aiHistoryPrompts.
+  ///
+  /// In en, this message translates to:
+  /// **'Journal prompts'**
+  String get aiHistoryPrompts;
+
+  /// No description provided for @aiHistorySuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get aiHistorySuccess;
+
+  /// No description provided for @aiHistoryNoResult.
+  ///
+  /// In en, this message translates to:
+  /// **'No result'**
+  String get aiHistoryNoResult;
+
+  /// No description provided for @aiHistoryFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get aiHistoryFailed;
+
+  /// No description provided for @aiHistoryTimeout.
+  ///
+  /// In en, this message translates to:
+  /// **'Timed out'**
+  String get aiHistoryTimeout;
+
+  /// No description provided for @aiHistoryOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get aiHistoryOffline;
+
+  /// No description provided for @aiHistoryBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'AI busy'**
+  String get aiHistoryBusy;
+
+  /// No description provided for @aiHistoryApiError.
+  ///
+  /// In en, this message translates to:
+  /// **'AI error'**
+  String get aiHistoryApiError;
+
+  /// No description provided for @aiHistoryKcal.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} · {kcal} kcal'**
+  String aiHistoryKcal(String name, int kcal);
+
+  /// No description provided for @aiHistorySeconds.
+  ///
+  /// In en, this message translates to:
+  /// **'{seconds}s'**
+  String aiHistorySeconds(String seconds);
+
+  /// No description provided for @aiHistoryTokens.
+  ///
+  /// In en, this message translates to:
+  /// **'{prompt} → {reply} tokens'**
+  String aiHistoryTokens(int prompt, int reply);
 }
 
 class _AppLocalizationsDelegate

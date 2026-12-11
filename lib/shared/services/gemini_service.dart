@@ -13,6 +13,7 @@ import '../../core/l10n/l10n.dart';
 import '../../features/ai/domain/food_analysis.dart';
 import '../../features/ai/domain/food_scan_exception.dart';
 import '../../features/money/domain/money_advice.dart';
+import 'ai_request_log.dart';
 import 'gemini_proxy_client.dart';
 import 'gemini_thinking_client.dart';
 
@@ -59,21 +60,32 @@ If the image is not food or you cannot identify it, respond with exactly: null''
 /// nutrition estimates (SPEC.md AI Lab Feature GeminiService) and money
 /// spending advice (SPEC.md Money Flow Feature AI Advice).
 class GeminiService {
-  GeminiService()
+  /// [onRecord] hears about every request — see [AiRequestLog].
+  GeminiService({void Function(AiRequestRecord record)? onRecord})
     : this.withModels(
         food: [for (final model in geminiModels) _foodModelFor(model)],
         advice: [for (final model in geminiModels) _adviceModelFor(model)],
+        modelNames: [for (final model in geminiModels) model.name],
+        onRecord: onRecord,
       );
 
   /// Uses the given models, tried in order — [GeminiService.new] builds
-  /// the real ones from [geminiModels].
+  /// the real ones from [geminiModels]. [modelNames] label them in the
+  /// request log, in the same order.
   @visibleForTesting
   GeminiService.withModels({
     required List<GenerativeModel> food,
     required List<GenerativeModel> advice,
+    List<String> modelNames = const [],
+    void Function(AiRequestRecord record)? onRecord,
   }) : assert(food.isNotEmpty && advice.isNotEmpty),
        _foodModels = food,
-       _adviceModels = advice;
+       _adviceModels = advice,
+       _modelNames = modelNames,
+       _onRecord = onRecord;
+
+  final List<String> _modelNames;
+  final void Function(AiRequestRecord record)? _onRecord;
 
   // Neither a one-photo nutrition estimate nor spending advice gains much
   // from reasoning, so both get the least thinking their model takes
@@ -131,35 +143,104 @@ class GeminiService {
   /// Returns null when Gemini reports the photo isn't food. Throws
   /// [FoodScanException] for every other failure — timeout, no
   /// connection, an API-side error, or a response that isn't valid JSON.
-  Future<FoodAnalysis?> analyzeFood(Uint8List compressedImage) async {
-    final text = await _generate(_foodModels, _foodTimeout, [
-      Content.multi([
-        TextPart(_foodAnalysisPrompt),
-        DataPart('image/jpeg', compressedImage),
-      ]),
-    ]);
-    if (text == null || text == 'null') {
-      return null;
-    }
-    return _decodeJson(text, FoodAnalysis.fromJson);
-  }
+  Future<FoodAnalysis?> analyzeFood(Uint8List compressedImage) => _track(
+    AiRequestKind.foodScan,
+    (call) async {
+      final text = await _generate(call, _foodModels, _foodTimeout, [
+        Content.multi([
+          TextPart(_foodAnalysisPrompt),
+          DataPart('image/jpeg', compressedImage),
+        ]),
+      ]);
+      if (text == null || text == 'null') {
+        return null;
+      }
+      return _decodeJson(text, FoodAnalysis.fromJson);
+    },
+    (analysis) => analysis == null
+        ? (outcome: AiRequestOutcome.empty, summary: null, calories: null)
+        : (
+            outcome: AiRequestOutcome.success,
+            summary: analysis.foodName,
+            calories: analysis.calories,
+          ),
+  );
 
   /// Asks Gemini where [moneySummary]'s spending mostly goes and how to
   /// save. The prompt is [currentL10n]'s, so both it and the advice come
   /// back in the app language. Throws [FoodScanException] on any failure,
   /// same as [analyzeFood] — it shares the same error classification.
-  Future<MoneyAdvice> adviseOnMoney(String moneySummary) async {
-    final text = await _generate(_adviceModels, _adviceTimeout, [
-      Content.text(currentL10n.moneyAdvicePrompt(moneySummary)),
-    ]);
-    if (text == null || text.isEmpty) {
-      throw FoodScanException(
-        currentL10n.moneyAdviceUnreadable,
-        FoodScanErrorType.unknown,
+  Future<MoneyAdvice> adviseOnMoney(String moneySummary) => _track(
+    AiRequestKind.moneyAdvice,
+    (call) async {
+      final text = await _generate(call, _adviceModels, _adviceTimeout, [
+        Content.text(currentL10n.moneyAdvicePrompt(moneySummary)),
+      ]);
+      if (text == null || text.isEmpty) {
+        throw FoodScanException(
+          currentL10n.moneyAdviceUnreadable,
+          FoodScanErrorType.unknown,
+        );
+      }
+      return _decodeJson(text, MoneyAdvice.fromJson);
+    },
+    (advice) => (
+      outcome: AiRequestOutcome.success,
+      summary: advice.summary,
+      calories: null,
+    ),
+  );
+
+  /// Runs one request and reports it to [_onRecord] — how it ended, how
+  /// long it took, which model answered — then returns (or rethrows) its
+  /// result unchanged.
+  Future<T> _track<T>(
+    AiRequestKind kind,
+    Future<T> Function(_GeminiCall call) run,
+    ({AiRequestOutcome outcome, String? summary, int? calories}) Function(T)
+    describe,
+  ) async {
+    final call = _GeminiCall();
+    final startedAt = DateTime.now().toUtc();
+    final stopwatch = Stopwatch()..start();
+    void record(
+      AiRequestOutcome outcome, {
+      String? summary,
+      int? calories,
+      String? errorType,
+    }) => _onRecord?.call(
+      AiRequestRecord(
+        id: '${startedAt.microsecondsSinceEpoch}-${kind.name}',
+        kind: kind,
+        startedAt: startedAt,
+        duration: stopwatch.elapsed,
+        outcome: outcome,
+        model: call.model,
+        modelsTried: call.modelsTried,
+        promptTokens: call.promptTokens,
+        replyTokens: call.replyTokens,
+        errorType: errorType,
+        summary: summary,
+        calories: calories,
+      ),
+    );
+    try {
+      final result = await run(call);
+      final described = describe(result);
+      record(
+        described.outcome,
+        summary: described.summary,
+        calories: described.calories,
       );
+      return result;
+    } on FoodScanException catch (error) {
+      record(AiRequestOutcome.failed, errorType: error.type.name);
+      rethrow;
     }
-    return _decodeJson(text, MoneyAdvice.fromJson);
   }
+
+  String _modelName(int index) =>
+      index < _modelNames.length ? _modelNames[index] : 'model-${index + 1}';
 
   /// Sends [content] and returns Gemini's trimmed reply text, mapping
   /// every failure onto a [FoodScanException] with a user-facing message.
@@ -170,6 +251,7 @@ class GeminiService {
   /// ([runWithRetry]) still kicks in. A timeout or any other error stops
   /// at once — a timeout has already used up the wait.
   Future<String?> _generate(
+    _GeminiCall call,
     List<GenerativeModel> models,
     Duration timeout,
     List<Content> content,
@@ -179,7 +261,10 @@ class GeminiService {
       GenerativeAIException? last;
       for (final (index, model) in models.indexed) {
         try {
-          return await _ask(model, timeout, content);
+          call
+            ..model = _modelName(index)
+            ..modelsTried = index + 1;
+          return await _ask(call, model, timeout, content);
         } on GenerativeAIException catch (error) {
           if (!_triesNextModel(error)) {
             rethrow;
@@ -235,6 +320,7 @@ class GeminiService {
       isGeminiOverloaded(error) || isGeminiOutOfQuota(error);
 
   static Future<String?> _ask(
+    _GeminiCall call,
     GenerativeModel model,
     Duration timeout,
     List<Content> content,
@@ -242,6 +328,9 @@ class GeminiService {
     final stopwatch = Stopwatch()..start();
     final response = await model.generateContent(content).timeout(timeout);
     final usage = response.usageMetadata;
+    call
+      ..promptTokens = usage?.promptTokenCount
+      ..replyTokens = usage?.candidatesTokenCount;
     debugPrint(
       'Gemini replied in ${stopwatch.elapsedMilliseconds}ms '
       '(prompt ${usage?.promptTokenCount} tokens, '
@@ -334,6 +423,16 @@ bool isGeminiOutOfQuota(GenerativeAIException error) =>
     error.message.contains('RESOURCE_EXHAUSTED') ||
     error.message.contains('quota');
 
-/// The app-wide [GeminiService].
+/// What one request learned on the way, for its [AiRequestRecord].
+class _GeminiCall {
+  String? model;
+  int modelsTried = 0;
+  int? promptTokens;
+  int? replyTokens;
+}
+
+/// The app-wide [GeminiService], recording every request in the
+/// [AiRequestLog].
 @riverpod
-GeminiService geminiService(Ref ref) => GeminiService();
+GeminiService geminiService(Ref ref) =>
+    GeminiService(onRecord: ref.watch(aiRequestLogProvider).add);

@@ -2533,4 +2533,72 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get windDownDoneBody => 'The day is done. You did enough.';
+
+  @override
+  String get aiHistoryTitle => 'AI history';
+
+  @override
+  String get aiHistoryNote =>
+      'Every AI request on this device, retries included.';
+
+  @override
+  String get aiHistoryEmpty => 'Your AI requests will show here.';
+
+  @override
+  String get aiHistoryClear => 'Clear history';
+
+  @override
+  String get aiHistoryClearTitle => 'Clear AI history?';
+
+  @override
+  String get aiHistoryClearBody =>
+      'Only this list is cleared — saved scans and advice stay.';
+
+  @override
+  String get aiHistoryFoodScan => 'Food scan';
+
+  @override
+  String get aiHistoryMoneyAdvice => 'Money advice';
+
+  @override
+  String get aiHistoryReflection => 'Weekly reflection';
+
+  @override
+  String get aiHistoryPrompts => 'Journal prompts';
+
+  @override
+  String get aiHistorySuccess => 'Done';
+
+  @override
+  String get aiHistoryNoResult => 'No result';
+
+  @override
+  String get aiHistoryFailed => 'Failed';
+
+  @override
+  String get aiHistoryTimeout => 'Timed out';
+
+  @override
+  String get aiHistoryOffline => 'Offline';
+
+  @override
+  String get aiHistoryBusy => 'AI busy';
+
+  @override
+  String get aiHistoryApiError => 'AI error';
+
+  @override
+  String aiHistoryKcal(String name, int kcal) {
+    return '$name · $kcal kcal';
+  }
+
+  @override
+  String aiHistorySeconds(String seconds) {
+    return '${seconds}s';
+  }
+
+  @override
+  String aiHistoryTokens(int prompt, int reply) {
+    return '$prompt → $reply tokens';
+  }
 }

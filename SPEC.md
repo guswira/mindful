@@ -116,7 +116,7 @@ intentions are not backed up.
   - every box in `AuthNotifier.userDataBoxNames` cleared (journal, habits,
     habit logs, tasks, money entries, budget settings, money partner +
     partner entries, breathing sessions, mood check-ins, daily
-    intentions) — **add every new account box
+    intentions, AI request log) — **add every new account box
     there**
   - SyncService recreated (so its throttle can't skip the next account's
     first sync); home/lock widgets redrawn empty
@@ -796,6 +796,7 @@ running → "Still working on your advice…".
 Always-visible ExperimentalBanner ("AI estimates may not be accurate…
 not medical advice"). Food Calorie Checker card: "Check food calories"
 (camera) + "Choose from gallery". "Recent scans" — last 10 FoodScanCards.
+Two-pane (SplitTabLayout): the lab on the left, AI history on the right.
 
 **Gemini**
 - Calls go through Edge Function `gemini-proxy` (holds `GEMINI_API_KEY`;
@@ -840,6 +841,21 @@ time ("Still analyzing your last photo…"):
 5. Final failure → clear pill; if it had retried, a failure notification
    with "Retry" (reopens /home/ai); SnackBar with the classified message.
 Holds the root navigator/messenger/container, since it outlives the tab.
+
+**AI history** (AiRequestLog, shared/services/ai_request_log.dart)
+- Every Gemini request is recorded by `GeminiService` itself — each
+  attempt (retries are separate rows), every kind (food scan, money
+  advice, weekly reflection, journal prompts): kind, start (UTC),
+  duration, outcome (success / empty = not food / failed + error type),
+  the model that answered and models tried, prompt/reply tokens, and a
+  short summary (food name + kcal, advice's opening line). Logging never
+  throws.
+- Hive box `ai_requests` (account box, cleared on sign-out), newest
+  200 kept. Device-local: not synced, not backed up.
+- Shown on the AI tab: two-pane → the right column (`AiHistoryView`:
+  day headers, one glass card per request, "Clear history" with a
+  confirm); phone → `AiHistorySection` under Recent scans (latest 3 +
+  "View all" sheet), hidden until the first request.
 
 **AI activity pill** (`aiActivityProvider` + `AiActivityOverlay`, over the
 router at top center, max 360): running = spinner + text (ignores

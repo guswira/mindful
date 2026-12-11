@@ -3,10 +3,13 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
+import '../../../core/constants/layout.dart';
 import '../../../core/constants/spacing.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/blob_background.dart';
+import '../../../shared/widgets/split_tab_layout.dart';
 import 'food_scan_flow.dart';
+import 'widgets/ai_history.dart';
 import 'widgets/experimental_banner.dart';
 import 'widgets/food_checker_card.dart';
 import 'widgets/recent_scans_section.dart';
@@ -64,6 +67,26 @@ class _AITabState extends State<AITab> {
     await scanFood(context, image);
   }
 
+  /// 88 at the bottom clears the nav bar.
+  static const EdgeInsets _padding = EdgeInsets.fromLTRB(20, 20, 20, 88);
+
+  /// The lab: banner, food checker, recent scans — and on a phone, the
+  /// latest AI requests (two-pane shows them all in the right column).
+  Widget _lab(EdgeInsets padding, {required bool withHistory}) => ListView(
+    padding: padding,
+    children: [
+      const ExperimentalBanner(),
+      const SizedBox(height: Spacing.lg),
+      FoodCheckerCard(
+        onOpenCamera: _openCamera,
+        onPickFromGallery: _pickFromGallery,
+      ),
+      const SizedBox(height: Spacing.lg + Spacing.xs),
+      const RecentScansSection(),
+      if (withHistory) const AiHistorySection(),
+    ],
+  );
+
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
@@ -71,27 +94,14 @@ class _AITabState extends State<AITab> {
       backgroundColor: glass.background,
       body: RepaintBoundary(
         child: BlobBackground(
+          maxContentWidth: AppLayout.listDetailMaxWidth(context),
           child: SafeArea(
             bottom: false,
-            child: CustomScrollView(
-              slivers: [
-                SliverPadding(
-                  padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
-                  sliver: SliverList(
-                    delegate: SliverChildListDelegate([
-                      const ExperimentalBanner(),
-                      const SizedBox(height: Spacing.lg),
-                      FoodCheckerCard(
-                        onOpenCamera: _openCamera,
-                        onPickFromGallery: _pickFromGallery,
-                      ),
-                      const SizedBox(height: Spacing.lg + Spacing.xs),
-                      const RecentScansSection(),
-                      const SizedBox(height: 88),
-                    ]),
-                  ),
-                ),
-              ],
+            child: SplitTabLayout(
+              padding: _padding,
+              single: (padding) => _lab(padding, withHistory: true),
+              primary: (padding) => _lab(padding, withHistory: false),
+              secondary: (padding) => AiHistoryView(padding: padding),
             ),
           ),
         ),

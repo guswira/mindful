@@ -2524,4 +2524,72 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get windDownDoneBody => 'Hari ini selesai. Kamu sudah cukup.';
+
+  @override
+  String get aiHistoryTitle => 'Riwayat AI';
+
+  @override
+  String get aiHistoryNote =>
+      'Semua permintaan AI di perangkat ini, termasuk percobaan ulang.';
+
+  @override
+  String get aiHistoryEmpty => 'Permintaan AI-mu akan muncul di sini.';
+
+  @override
+  String get aiHistoryClear => 'Hapus riwayat';
+
+  @override
+  String get aiHistoryClearTitle => 'Hapus riwayat AI?';
+
+  @override
+  String get aiHistoryClearBody =>
+      'Hanya daftar ini yang dihapus — pindaian tersimpan tetap ada.';
+
+  @override
+  String get aiHistoryFoodScan => 'Pindai makanan';
+
+  @override
+  String get aiHistoryMoneyAdvice => 'Saran keuangan';
+
+  @override
+  String get aiHistoryReflection => 'Refleksi mingguan';
+
+  @override
+  String get aiHistoryPrompts => 'Ide jurnal';
+
+  @override
+  String get aiHistorySuccess => 'Selesai';
+
+  @override
+  String get aiHistoryNoResult => 'Tanpa hasil';
+
+  @override
+  String get aiHistoryFailed => 'Gagal';
+
+  @override
+  String get aiHistoryTimeout => 'Waktu habis';
+
+  @override
+  String get aiHistoryOffline => 'Offline';
+
+  @override
+  String get aiHistoryBusy => 'AI sibuk';
+
+  @override
+  String get aiHistoryApiError => 'Galat AI';
+
+  @override
+  String aiHistoryKcal(String name, int kcal) {
+    return '$name · $kcal kkal';
+  }
+
+  @override
+  String aiHistorySeconds(String seconds) {
+    return '$seconds dtk';
+  }
+
+  @override
+  String aiHistoryTokens(int prompt, int reply) {
+    return '$prompt → $reply token';
+  }
 }

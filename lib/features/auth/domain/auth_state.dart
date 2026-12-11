@@ -5,6 +5,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
+import '../../../shared/services/ai_request_log.dart';
 import '../../../shared/services/notification_service.dart';
 import '../../../shared/services/sync_service.dart';
 import '../../../shared/services/widget_service.dart';
@@ -132,6 +133,7 @@ class AuthNotifier extends _$AuthNotifier {
     BreathingSessionRepository.boxName,
     MoodCheckinRepository.boxName,
     DailyIntentionRepository.boxName,
+    AiRequestLog.boxName,
   ];
 
   /// Signs out, then drops everything that belonged to the account: its
