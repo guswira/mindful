@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
@@ -13,8 +14,10 @@ import '../../../shared/services/notification_service.dart';
 import '../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../auth/domain/auth_state.dart';
 import '../data/food_scan_repository.dart';
+import '../data/meal_hunger_repository.dart';
 import '../domain/food_analysis.dart';
 import '../domain/food_scan_exception.dart';
+import '../domain/meal_hunger.dart';
 import 'food_result_sheet.dart';
 import 'food_scan_retry.dart';
 
@@ -123,7 +126,8 @@ void _showResult(
       context: navigator.context,
       builder: (_) => FoodResultSheet(
         analysis: analysis,
-        onSave: () => _saveScan(analysis, container, navigator, messenger),
+        onSave: (hunger) =>
+            _saveScan(analysis, hunger, container, navigator, messenger),
       ),
     ),
   );
@@ -131,21 +135,45 @@ void _showResult(
 
 Future<void> _saveScan(
   FoodAnalysis analysis,
+  MealHunger? hunger,
   ProviderContainer container,
   NavigatorState navigator,
   ScaffoldMessengerState messenger,
 ) async {
-  await container
+  final userId = container.read(currentUserIdProvider);
+  final scan = await container
       .read(foodScanRepositoryProvider)
-      .saveScan(
-        userId: container.read(currentUserIdProvider),
-        analysis: analysis,
-      );
+      .saveScan(userId: userId, analysis: analysis);
+  if (hunger != null) {
+    try {
+      await container
+          .read(mealHungerRepositoryProvider)
+          .save(scanId: scan.id, userId: userId, hunger: hunger);
+      container.invalidate(mealHungerProvider);
+    } catch (error) {
+      // The scan is saved; only the hunger answer is lost.
+      debugPrint('Saving meal hunger failed: $error');
+    }
+  }
   container.invalidate(recentScansProvider);
   if (navigator.mounted) {
     navigator.pop();
   }
-  messenger.showSnackBar(SnackBar(content: Text(currentL10n.aiScanSaved)));
+  messenger.showSnackBar(
+    hunger == MealHunger.notHungry
+        ? SnackBar(
+            content: Text(currentL10n.aiScanSavedNotHungry),
+            action: SnackBarAction(
+              label: currentL10n.homeMindfulPauseAction,
+              onPressed: () {
+                if (navigator.mounted) {
+                  GoRouter.maybeOf(navigator.context)?.push('/pause');
+                }
+              },
+            ),
+          )
+        : SnackBar(content: Text(currentL10n.aiScanSaved)),
+  );
 }
 
 void _showMessage(

@@ -243,3 +243,14 @@ create table if not exists spending_moods (
 );
 alter table spending_moods enable row level security;
 create policy "own" on spending_moods for all using (auth.uid()=user_id);
+
+-- Mindful eating (SPEC.md AI Lab) — run on its own for an existing
+-- project. "How hungry were you?" per saved scan; goes with the scan.
+create table if not exists meal_hunger (
+  scan_id uuid primary key references food_scans(id) on delete cascade,
+  user_id uuid references auth.users not null,
+  hunger text not null,            -- starving | hungry | peckish | not_hungry
+  created_at timestamptz default now()
+);
+alter table meal_hunger enable row level security;
+create policy "own" on meal_hunger for all using (auth.uid()=user_id);

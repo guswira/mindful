@@ -878,8 +878,17 @@ router at top center, max 360): running = spinner + text (ignores
 pointer); ready = tap to open the result, × to dismiss. A new request
 replaces an unopened result of the same kind. 250ms fade/slide.
 
+**Mindful eating**: FoodResultSheet asks "How hungry were you?
+(optional)" above Save — Starving / Hungry / Peckish / Not really (tap
+again to clear; HungerPicker). The answer goes to table `meal_hunger`
+(scan_id PK, on delete cascade; Supabase-only like scans, best-effort —
+a failure loses only the answer) and shows on the scan card's date line
+("· Hungry"). "Not really" → SnackBar "Eating without hunger? A
+1-minute pause can help next time." with a Pause action (→ /pause). The
+read-only history view never asks.
+
 Not: medical advice, a food database, calorie tracking over time, meal
-planning, barcode scanning.
+planning, barcode scanning, judging what or when someone eats.
 
 ### Monthly recap (/recap/:month)
 Story-style look back at one month, computed on demand, never stored.

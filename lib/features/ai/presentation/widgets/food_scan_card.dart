@@ -6,14 +6,19 @@ import '../../../../core/theme/glass_theme.dart';
 import '../../../../shared/formatting/locale_date_formats.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../domain/food_scan.dart';
+import '../../domain/meal_hunger.dart';
+import 'hunger_picker.dart';
 
 /// One row in [AITab]'s recent-scans list — tapping shows the full result
 /// read-only. See SPEC.md AI Lab Feature AI Lab Tab, Scan history section.
 class FoodScanCard extends StatelessWidget {
-  const FoodScanCard({required this.scan, this.onTap, super.key});
+  const FoodScanCard({required this.scan, this.onTap, this.hunger, super.key});
 
   final FoodScan scan;
   final VoidCallback? onTap;
+
+  /// How hungry they were, when asked — appended to the date line.
+  final MealHunger? hunger;
 
   @override
   Widget build(BuildContext context) {
@@ -51,9 +56,13 @@ class FoodScanCard extends StatelessWidget {
                     ),
                   ),
                   Text(
-                    LocaleDateFormats.pattern(
-                      'EEE, MMM d · h:mm a',
-                    ).format(scan.scannedAt),
+                    [
+                      LocaleDateFormats.pattern(
+                        'EEE, MMM d · h:mm a',
+                      ).format(scan.scannedAt),
+                      if (hunger case final hunger?)
+                        mealHungerLabel(context.l10n, hunger),
+                    ].join(' · '),
                     style: TextStyle(color: glass.textMuted, fontSize: 11),
                   ),
                 ],

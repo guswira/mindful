@@ -2657,4 +2657,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String moneyMindfulImpulseWeather(String weather) {
     return 'Impulse buys came most on $weather days.';
   }
+
+  @override
+  String get aiHungerHeading => 'How hungry were you? (optional)';
+
+  @override
+  String get aiHungerStarving => 'Starving';
+
+  @override
+  String get aiHungerHungry => 'Hungry';
+
+  @override
+  String get aiHungerPeckish => 'Peckish';
+
+  @override
+  String get aiHungerNotHungry => 'Not really';
+
+  @override
+  String get aiScanSavedNotHungry =>
+      'Saved. Eating without hunger? A 1-minute pause can help next time.';
 }

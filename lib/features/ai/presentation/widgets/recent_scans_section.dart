@@ -7,6 +7,7 @@ import '../../../../core/theme/glass_theme.dart';
 import '../../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../data/food_scan_repository.dart';
+import '../../data/meal_hunger_repository.dart';
 import '../../domain/food_analysis.dart';
 import '../food_result_sheet.dart';
 import 'food_scan_card.dart';
@@ -21,6 +22,7 @@ class RecentScansSection extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final scansAsync = ref.watch(recentScansProvider);
+    final hunger = ref.watch(mealHungerProvider).valueOrNull ?? const {};
     final l10n = context.l10n;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -49,6 +51,7 @@ class RecentScansSection extends ConsumerWidget {
               for (final scan in value) ...[
                 FoodScanCard(
                   scan: scan,
+                  hunger: hunger[scan.id],
                   onTap: () => showGlassBottomSheet<void>(
                     context: context,
                     builder: (_) => FoodResultSheet(

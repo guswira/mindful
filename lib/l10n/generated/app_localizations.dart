@@ -4736,6 +4736,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Impulse buys came most on {weather} days.'**
   String moneyMindfulImpulseWeather(String weather);
+
+  /// No description provided for @aiHungerHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'How hungry were you? (optional)'**
+  String get aiHungerHeading;
+
+  /// No description provided for @aiHungerStarving.
+  ///
+  /// In en, this message translates to:
+  /// **'Starving'**
+  String get aiHungerStarving;
+
+  /// No description provided for @aiHungerHungry.
+  ///
+  /// In en, this message translates to:
+  /// **'Hungry'**
+  String get aiHungerHungry;
+
+  /// No description provided for @aiHungerPeckish.
+  ///
+  /// In en, this message translates to:
+  /// **'Peckish'**
+  String get aiHungerPeckish;
+
+  /// No description provided for @aiHungerNotHungry.
+  ///
+  /// In en, this message translates to:
+  /// **'Not really'**
+  String get aiHungerNotHungry;
+
+  /// No description provided for @aiScanSavedNotHungry.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved. Eating without hunger? A 1-minute pause can help next time.'**
+  String get aiScanSavedNotHungry;
 }
 
 class _AppLocalizationsDelegate

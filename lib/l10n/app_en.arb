@@ -1542,5 +1542,11 @@
         "type": "String"
       }
     }
-  }
+  },
+  "aiHungerHeading": "How hungry were you? (optional)",
+  "aiHungerStarving": "Starving",
+  "aiHungerHungry": "Hungry",
+  "aiHungerPeckish": "Peckish",
+  "aiHungerNotHungry": "Not really",
+  "aiScanSavedNotHungry": "Saved. Eating without hunger? A 1-minute pause can help next time."
 }

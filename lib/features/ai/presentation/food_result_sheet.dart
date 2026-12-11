@@ -6,18 +6,21 @@ import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/sheet_header.dart';
 import '../../../shared/widgets/tinted_pill.dart';
 import '../domain/food_analysis.dart';
+import '../domain/meal_hunger.dart';
 import 'food_result_macros.dart';
 import 'food_result_sheet_widgets.dart';
+import 'widgets/hunger_picker.dart';
 
 /// Shows a completed [FoodAnalysis] — calories, macros, ingredients and a
-/// health note — with Save/Discard actions. Passing null [onSave] instead
+/// health note — with "How hungry were you?" and Save/Discard actions
+/// ([onSave] gets the answer, null if skipped). Passing null [onSave] instead
 /// shows a single "Dismiss" button, for browsing a scan already saved to
 /// history. See SPEC.md AI Lab Feature FoodResultSheet.
 class FoodResultSheet extends StatelessWidget {
   const FoodResultSheet({required this.analysis, this.onSave, super.key});
 
   final FoodAnalysis analysis;
-  final VoidCallback? onSave;
+  final ValueChanged<MealHunger?>? onSave;
 
   @override
   Widget build(BuildContext context) {
@@ -102,14 +105,22 @@ class FoodResultSheet extends StatelessWidget {
   }
 }
 
-class _ActionRow extends StatelessWidget {
+class _ActionRow extends StatefulWidget {
   const _ActionRow({required this.onSave});
 
-  final VoidCallback? onSave;
+  final ValueChanged<MealHunger?>? onSave;
+
+  @override
+  State<_ActionRow> createState() => _ActionRowState();
+}
+
+class _ActionRowState extends State<_ActionRow> {
+  MealHunger? _hunger;
 
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
+    final onSave = widget.onSave;
     if (onSave == null) {
       return SizedBox(
         width: double.infinity,
@@ -125,27 +136,37 @@ class _ActionRow extends StatelessWidget {
         ),
       );
     }
-    return Row(
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Expanded(
-          child: OutlinedButton(
-            onPressed: () => Navigator.pop(context),
-            style: OutlinedButton.styleFrom(
-              side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
-            ),
-            child: Text(
-              context.l10n.aiDiscard,
-              style: TextStyle(color: glass.textSecondary),
-            ),
-          ),
+        HungerPicker(
+          selected: _hunger,
+          onChanged: (hunger) => setState(() => _hunger = hunger),
         ),
-        const SizedBox(width: Spacing.sm),
-        Expanded(
-          child: TintedPill(
-            label: context.l10n.aiSaveScan,
-            color: glass.aiAccent,
-            onTap: onSave,
-          ),
+        const SizedBox(height: Spacing.lg),
+        Row(
+          children: [
+            Expanded(
+              child: OutlinedButton(
+                onPressed: () => Navigator.pop(context),
+                style: OutlinedButton.styleFrom(
+                  side: BorderSide(color: Colors.white.withValues(alpha: 0.2)),
+                ),
+                child: Text(
+                  context.l10n.aiDiscard,
+                  style: TextStyle(color: glass.textSecondary),
+                ),
+              ),
+            ),
+            const SizedBox(width: Spacing.sm),
+            Expanded(
+              child: TintedPill(
+                label: context.l10n.aiSaveScan,
+                color: glass.aiAccent,
+                onTap: () => onSave(_hunger),
+              ),
+            ),
+          ],
         ),
       ],
     );

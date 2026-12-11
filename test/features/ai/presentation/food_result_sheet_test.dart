@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 import 'package:mindful/core/theme/app_theme.dart';
 import 'package:mindful/features/ai/domain/food_analysis.dart';
+import 'package:mindful/features/ai/domain/meal_hunger.dart';
 import 'package:mindful/features/ai/presentation/food_result_sheet.dart';
 
 const _analysis = FoodAnalysis(
@@ -21,7 +22,7 @@ const _analysis = FoodAnalysis(
 void main() {
   Widget buildSheet({
     FoodAnalysis analysis = _analysis,
-    VoidCallback? onSave,
+    ValueChanged<MealHunger?>? onSave,
   }) => MaterialApp(
     theme: AppTheme.dark,
     home: Scaffold(
@@ -46,14 +47,43 @@ void main() {
     tester,
   ) async {
     var saved = false;
-    await tester.pumpWidget(buildSheet(onSave: () => saved = true));
+    MealHunger? answer;
+    await tester.pumpWidget(
+      buildSheet(
+        onSave: (hunger) {
+          saved = true;
+          answer = hunger;
+        },
+      ),
+    );
 
     expect(find.text('Discard'), findsOneWidget);
     expect(find.text('Save scan'), findsOneWidget);
     expect(find.text('Dismiss'), findsNothing);
 
+    await tester.ensureVisible(find.text('Save scan'));
     await tester.tap(find.text('Save scan'));
     expect(saved, isTrue);
+    expect(answer, isNull);
+  });
+
+  testWidgets('passes the hunger answer along with Save', (tester) async {
+    MealHunger? answer;
+    await tester.pumpWidget(buildSheet(onSave: (hunger) => answer = hunger));
+
+    expect(find.text('How hungry were you? (optional)'), findsOneWidget);
+    await tester.ensureVisible(find.text('Not really'));
+    await tester.tap(find.text('Not really'));
+    await tester.pump();
+    await tester.ensureVisible(find.text('Save scan'));
+    await tester.tap(find.text('Save scan'));
+
+    expect(answer, MealHunger.notHungry);
+  });
+
+  testWidgets('the read-only view never asks about hunger', (tester) async {
+    await tester.pumpWidget(buildSheet());
+    expect(find.text('How hungry were you? (optional)'), findsNothing);
   });
 
   testWidgets('with no onSave shows only Dismiss (read-only history view)', (

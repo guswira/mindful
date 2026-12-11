@@ -2648,4 +2648,23 @@ class AppLocalizationsId extends AppLocalizations {
   String moneyMindfulImpulseWeather(String weather) {
     return 'Belanja impulsif paling sering di hari $weather.';
   }
+
+  @override
+  String get aiHungerHeading => 'Seberapa lapar kamu? (opsional)';
+
+  @override
+  String get aiHungerStarving => 'Lapar sekali';
+
+  @override
+  String get aiHungerHungry => 'Lapar';
+
+  @override
+  String get aiHungerPeckish => 'Sedikit lapar';
+
+  @override
+  String get aiHungerNotHungry => 'Tidak terlalu';
+
+  @override
+  String get aiScanSavedNotHungry =>
+      'Tersimpan. Makan tanpa lapar? Jeda 1 menit bisa membantu lain kali.';
 }

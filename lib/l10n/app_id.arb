@@ -771,5 +771,11 @@
   "moneyNeedImpulse": "Impulsif",
   "moneyFeelingHeading": "Bagaimana perasaanmu? (opsional)",
   "moneyMindfulTitle": "Belanja sadar",
-  "moneyMindfulImpulseWeather": "Belanja impulsif paling sering di hari {weather}."
+  "moneyMindfulImpulseWeather": "Belanja impulsif paling sering di hari {weather}.",
+  "aiHungerHeading": "Seberapa lapar kamu? (opsional)",
+  "aiHungerStarving": "Lapar sekali",
+  "aiHungerHungry": "Lapar",
+  "aiHungerPeckish": "Sedikit lapar",
+  "aiHungerNotHungry": "Tidak terlalu",
+  "aiScanSavedNotHungry": "Tersimpan. Makan tanpa lapar? Jeda 1 menit bisa membantu lain kali."
 }
