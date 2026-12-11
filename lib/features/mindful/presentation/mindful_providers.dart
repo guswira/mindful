@@ -144,6 +144,26 @@ class DailyIntentionController extends AsyncNotifier<DailyIntention?> {
     await future;
   }
 
+  /// Sets tomorrow's word ahead of time (wind-down) — it becomes today's
+  /// word at midnight.
+  Future<void> setTomorrowWord(String word) async {
+    await future;
+    final repository = await ref.read(dailyIntentionRepositoryProvider.future);
+    final now = DateTime.now();
+    final day = dayKey(DateTime(now.year, now.month, now.day + 1));
+    final existing = repository.get(day);
+    await repository.save(
+      existing?.copyWith(word: word, updatedAt: now.toUtc()) ??
+          DailyIntention(
+            userId: ref.read(currentUserIdProvider),
+            day: day,
+            word: word,
+            updatedAt: now.toUtc(),
+          ),
+    );
+    ref.invalidate(tomorrowIntentionProvider);
+  }
+
   /// Answers "Did you live it?" for today's word. No-op without one.
   Future<void> reflect(IntentionReflection reflection) async {
     final current = await future;
@@ -167,3 +187,10 @@ final todayIntentionProvider =
     AsyncNotifierProvider<DailyIntentionController, DailyIntention?>(
       DailyIntentionController.new,
     );
+
+/// Tomorrow's word if already picked (wind-down), else null.
+final tomorrowIntentionProvider = FutureProvider<DailyIntention?>((ref) async {
+  final repository = await ref.watch(dailyIntentionRepositoryProvider.future);
+  final now = DateTime.now();
+  return repository.get(dayKey(DateTime(now.year, now.month, now.day + 1)));
+});

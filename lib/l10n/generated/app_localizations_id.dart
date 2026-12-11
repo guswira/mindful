@@ -2480,4 +2480,48 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get habitRestDayHint =>
       'Satu hari istirahat seminggu tak memutus runtutan.';
+
+  @override
+  String get intentionPickTomorrowTitle => 'Pilih kata untuk besok';
+
+  @override
+  String get windDownTitle => 'Bersiap tidur';
+
+  @override
+  String get windDownSubtitle => 'Tiga langkah kecil menutup hari';
+
+  @override
+  String get windDownIntro => 'Lepaskan hari ini, selangkah demi selangkah.';
+
+  @override
+  String get windDownStart => 'Mulai';
+
+  @override
+  String get windDownStepReview => 'Tinjau hari ini';
+
+  @override
+  String get windDownStepReviewBody => 'Beberapa baris tentang harimu';
+
+  @override
+  String get windDownStepBreathe => 'Napas 4-7-8';
+
+  @override
+  String get windDownStepBreatheBody => 'Menenangkan tubuh untuk tidur';
+
+  @override
+  String get windDownStepWord => 'Kata untuk besok';
+
+  @override
+  String get windDownStepWordBody => 'Pilih satu untuk menyambut pagi';
+
+  @override
+  String windDownStepWordSet(String word) {
+    return 'Besok: $word';
+  }
+
+  @override
+  String get windDownDoneTitle => 'Selamat tidur.';
+
+  @override
+  String get windDownDoneBody => 'Hari ini selesai. Kamu sudah cukup.';
 }

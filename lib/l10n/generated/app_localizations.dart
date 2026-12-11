@@ -4436,6 +4436,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'One rest day a week won\'t break a streak.'**
   String get habitRestDayHint;
+
+  /// No description provided for @intentionPickTomorrowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a word for tomorrow'**
+  String get intentionPickTomorrowTitle;
+
+  /// No description provided for @windDownTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Wind down'**
+  String get windDownTitle;
+
+  /// No description provided for @windDownSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Three small steps to close the day'**
+  String get windDownSubtitle;
+
+  /// No description provided for @windDownIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Let the day go, one step at a time.'**
+  String get windDownIntro;
+
+  /// No description provided for @windDownStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get windDownStart;
+
+  /// No description provided for @windDownStepReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Review today'**
+  String get windDownStepReview;
+
+  /// No description provided for @windDownStepReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'A few lines on how it went'**
+  String get windDownStepReviewBody;
+
+  /// No description provided for @windDownStepBreathe.
+  ///
+  /// In en, this message translates to:
+  /// **'Breathe 4-7-8'**
+  String get windDownStepBreathe;
+
+  /// No description provided for @windDownStepBreatheBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Slows the body down for sleep'**
+  String get windDownStepBreatheBody;
+
+  /// No description provided for @windDownStepWord.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow\'s word'**
+  String get windDownStepWord;
+
+  /// No description provided for @windDownStepWordBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one to wake up to'**
+  String get windDownStepWordBody;
+
+  /// No description provided for @windDownStepWordSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tomorrow: {word}'**
+  String windDownStepWordSet(String word);
+
+  /// No description provided for @windDownDoneTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sleep well.'**
+  String get windDownDoneTitle;
+
+  /// No description provided for @windDownDoneBody.
+  ///
+  /// In en, this message translates to:
+  /// **'The day is done. You did enough.'**
+  String get windDownDoneBody;
 }
 
 class _AppLocalizationsDelegate

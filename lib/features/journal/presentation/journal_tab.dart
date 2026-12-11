@@ -11,6 +11,7 @@ import '../../exercise/presentation/exercise_providers.dart';
 import '../../exercise/presentation/widgets/breathing_section.dart';
 import '../../exercise/presentation/widgets/exercise_stats_row.dart';
 import '../../mindful/presentation/widgets/inner_weather_section.dart';
+import '../../mindful/presentation/widgets/wind_down_step_row.dart';
 import 'gratitude_memory_card.dart';
 import 'journal_history_view.dart';
 import 'journal_today_section.dart';
@@ -48,6 +49,7 @@ class JournalTab extends StatelessWidget {
                 padding: padding,
                 children: const [
                   _Title(),
+                  WindDownCard(),
                   InnerWeatherSection(),
                   SizedBox(height: Spacing.lg),
                   JournalTodaySection(),
@@ -61,6 +63,7 @@ class JournalTab extends StatelessWidget {
               primary: (padding) => ListView(
                 padding: padding,
                 children: const [
+                  WindDownCard(),
                   InnerWeatherSection(),
                   SizedBox(height: Spacing.lg),
                   JournalTodaySection(wide: true),

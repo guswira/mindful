@@ -261,6 +261,7 @@ clearer (visibly bends content under it).
 /exercise/activity            ExerciseActivityScreen
 /exercise/breathing/:exercise BreathingSessionScreen (unknown → equal)
 /pause                        PauseScreen (1-minute reset)
+/wind-down                    WindDownScreen (evening flow)
 ```
 - Redirects: unauthenticated → /login (except /onboarding); authenticated
   on /login or /splash → /home/today; `/home/exercise` → `/home/journal`.
@@ -608,6 +609,19 @@ Done. Leaving early is fine; nothing is saved (pauses aren't tracked).
 Each practice is a small StatefulWidget driven by one
 AnimationController (no engine class). `disableAnimations` → no bounce/pop/slide; timers
 still run.
+
+**Wind down** (/wind-down, deferred) — close the day in three steps
+Offered from 20:00 (`isWindDownTime`): first row of Home's Mindfulness
+card and a card atop the Mindfulness tab; always reachable by route.
+GlassPageScaffold, journalAccent: "Let the day go, one step at a time."
+then one card of steps — Review today (→ AddJournalSheet review),
+Breathe 4-7-8 (→ breathing session), Tomorrow's word (→ IntentionSheet
+`tomorrow: true`, saved under tomorrow's day — it is today's word at
+midnight). Each step ticks itself off from the data
+(`windDownProgressProvider`: a review entry today, a session started
+after 17:00 today, tomorrow's word set), so it works out of order and
+survives leaving; a numbered badge turns into a check, the next step gets
+"Start". All done → moon, "Sleep well. The day is done. You did enough."
 
 **Where they show**
 - Home Mindfulness card (top → bottom): Inner weather row (forecast or

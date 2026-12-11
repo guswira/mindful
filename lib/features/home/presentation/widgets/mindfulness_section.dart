@@ -6,7 +6,9 @@ import '../../../../shared/widgets/glass_card.dart';
 import '../../../exercise/presentation/breathing_picker_sheet.dart';
 import '../../../journal/presentation/journal_prompt_rows.dart';
 import '../../../mindful/presentation/widgets/inner_weather_section.dart';
+import '../../../mindful/domain/wind_down.dart';
 import '../../../mindful/presentation/widgets/pause_row.dart';
+import '../../../mindful/presentation/widgets/wind_down_step_row.dart';
 
 /// Mindfulness glass card: inner weather, write today's plan, review
 /// today (both open the quick journal sheet on the matching journal type),
@@ -22,6 +24,10 @@ class MindfulnessSection extends StatelessWidget {
       padding: EdgeInsets.zero,
       child: Column(
         children: [
+          if (isWindDownTime(DateTime.now())) ...[
+            const WindDownRow(),
+            const PromptRowDivider(),
+          ],
           const InnerWeatherRow(),
           const PromptRowDivider(),
           const JournalPromptRows(),

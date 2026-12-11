@@ -28,7 +28,10 @@ Future<void> showIntentionSheet(BuildContext context, {bool reflect = false}) =>
 /// "Pick a word for today": the word big, a dice, suggestions and a field
 /// for your own. See SPEC.md Mindful moments.
 class IntentionSheet extends ConsumerStatefulWidget {
-  const IntentionSheet({super.key});
+  const IntentionSheet({this.tomorrow = false, super.key});
+
+  /// Picks tomorrow's word instead (wind-down).
+  final bool tomorrow;
 
   @override
   ConsumerState<IntentionSheet> createState() => _IntentionSheetState();
@@ -38,7 +41,12 @@ class _IntentionSheetState extends ConsumerState<IntentionSheet> {
   final _previewShake = GlobalKey<ShakeWidgetState>();
   final _own = TextEditingController();
   final _random = Random();
-  late String _word = ref.read(todayIntentionProvider).valueOrNull?.word ?? '';
+  late String _word =
+      (widget.tomorrow
+              ? ref.read(tomorrowIntentionProvider).valueOrNull
+              : ref.read(todayIntentionProvider).valueOrNull)
+          ?.word ??
+      '';
 
   @override
   void dispose() {
@@ -65,7 +73,10 @@ class _IntentionSheetState extends ConsumerState<IntentionSheet> {
       _previewShake.currentState?.shake();
       return;
     }
-    await ref.read(todayIntentionProvider.notifier).setWord(word);
+    final controller = ref.read(todayIntentionProvider.notifier);
+    await (widget.tomorrow
+        ? controller.setTomorrowWord(word)
+        : controller.setWord(word));
     if (!mounted) return;
     Navigator.pop(context);
   }
@@ -80,7 +91,9 @@ class _IntentionSheetState extends ConsumerState<IntentionSheet> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SheetHeader(
-            title: l10n.intentionPickTitle,
+            title: widget.tomorrow
+                ? l10n.intentionPickTomorrowTitle
+                : l10n.intentionPickTitle,
             onClose: () => Navigator.pop(context),
           ),
           Row(

@@ -25,6 +25,8 @@ import '../../features/journal/presentation/journal_tab.dart';
 import '../../features/mindful/presentation/mindful_bell_controller.dart';
 import '../../features/mindful/presentation/pause_screen.dart'
     deferred as pause;
+import '../../features/mindful/presentation/wind_down_screen.dart'
+    deferred as wind_down;
 import '../../features/money/presentation/money_tab.dart';
 import '../../features/plan/presentation/plan_tab.dart';
 import '../../features/recap/domain/recap_window.dart';
@@ -202,6 +204,13 @@ GoRouter _appRouter(Ref ref) {
         builder: (context, state) => DeferredScreen(
           load: settings.loadLibrary,
           builder: (_) => settings.SettingsScreen(),
+        ),
+      ),
+      GoRoute(
+        path: '/wind-down',
+        builder: (context, state) => DeferredScreen(
+          load: wind_down.loadLibrary,
+          builder: (_) => wind_down.WindDownScreen(),
         ),
       ),
       GoRoute(

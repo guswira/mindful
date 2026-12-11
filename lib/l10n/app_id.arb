@@ -721,5 +721,19 @@
   "gratitudeMemoryMonthAgo": "Sebulan lalu hari ini",
   "gratitudeMemoryFrom": "Dari {date}",
   "habitFreshStart": "Mulai lagi",
-  "habitRestDayHint": "Satu hari istirahat seminggu tak memutus runtutan."
+  "habitRestDayHint": "Satu hari istirahat seminggu tak memutus runtutan.",
+  "intentionPickTomorrowTitle": "Pilih kata untuk besok",
+  "windDownTitle": "Bersiap tidur",
+  "windDownSubtitle": "Tiga langkah kecil menutup hari",
+  "windDownIntro": "Lepaskan hari ini, selangkah demi selangkah.",
+  "windDownStart": "Mulai",
+  "windDownStepReview": "Tinjau hari ini",
+  "windDownStepReviewBody": "Beberapa baris tentang harimu",
+  "windDownStepBreathe": "Napas 4-7-8",
+  "windDownStepBreatheBody": "Menenangkan tubuh untuk tidur",
+  "windDownStepWord": "Kata untuk besok",
+  "windDownStepWordBody": "Pilih satu untuk menyambut pagi",
+  "windDownStepWordSet": "Besok: {word}",
+  "windDownDoneTitle": "Selamat tidur.",
+  "windDownDoneBody": "Hari ini selesai. Kamu sudah cukup."
 }

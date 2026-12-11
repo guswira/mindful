@@ -2489,4 +2489,48 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get habitRestDayHint => 'One rest day a week won\'t break a streak.';
+
+  @override
+  String get intentionPickTomorrowTitle => 'Pick a word for tomorrow';
+
+  @override
+  String get windDownTitle => 'Wind down';
+
+  @override
+  String get windDownSubtitle => 'Three small steps to close the day';
+
+  @override
+  String get windDownIntro => 'Let the day go, one step at a time.';
+
+  @override
+  String get windDownStart => 'Start';
+
+  @override
+  String get windDownStepReview => 'Review today';
+
+  @override
+  String get windDownStepReviewBody => 'A few lines on how it went';
+
+  @override
+  String get windDownStepBreathe => 'Breathe 4-7-8';
+
+  @override
+  String get windDownStepBreatheBody => 'Slows the body down for sleep';
+
+  @override
+  String get windDownStepWord => 'Tomorrow\'s word';
+
+  @override
+  String get windDownStepWordBody => 'Pick one to wake up to';
+
+  @override
+  String windDownStepWordSet(String word) {
+    return 'Tomorrow: $word';
+  }
+
+  @override
+  String get windDownDoneTitle => 'Sleep well.';
+
+  @override
+  String get windDownDoneBody => 'The day is done. You did enough.';
 }

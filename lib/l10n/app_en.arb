@@ -1444,5 +1444,26 @@
     }
   },
   "habitFreshStart": "Fresh start",
-  "habitRestDayHint": "One rest day a week won't break a streak."
+  "habitRestDayHint": "One rest day a week won't break a streak.",
+  "intentionPickTomorrowTitle": "Pick a word for tomorrow",
+  "windDownTitle": "Wind down",
+  "windDownSubtitle": "Three small steps to close the day",
+  "windDownIntro": "Let the day go, one step at a time.",
+  "windDownStart": "Start",
+  "windDownStepReview": "Review today",
+  "windDownStepReviewBody": "A few lines on how it went",
+  "windDownStepBreathe": "Breathe 4-7-8",
+  "windDownStepBreatheBody": "Slows the body down for sleep",
+  "windDownStepWord": "Tomorrow's word",
+  "windDownStepWordBody": "Pick one to wake up to",
+  "windDownStepWordSet": "Tomorrow: {word}",
+  "@windDownStepWordSet": {
+    "placeholders": {
+      "word": {
+        "type": "String"
+      }
+    }
+  },
+  "windDownDoneTitle": "Sleep well.",
+  "windDownDoneBody": "The day is done. You did enough."
 }
