@@ -1528,5 +1528,19 @@
   "recapWeatherGreat": "You checked in with yourself almost every day. That's the practice.",
   "recapWeatherGood": "You kept noticing how you feel. Keep it going.",
   "recapWeatherStarting": "A few check-ins already — every one counts.",
-  "recapWeatherEmpty": "Try a two-second check-in: how's the weather inside?"
+  "recapWeatherEmpty": "Try a two-second check-in: how's the weather inside?",
+  "moneyNeedHeading": "Need or want? (optional)",
+  "moneyNeedNeed": "Need",
+  "moneyNeedWant": "Want",
+  "moneyNeedImpulse": "Impulse",
+  "moneyFeelingHeading": "How did you feel? (optional)",
+  "moneyMindfulTitle": "Mindful spending",
+  "moneyMindfulImpulseWeather": "Impulse buys came most on {weather} days.",
+  "@moneyMindfulImpulseWeather": {
+    "placeholders": {
+      "weather": {
+        "type": "String"
+      }
+    }
+  }
 }

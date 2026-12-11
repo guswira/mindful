@@ -8,6 +8,7 @@ import '../../features/journal/data/journal_repository.dart';
 import '../../features/mindful/data/mindful_repositories.dart';
 import '../../features/money/data/money_partner_repository.dart';
 import '../../features/money/data/money_repository.dart';
+import '../../features/money/data/spending_mood_repository.dart';
 import '../../features/tasks/data/task_repository.dart';
 import 'widget_service.dart';
 
@@ -92,6 +93,9 @@ Future<SyncService> syncService(Ref ref) async {
   final intentionRepository = await ref.watch(
     dailyIntentionRepositoryProvider.future,
   );
+  final spendingMoodRepository = await ref.watch(
+    spendingMoodRepositoryProvider.future,
+  );
   return SyncService(
     pull: [
       () async {
@@ -106,6 +110,7 @@ Future<SyncService> syncService(Ref ref) async {
       () => breathingRepository.refresh(),
       () => checkinRepository.refresh(),
       () => intentionRepository.refresh(),
+      () => spendingMoodRepository.refresh(),
     ],
     retryPending: [
       () => journalRepository.retryPendingEntries(),
@@ -115,6 +120,8 @@ Future<SyncService> syncService(Ref ref) async {
       () => breathingRepository.retryPendingSessions(),
       () => checkinRepository.retryPending(),
       () => intentionRepository.retryPending(),
+      // After money entries: a mood can't land before its entry does.
+      () => spendingMoodRepository.retryPending(),
     ],
     updateWidgetData: () =>
         refreshWidgetsBestEffort(() => ref.read(widgetServiceProvider.future)),

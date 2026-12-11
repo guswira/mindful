@@ -15,6 +15,7 @@ import '../../journal/data/journal_repository.dart';
 import '../../mindful/data/mindful_repositories.dart';
 import '../../money/data/money_partner_repository.dart';
 import '../../money/data/money_repository.dart';
+import '../../money/data/spending_mood_repository.dart';
 import '../../tasks/data/task_repository.dart';
 import '../data/auth_repository.dart';
 
@@ -134,6 +135,7 @@ class AuthNotifier extends _$AuthNotifier {
     MoodCheckinRepository.boxName,
     DailyIntentionRepository.boxName,
     AiRequestLog.boxName,
+    SpendingMoodRepository.boxName,
   ];
 
   /// Signs out, then drops everything that belonged to the account: its

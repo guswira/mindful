@@ -6,12 +6,15 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../../../../shared/widgets/tinted_pill.dart';
 import '../../data/money_repository.dart';
+import '../../data/spending_mood_repository.dart';
 import '../../domain/entry_type.dart';
 import '../../domain/money_entry.dart';
+import '../../domain/spending_mood.dart';
 import '../money_advice_flow.dart';
 import '../money_labels.dart';
 import '../money_months.dart';
 import '../money_providers.dart';
+import 'mindful_spending_summary.dart';
 import 'money_recap_parts.dart';
 
 /// One month's cashflow recap: spending by category, income vs.
@@ -89,6 +92,14 @@ class MoneyMonthRecap extends ConsumerWidget {
             ),
             style: TextStyle(color: glass.textMuted, fontSize: 12),
           ),
+        ],
+        if (mindfulSpending(
+              entries,
+              ref.watch(spendingMoodsProvider).valueOrNull ?? const {},
+            )
+            case final mindful?) ...[
+          const SizedBox(height: Spacing.md),
+          MindfulSpendingSummary(mindful: mindful),
         ],
         if (leading != null || showAdvice) ...[
           const SizedBox(height: Spacing.md),

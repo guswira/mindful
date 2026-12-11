@@ -11,17 +11,21 @@ import '../../../shared/widgets/shake_widget.dart';
 import '../../../shared/widgets/sheet_header.dart';
 import '../../../shared/widgets/tinted_pill.dart';
 import '../../auth/domain/auth_state.dart';
+import '../../mindful/domain/inner_weather.dart';
 import '../data/money_repository.dart';
+import '../data/spending_mood_repository.dart';
 import '../domain/budget_type.dart';
 import '../domain/entry_type.dart';
 import '../domain/entry_visibility.dart';
 import '../domain/money_entry.dart';
 import '../domain/money_partner.dart';
+import '../domain/spending_mood.dart';
 import 'add_money_sheet_widgets.dart';
 import 'amount_input_formatter.dart';
 import 'amount_keypad_slot.dart';
 import 'money_partner_providers.dart';
 import 'money_providers.dart';
+import 'spending_mood_picker.dart';
 import 'spending_type_picker.dart';
 import 'visibility_picker.dart';
 
@@ -60,6 +64,10 @@ class _AddMoneySheetState extends ConsumerState<AddMoneySheet> {
   /// Null until picked: a new entry is then shared while linked, private
   /// otherwise — so nothing made before linking ever shows up.
   EntryVisibility? _visibility;
+
+  /// Optional "need or want" and feeling — see [SpendingMoodPicker].
+  SpendingNeed? _need;
+  InnerWeather? _feeling;
   DateTime _selectedDate = DateTime.now();
   bool _isSaving = false;
 
@@ -72,6 +80,9 @@ class _AddMoneySheetState extends ConsumerState<AddMoneySheet> {
     _budgetPeriod = entry?.budgetPeriod;
     _visibility = entry?.visibility;
     if (entry != null) {
+      final mood = ref.read(spendingMoodsProvider).valueOrNull?[entry.id];
+      _need = mood?.need;
+      _feeling = mood?.weather;
       _amountController.text = formatAmountForInput(entry.amount);
       _noteController.text = entry.note ?? '';
       _selectedDate = entry.date;
@@ -171,6 +182,7 @@ class _AddMoneySheetState extends ConsumerState<AddMoneySheet> {
     await refreshWidgetsBestEffort(
       () => ref.read(widgetServiceProvider.future),
     );
+    await _saveMood(entry, hadMood: existing != null);
     ref.invalidate(moneyEntriesProvider);
     ref.invalidate(remainingBudgetProvider);
 
@@ -179,6 +191,27 @@ class _AddMoneySheetState extends ConsumerState<AddMoneySheet> {
     }
     setState(() => _isSaving = false);
     Navigator.pop(context);
+  }
+
+  /// Saves the entry's need/feeling tags — or clears them (income, or
+  /// both untagged on an edit). Best-effort: the entry itself is saved.
+  Future<void> _saveMood(MoneyEntry entry, {required bool hadMood}) async {
+    final spending = entry.type == EntryType.spending;
+    final mood = SpendingMood(
+      entryId: entry.id,
+      userId: entry.userId,
+      need: spending ? _need : null,
+      weather: spending ? _feeling : null,
+      updatedAt: DateTime.now().toUtc(),
+    );
+    if (mood.isEmpty && !hadMood) return;
+    try {
+      final repository = await ref.read(spendingMoodRepositoryProvider.future);
+      await repository.save(mood);
+      ref.invalidate(spendingMoodsProvider);
+    } catch (error) {
+      debugPrint('Saving spending mood failed: $error');
+    }
   }
 
   EntryVisibility _visibilityOrDefault(MoneyPartner? partner) =>
@@ -253,6 +286,13 @@ class _AddMoneySheetState extends ConsumerState<AddMoneySheet> {
                     selected: _budgetPeriod,
                     onChanged: (period) =>
                         setState(() => _budgetPeriod = period),
+                  ),
+                  const SizedBox(height: Spacing.md),
+                  SpendingMoodPicker(
+                    need: _need,
+                    weather: _feeling,
+                    onNeed: (need) => setState(() => _need = need),
+                    onWeather: (weather) => setState(() => _feeling = weather),
                   ),
                   if (partner != null) ...[
                     const SizedBox(height: Spacing.md),

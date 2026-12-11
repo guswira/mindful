@@ -4694,6 +4694,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Try a two-second check-in: how\'s the weather inside?'**
   String get recapWeatherEmpty;
+
+  /// No description provided for @moneyNeedHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Need or want? (optional)'**
+  String get moneyNeedHeading;
+
+  /// No description provided for @moneyNeedNeed.
+  ///
+  /// In en, this message translates to:
+  /// **'Need'**
+  String get moneyNeedNeed;
+
+  /// No description provided for @moneyNeedWant.
+  ///
+  /// In en, this message translates to:
+  /// **'Want'**
+  String get moneyNeedWant;
+
+  /// No description provided for @moneyNeedImpulse.
+  ///
+  /// In en, this message translates to:
+  /// **'Impulse'**
+  String get moneyNeedImpulse;
+
+  /// No description provided for @moneyFeelingHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'How did you feel? (optional)'**
+  String get moneyFeelingHeading;
+
+  /// No description provided for @moneyMindfulTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Mindful spending'**
+  String get moneyMindfulTitle;
+
+  /// No description provided for @moneyMindfulImpulseWeather.
+  ///
+  /// In en, this message translates to:
+  /// **'Impulse buys came most on {weather} days.'**
+  String moneyMindfulImpulseWeather(String weather);
 }
 
 class _AppLocalizationsDelegate

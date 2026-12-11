@@ -2634,4 +2634,27 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get recapWeatherEmpty =>
       'Try a two-second check-in: how\'s the weather inside?';
+
+  @override
+  String get moneyNeedHeading => 'Need or want? (optional)';
+
+  @override
+  String get moneyNeedNeed => 'Need';
+
+  @override
+  String get moneyNeedWant => 'Want';
+
+  @override
+  String get moneyNeedImpulse => 'Impulse';
+
+  @override
+  String get moneyFeelingHeading => 'How did you feel? (optional)';
+
+  @override
+  String get moneyMindfulTitle => 'Mindful spending';
+
+  @override
+  String moneyMindfulImpulseWeather(String weather) {
+    return 'Impulse buys came most on $weather days.';
+  }
 }

@@ -7,18 +7,21 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/services/widget_service.dart';
 import '../../../shared/widgets/glass_bottom_sheet.dart';
+import '../../mindful/presentation/mindful_labels.dart';
 import '../data/money_repository.dart';
+import '../data/spending_mood_repository.dart';
 import '../domain/budget_type.dart';
 import '../domain/entry_type.dart';
 import '../domain/entry_visibility.dart';
 import '../domain/money_entry.dart';
 import '../domain/money_partner.dart';
 import 'add_money_sheet.dart';
+import 'money_amount_format.dart';
 import 'money_labels.dart';
 import 'money_partner_providers.dart';
 import 'money_providers.dart';
+import 'spending_mood_picker.dart';
 import 'visibility_picker.dart';
-import 'money_amount_format.dart';
 
 enum _MoreAction { edit, delete }
 
@@ -94,6 +97,23 @@ class MoneyDetailSheet extends ConsumerWidget {
               style: TextStyle(color: glass.textMuted, fontSize: 13),
             ),
           ],
+          if (owner == null)
+            if (ref.watch(spendingMoodsProvider).valueOrNull?[entry.id]
+                case final mood?) ...[
+              const SizedBox(height: Spacing.sm),
+              _InfoLine(
+                icon: switch (mood.weather) {
+                  final weather? => weatherIcon(weather),
+                  null => Icons.self_improvement,
+                },
+                text: [
+                  if (mood.need case final need?)
+                    spendingNeedLabel(context.l10n, need),
+                  if (mood.weather case final weather?)
+                    weatherLabel(context.l10n, weather),
+                ].join(' · '),
+              ),
+            ],
           if (owner != null) ...[
             const SizedBox(height: Spacing.sm),
             _InfoLine(

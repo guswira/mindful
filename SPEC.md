@@ -116,7 +116,8 @@ intentions are not backed up.
   - every box in `AuthNotifier.userDataBoxNames` cleared (journal, habits,
     habit logs, tasks, money entries, budget settings, money partner +
     partner entries, breathing sessions, mood check-ins, daily
-    intentions, AI request log) — **add every new account box
+    intentions, AI request log, spending moods) — **add every new account
+    box
     there**
   - SyncService recreated (so its throttle can't skip the next account's
     first sync); home/lock widgets redrawn empty
@@ -736,6 +737,21 @@ tab refreshes the partner's spending):
   detail; long press → Edit / Delete. No entries → IntroCard "Record your
   spending". Rows already shown stay up while a new period loads.
 - Two-pane: left = budget, partner, recap (expanded); right = pills + list.
+
+**Mindful spending** (optional, own spending only)
+- AddMoneySheet (Spending) adds "Need or want? (optional)" chips — Need /
+  Want / Impulse — and "How did you feel? (optional)" — the six inner
+  weathers; tap again to clear (SpendingMoodPicker).
+- Stored beside the entry, not on it (MoneyEntry is Freezed and can't be
+  regenerated): `SpendingMood` {entry_id, need?, weather?} in table
+  `spending_moods` (FK on delete cascade), Hive account box
+  `spending_moods`, optimistic + retried after money entries (a mood
+  can't land before its entry). Untagging deletes the row.
+- MoneyDetailSheet: "Impulse · Tense" line. Month recap (tab + cashflow
+  history): "Mindful spending" — tagged totals per need, and "Impulse
+  buys came most on Tense days." once a weather repeats (≥ 2). Pure:
+  `mindfulSpending` (money/domain/spending_mood.dart). Not sent to AI
+  advice, not shared with the partner.
 
 **MoneyRecapHistorySheet** ("Cashflow history"): month header paging only
 through earlier months with entries (`moneyHistoryMonths`), a spending

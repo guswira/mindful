@@ -230,3 +230,16 @@ alter table mood_checkins enable row level security;
 alter table daily_intentions enable row level security;
 create policy "own" on mood_checkins for all using (auth.uid()=user_id);
 create policy "own" on daily_intentions for all using (auth.uid()=user_id);
+
+-- Mindful spending (SPEC.md Money) — run on its own for an existing
+-- project. One row per tagged spending entry; goes with the entry.
+create table if not exists spending_moods (
+  entry_id uuid primary key references money_entries(id) on delete cascade,
+  user_id uuid references auth.users not null,
+  need text,                       -- need | want | impulse
+  weather text,                    -- InnerWeather json name
+  sync_status text default 'synced',
+  updated_at timestamptz default now()
+);
+alter table spending_moods enable row level security;
+create policy "own" on spending_moods for all using (auth.uid()=user_id);

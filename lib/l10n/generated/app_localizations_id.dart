@@ -2625,4 +2625,27 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get recapWeatherEmpty =>
       'Coba check-in dua detik: bagaimana cuaca hatimu?';
+
+  @override
+  String get moneyNeedHeading => 'Butuh atau ingin? (opsional)';
+
+  @override
+  String get moneyNeedNeed => 'Butuh';
+
+  @override
+  String get moneyNeedWant => 'Ingin';
+
+  @override
+  String get moneyNeedImpulse => 'Impulsif';
+
+  @override
+  String get moneyFeelingHeading => 'Bagaimana perasaanmu? (opsional)';
+
+  @override
+  String get moneyMindfulTitle => 'Belanja sadar';
+
+  @override
+  String moneyMindfulImpulseWeather(String weather) {
+    return 'Belanja impulsif paling sering di hari $weather.';
+  }
 }

@@ -764,5 +764,12 @@
   "recapWeatherGreat": "Kamu menyapa dirimu hampir setiap hari. Itulah latihannya.",
   "recapWeatherGood": "Kamu terus memperhatikan perasaanmu. Lanjutkan.",
   "recapWeatherStarting": "Sudah beberapa check-in — setiap satu berarti.",
-  "recapWeatherEmpty": "Coba check-in dua detik: bagaimana cuaca hatimu?"
+  "recapWeatherEmpty": "Coba check-in dua detik: bagaimana cuaca hatimu?",
+  "moneyNeedHeading": "Butuh atau ingin? (opsional)",
+  "moneyNeedNeed": "Butuh",
+  "moneyNeedWant": "Ingin",
+  "moneyNeedImpulse": "Impulsif",
+  "moneyFeelingHeading": "Bagaimana perasaanmu? (opsional)",
+  "moneyMindfulTitle": "Belanja sadar",
+  "moneyMindfulImpulseWeather": "Belanja impulsif paling sering di hari {weather}."
 }
