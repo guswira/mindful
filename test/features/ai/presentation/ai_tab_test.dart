@@ -38,15 +38,15 @@ void main() {
     child: MaterialApp(theme: AppTheme.dark, home: const AITab()),
   );
 
-  testWidgets('lists every AI feature', (tester) async {
+  testWidgets('lists every AI feature in one list', (tester) async {
     await tester.pumpWidget(buildTab());
     await tester.pumpAndSettle();
 
     expect(find.text('Experimental AI Features'), findsOneWidget);
+    expect(find.text('AI features'), findsOneWidget);
     expect(find.text('Food Calorie Checker'), findsOneWidget);
-    expect(find.text('Check food calories'), findsOneWidget);
+    expect(find.text('Scan'), findsOneWidget);
     await _scrollTo(tester, find.text('Journal prompts'));
-    expect(find.text('More with AI'), findsOneWidget);
     expect(find.text('Money advice'), findsOneWidget);
     expect(find.text('Reflect on my week'), findsOneWidget);
   });

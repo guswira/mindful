@@ -49,10 +49,6 @@
   "aiExperimentalTitle": "Fitur AI Eksperimental",
   "aiExperimentalBody": "Perkiraan AI belum tentu akurat. Gunakan sebagai panduan saja — bukan saran medis.",
   "aiFoodCheckerTitle": "Cek Kalori Makanan",
-  "aiFoodCheckerSubtitle": "Foto makananmu untuk dapat perkiraan nutrisi dari AI.",
-  "aiScanYourFood": "Pindai makananmu",
-  "aiScanYourFoodHint": "Arahkan kamera ke makanan, camilan, atau bahan",
-  "aiCheckFoodCalories": "Cek kalori makanan",
   "aiChooseFromGallery": "Pilih dari galeri",
   "aiUnknownFood": "Makanan tak dikenal",
   "aiKcal": "kkal",
@@ -801,9 +797,11 @@
   "journalSuggestPrompt": "Sarankan ide",
   "journalSuggestingPrompts": "Mencari ide…",
   "journalPromptsFailed": "Gagal mendapat ide: {message}",
-  "aiFeaturesTitle": "Lainnya dengan AI",
+  "aiFeaturesTitle": "Fitur AI",
   "aiFeatureAdviceSubtitle": "Ke mana uang bulan ini, dan cara berhemat",
   "aiFeatureAdviceAction": "Tanya",
   "aiFeaturePromptsSubtitle": "Ide untuk mulai menulis, di lembar jurnal",
-  "aiFeaturePromptsAction": "Tulis"
+  "aiFeaturePromptsAction": "Tulis",
+  "aiFeatureScanSubtitle": "Foto makanan untuk perkiraan nutrisi",
+  "aiFeatureScanAction": "Pindai"
 }

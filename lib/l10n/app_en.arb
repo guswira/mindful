@@ -79,10 +79,6 @@
   "aiExperimentalTitle": "Experimental AI Features",
   "aiExperimentalBody": "AI estimates may not be accurate. Use as a guide only — not medical advice.",
   "aiFoodCheckerTitle": "Food Calorie Checker",
-  "aiFoodCheckerSubtitle": "Take a photo of your food to get an AI-powered nutrition estimate.",
-  "aiScanYourFood": "Scan your food",
-  "aiScanYourFoodHint": "Point camera at a meal, snack or ingredient",
-  "aiCheckFoodCalories": "Check food calories",
   "aiChooseFromGallery": "Choose from gallery",
   "aiUnknownFood": "Unknown food",
   "aiKcal": "kcal",
@@ -1593,9 +1589,11 @@
       }
     }
   },
-  "aiFeaturesTitle": "More with AI",
+  "aiFeaturesTitle": "AI features",
   "aiFeatureAdviceSubtitle": "Where this month's money goes, and how to save",
   "aiFeatureAdviceAction": "Ask",
   "aiFeaturePromptsSubtitle": "Ideas to get you writing, in the journal sheet",
-  "aiFeaturePromptsAction": "Write"
+  "aiFeaturePromptsAction": "Write",
+  "aiFeatureScanSubtitle": "Snap a meal for a nutrition estimate",
+  "aiFeatureScanAction": "Scan"
 }

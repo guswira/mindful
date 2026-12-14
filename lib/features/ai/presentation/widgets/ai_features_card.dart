@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../core/constants/spacing.dart';
 import '../../../../core/l10n/l10n.dart';
+import '../../../../core/platform/platform_features.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../../shared/widgets/glass_card.dart';
@@ -10,12 +11,50 @@ import '../../../journal/presentation/journal_prompt_rows.dart';
 import '../../../mindful/presentation/weekly_reflection_flow.dart';
 import '../../../money/presentation/money_advice_flow.dart';
 
-/// "More with AI": every AI feature besides the food checker, one row each
-/// — money advice for this month, the weekly reflection, journal prompts
-/// (opens the journal sheet, where "Suggest a prompt" lives). Each sends
-/// only when tapped. See SPEC.md AI Lab.
+/// "AI features": every AI feature as one row of a single list — food
+/// calorie check, money advice for this month, the weekly reflection and
+/// journal prompts (opens the journal sheet, where "Suggest a prompt"
+/// lives). Each sends only when tapped. See SPEC.md AI Lab.
 class AiFeaturesCard extends StatelessWidget {
-  const AiFeaturesCard({super.key});
+  const AiFeaturesCard({
+    required this.onOpenCamera,
+    required this.onPickFromGallery,
+    super.key,
+  });
+
+  final VoidCallback onOpenCamera;
+  final VoidCallback onPickFromGallery;
+
+  /// Phones choose camera or gallery; elsewhere there's only the gallery.
+  Future<void> _scanFood(BuildContext context) async {
+    if (!isPhonePlatform) {
+      onPickFromGallery();
+      return;
+    }
+    final l10n = context.l10n;
+    final useCamera = await showModalBottomSheet<bool>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: Text(l10n.journalPhotoCamera),
+              onTap: () => Navigator.pop(sheetContext, true),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: Text(l10n.aiChooseFromGallery),
+              onTap: () => Navigator.pop(sheetContext, false),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (useCamera == null) return;
+    useCamera ? onOpenCamera() : onPickFromGallery();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -38,6 +77,16 @@ class AiFeaturesCard extends StatelessWidget {
           padding: EdgeInsets.zero,
           child: Column(
             children: [
+              PromptRow(
+                icon: Icons.photo_camera_outlined,
+                iconColor: accent,
+                title: l10n.aiFoodCheckerTitle,
+                subtitle: l10n.aiFeatureScanSubtitle,
+                pillLabel: l10n.aiFeatureScanAction,
+                pillColor: accent,
+                onTap: () => _scanFood(context),
+              ),
+              const PromptRowDivider(),
               PromptRow(
                 icon: Icons.account_balance_wallet_outlined,
                 iconColor: glass.moneyAccent,

@@ -167,20 +167,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get aiFoodCheckerTitle => 'Food Calorie Checker';
 
   @override
-  String get aiFoodCheckerSubtitle =>
-      'Take a photo of your food to get an AI-powered nutrition estimate.';
-
-  @override
-  String get aiScanYourFood => 'Scan your food';
-
-  @override
-  String get aiScanYourFoodHint =>
-      'Point camera at a meal, snack or ingredient';
-
-  @override
-  String get aiCheckFoodCalories => 'Check food calories';
-
-  @override
   String get aiChooseFromGallery => 'Choose from gallery';
 
   @override
@@ -2759,7 +2745,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get aiFeaturesTitle => 'More with AI';
+  String get aiFeaturesTitle => 'AI features';
 
   @override
   String get aiFeatureAdviceSubtitle =>
@@ -2774,4 +2760,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiFeaturePromptsAction => 'Write';
+
+  @override
+  String get aiFeatureScanSubtitle => 'Snap a meal for a nutrition estimate';
+
+  @override
+  String get aiFeatureScanAction => 'Scan';
 }

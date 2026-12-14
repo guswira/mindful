@@ -12,7 +12,6 @@ import 'food_scan_flow.dart';
 import 'widgets/ai_features_card.dart';
 import 'widgets/ai_history.dart';
 import 'widgets/experimental_banner.dart';
-import 'widgets/food_checker_card.dart';
 import 'widgets/recent_scans_section.dart';
 
 /// The experimental AI Lab tab: an experimental banner and the food
@@ -71,7 +70,7 @@ class _AITabState extends State<AITab> {
   /// 88 at the bottom clears the nav bar.
   static const EdgeInsets _padding = EdgeInsets.fromLTRB(20, 20, 20, 88);
 
-  /// The AI features: banner, food checker, then every other AI feature.
+  /// The AI features: banner, then every AI feature as one list.
   /// On a phone, recent scans and the latest requests follow; two-pane
   /// shows all of that history (scans included) in the right column.
   Widget _lab(EdgeInsets padding, {required bool withHistory}) => ListView(
@@ -79,12 +78,10 @@ class _AITabState extends State<AITab> {
     children: [
       const ExperimentalBanner(),
       const SizedBox(height: Spacing.lg),
-      FoodCheckerCard(
+      AiFeaturesCard(
         onOpenCamera: _openCamera,
         onPickFromGallery: _pickFromGallery,
       ),
-      const SizedBox(height: Spacing.lg + Spacing.xs),
-      const AiFeaturesCard(),
       if (withHistory) ...[
         const SizedBox(height: Spacing.lg + Spacing.xs),
         const RecentScansSection(),

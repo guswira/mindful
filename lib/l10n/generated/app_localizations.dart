@@ -392,30 +392,6 @@ abstract class AppLocalizations {
   /// **'Food Calorie Checker'**
   String get aiFoodCheckerTitle;
 
-  /// No description provided for @aiFoodCheckerSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Take a photo of your food to get an AI-powered nutrition estimate.'**
-  String get aiFoodCheckerSubtitle;
-
-  /// No description provided for @aiScanYourFood.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan your food'**
-  String get aiScanYourFood;
-
-  /// No description provided for @aiScanYourFoodHint.
-  ///
-  /// In en, this message translates to:
-  /// **'Point camera at a meal, snack or ingredient'**
-  String get aiScanYourFoodHint;
-
-  /// No description provided for @aiCheckFoodCalories.
-  ///
-  /// In en, this message translates to:
-  /// **'Check food calories'**
-  String get aiCheckFoodCalories;
-
   /// No description provided for @aiChooseFromGallery.
   ///
   /// In en, this message translates to:
@@ -4914,7 +4890,7 @@ abstract class AppLocalizations {
   /// No description provided for @aiFeaturesTitle.
   ///
   /// In en, this message translates to:
-  /// **'More with AI'**
+  /// **'AI features'**
   String get aiFeaturesTitle;
 
   /// No description provided for @aiFeatureAdviceSubtitle.
@@ -4940,6 +4916,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Write'**
   String get aiFeaturePromptsAction;
+
+  /// No description provided for @aiFeatureScanSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap a meal for a nutrition estimate'**
+  String get aiFeatureScanSubtitle;
+
+  /// No description provided for @aiFeatureScanAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan'**
+  String get aiFeatureScanAction;
 }
 
 class _AppLocalizationsDelegate

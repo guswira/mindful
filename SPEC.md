@@ -833,14 +833,14 @@ running → "Still working on your advice…".
 
 ### AI Lab (/home/ai) — experimental
 Always-visible ExperimentalBanner ("AI estimates may not be accurate…
-not medical advice"). Food Calorie Checker card: "Check food calories"
-(camera) + "Choose from gallery". "More with AI" (AiFeaturesCard) — every
-other AI feature, one row each: Money advice (this month → money advice
-flow), Reflect on my week, Journal prompts (opens AddJournalSheet, where
-"Suggest a prompt" is). Phone: then "Recent scans" (last 10
-FoodScanCards) and the AI history preview. Two-pane (SplitTabLayout):
-the features on the left, the whole AI history on the right — saved
-scans included, so no Recent scans list there.
+not medical advice"), then one "AI features" list (AiFeaturesCard), a row
+each: Food Calorie Checker ("Scan" — phones pick camera or gallery in a
+sheet; elsewhere straight to the gallery), Money advice (this month →
+money advice flow), Reflect on my week, Journal prompts (opens
+AddJournalSheet, where "Suggest a prompt" is). Phone: then "Recent scans"
+(last 10 FoodScanCards) and the AI history preview. Two-pane
+(SplitTabLayout): the features on the left, the whole AI history on the
+right — saved scans included, so no Recent scans list there.
 
 **Gemini**
 - Calls go through Edge Function `gemini-proxy` (holds `GEMINI_API_KEY`;
