@@ -787,7 +787,7 @@
   "reflectHighlights": "Momen baik",
   "reflectSuggestion": "Hal kecil untuk dicoba",
   "reflectQuestion": "Pertanyaan untuk direnungkan",
-  "reflectDisclaimer": "Refleksi AI bisa keliru. Tidak pernah disimpan.",
+  "reflectDisclaimer": "Refleksi AI bisa keliru. Hanya disimpan di riwayat AI perangkat ini.",
   "notifReflectionProgressTitle": "Refleksi mingguan",
   "notifReflectionFailedTitle": "Gagal merefleksikan minggumu",
   "notifReflectionProgressChannelName": "Progres refleksi mingguan",

@@ -37,6 +37,14 @@ class WeeklyReflection {
 
   /// A question to sit with.
   final String question;
+
+  /// The reply's shape, for the AI history.
+  Map<String, dynamic> toJson() => {
+    'summary': summary,
+    'highlights': highlights,
+    'suggestion': suggestion,
+    'question': question,
+  };
 }
 
 /// Characters of each journal entry sent along — enough for its gist.

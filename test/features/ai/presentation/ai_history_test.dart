@@ -64,6 +64,31 @@ void main() {
     expect(find.text('Your AI requests will show here.'), findsOneWidget);
   });
 
+  testWidgets('a money advice row reopens the advice', (tester) async {
+    await log.add(
+      AiRequestRecord(
+        id: 'advice',
+        kind: AiRequestKind.moneyAdvice,
+        startedAt: DateTime.now().toUtc(),
+        duration: const Duration(seconds: 8),
+        outcome: AiRequestOutcome.success,
+        summary: 'Mostly food.',
+        result: const {
+          'summary': 'Mostly food.',
+          'spendingInsights': ['Food is 60% of spending'],
+          'savingTips': ['Cook twice a week'],
+        },
+      ),
+    );
+    await tester.pumpWidget(app(const AiHistoryView()));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Mostly food.'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Cook twice a week'), findsOneWidget);
+  });
+
   testWidgets('the phone section stays hidden until the first request', (
     tester,
   ) async {

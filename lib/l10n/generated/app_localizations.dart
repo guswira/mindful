@@ -4830,7 +4830,7 @@ abstract class AppLocalizations {
   /// No description provided for @reflectDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'AI reflections can be off. They\'re never stored.'**
+  /// **'AI reflections can be off. Kept only in this device\'s AI history.'**
   String get reflectDisclaimer;
 
   /// No description provided for @notifReflectionProgressTitle.

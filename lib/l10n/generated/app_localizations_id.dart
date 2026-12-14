@@ -2701,7 +2701,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get reflectDisclaimer =>
-      'Refleksi AI bisa keliru. Tidak pernah disimpan.';
+      'Refleksi AI bisa keliru. Hanya disimpan di riwayat AI perangkat ini.';
 
   @override
   String get notifReflectionProgressTitle => 'Refleksi mingguan';

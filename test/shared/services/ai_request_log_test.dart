@@ -130,6 +130,37 @@ void main() {
       expect(records.single.outcome, AiRequestOutcome.empty);
     });
 
+    test('money advice keeps its full reply for the history', () async {
+      final log = AiRequestLog(openBox: () async => FakeBox());
+      final service = GeminiService.withModels(
+        food: [_model(() => _reply('{}'))],
+        advice: [
+          _model(
+            () => _reply(
+              '{"summary":"Mostly food.","spendingInsights":["Food 60%"],'
+              '"savingTips":["Cook twice a week"]}',
+            ),
+          ),
+        ],
+        onRecord: log.add,
+      );
+      await service.adviseOnMoney('data');
+      await Future<void>.delayed(Duration.zero);
+
+      // Through Hive's JSON, as the history reads it back.
+      final stored = (await log.all()).single.result;
+      expect(stored?['summary'], 'Mostly food.');
+      expect(stored?['savingTips'], ['Cook twice a week']);
+    });
+
+    test('a scan keeps no reply — the scan itself is saved', () async {
+      expect(
+        await service(() => _reply('null')).analyzeFood(Uint8List(0)),
+        isNull,
+      );
+      expect(records.single.result, isNull);
+    });
+
     test('a failure is recorded with its type and still thrown', () async {
       await expectLater(
         service(() => _reply('not json')).adviseOnMoney('data'),

@@ -1572,7 +1572,7 @@
   "reflectHighlights": "Good moments",
   "reflectSuggestion": "Something gentle to try",
   "reflectQuestion": "A question to sit with",
-  "reflectDisclaimer": "AI reflections can be off. They're never stored.",
+  "reflectDisclaimer": "AI reflections can be off. Kept only in this device's AI history.",
   "notifReflectionProgressTitle": "Weekly reflection",
   "notifReflectionFailedTitle": "Couldn't reflect on your week",
   "notifReflectionProgressChannelName": "Weekly reflection progress",

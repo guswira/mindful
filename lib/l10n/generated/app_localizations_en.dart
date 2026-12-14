@@ -2711,7 +2711,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get reflectDisclaimer =>
-      'AI reflections can be off. They\'re never stored.';
+      'AI reflections can be off. Kept only in this device\'s AI history.';
 
   @override
   String get notifReflectionProgressTitle => 'Weekly reflection';

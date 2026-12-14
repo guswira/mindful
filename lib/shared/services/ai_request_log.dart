@@ -36,6 +36,7 @@ class AiRequestRecord {
     this.errorType,
     this.summary,
     this.calories,
+    this.result,
   });
 
   /// Reads a stored record; throws on an unknown kind or outcome.
@@ -53,6 +54,7 @@ class AiRequestRecord {
         errorType: json['error_type'] as String?,
         summary: json['summary'] as String?,
         calories: json['calories'] as int?,
+        result: (json['result'] as Map?)?.cast<String, dynamic>(),
       );
 
   final String id;
@@ -80,6 +82,11 @@ class AiRequestRecord {
   /// A food scan's estimate.
   final int? calories;
 
+  /// The full reply, for reopening it from the history — money advice and
+  /// weekly reflections only (a scan is saved separately, prompts are
+  /// used on the spot). Device-local, like the rest of the log.
+  final Map<String, dynamic>? result;
+
   /// The stored shape.
   Map<String, dynamic> toJson() => {
     'id': id,
@@ -94,6 +101,7 @@ class AiRequestRecord {
     'error_type': errorType,
     'summary': summary,
     'calories': calories,
+    'result': result,
   };
 }
 

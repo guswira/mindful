@@ -193,6 +193,7 @@ class GeminiService {
       summary: advice.summary,
       calories: null,
     ),
+    keep: (advice) => advice.toJson(),
   );
 
   /// A gentle look back at [weekSummary] (see `buildWeekSummary`), in the
@@ -216,6 +217,7 @@ class GeminiService {
       summary: reflection.summary,
       calories: null,
     ),
+    keep: (reflection) => reflection.toJson(),
   );
 
   /// Three short journal prompts fitting [context] (see
@@ -258,8 +260,9 @@ class GeminiService {
     AiRequestKind kind,
     Future<T> Function(_GeminiCall call) run,
     ({AiRequestOutcome outcome, String? summary, int? calories}) Function(T)
-    describe,
-  ) async {
+    describe, {
+    Map<String, dynamic>? Function(T result)? keep,
+  }) async {
     final call = _GeminiCall();
     final startedAt = DateTime.now().toUtc();
     final stopwatch = Stopwatch()..start();
@@ -268,6 +271,7 @@ class GeminiService {
       String? summary,
       int? calories,
       String? errorType,
+      Map<String, dynamic>? result,
     }) => _onRecord?.call(
       AiRequestRecord(
         id: '${startedAt.microsecondsSinceEpoch}-${kind.name}',
@@ -282,6 +286,7 @@ class GeminiService {
         errorType: errorType,
         summary: summary,
         calories: calories,
+        result: result,
       ),
     );
     try {
@@ -291,6 +296,7 @@ class GeminiService {
         described.outcome,
         summary: described.summary,
         calories: described.calories,
+        result: keep?.call(result),
       );
       return result;
     } on FoodScanException catch (error) {

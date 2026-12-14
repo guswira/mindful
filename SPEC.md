@@ -636,7 +636,7 @@ SnackBar "Write a journal entry or check in first…". Prompt is ARB
 judging, no medical advice). Result `WeeklyReflection {summary,
 highlights (2–3), suggestion, question}` → WeeklyReflectionSheet ("Your
 week": Good moments, Something gentle to try, A question to sit with;
-"AI reflections can be off. They're never stored."). Flow mirrors money
+"AI reflections can be off. Kept only in this device's AI history."). Flow mirrors money
 advice: AI activity pill, notification 4004 (payload
 `weekly_reflection` → /home/journal), retries, one at a time.
 
@@ -827,7 +827,8 @@ Fixed-format numbers/dates, English category names. Prompt is ARB
 `moneyAdvicePrompt({data})` so the reply is in the app language; it aims
 tips at everyday spending and never blames the partner. Result
 `MoneyAdvice { summary, spendingInsights (2–4), savingTips (3–5) }`,
-transient. Flow mirrors the food scan (pill, notification 4003, retries).
+not saved with the money data — only in the device-local AI history,
+where its row reopens it. Flow mirrors the food scan (pill, notification 4003, retries).
 No entries → SnackBar "Add some spending or income first…"; already
 running → "Still working on your advice…".
 
@@ -892,8 +893,11 @@ Holds the root navigator/messenger/container, since it outlives the tab.
   advice, weekly reflection, journal prompts): kind, start (UTC),
   duration, outcome (success / empty = not food / failed + error type),
   the model that answered and models tried, prompt/reply tokens, and a
-  short summary (food name + kcal, advice's opening line). Logging never
-  throws.
+  short summary (food name + kcal, advice's opening line). Money advice
+  and weekly reflections also keep their full reply (`result`), so their
+  rows reopen the same sheet read-only; scans open the saved scan; journal
+  prompts aren't reopened. Requests logged before that change have no
+  reply to reopen. Logging never throws.
 - Hive box `ai_requests` (account box, cleared on sign-out), newest
   200 kept. Device-local: not synced, not backed up.
 - Saved food scans are folded in (`mergeAiHistory`,
@@ -1227,11 +1231,12 @@ horizon #F1E9D8):
 - No sync conflict resolution beyond skip-existing restore.
 - Money: no bank integration, recurring transactions, currency conversion,
   per-category budgets, CSV export or separate shared budget. AI advice is
-  not financial advice and is never stored.
+  not financial advice and is kept only in the device-local AI history.
 - AI Lab: see its "Not" line.
 - Recap: not stored, no notification, no preferences, no sharing.
 - Mindful moments: no streaks or scores for moods/intentions, no
   tracking of pauses; AI only reads moods/journal when the user taps
-  Reflect or Suggest a prompt, and its replies are never stored.
+  Reflect or Suggest a prompt; replies are kept only in the device-local
+  AI history.
 - Exercise: breathing only; no reminders, no Monthly Recap/Home stats, no
   custom ambience upload, no Drive backup, no background playback.

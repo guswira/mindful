@@ -9,6 +9,10 @@ import '../../../../shared/widgets/glass_bottom_sheet.dart';
 import '../../../../shared/widgets/glass_card.dart';
 import '../../../../shared/widgets/section_header.dart';
 import '../../../journal/presentation/journal_prompt_rows.dart';
+import '../../../mindful/domain/weekly_reflection.dart';
+import '../../../mindful/presentation/weekly_reflection_sheet.dart';
+import '../../../money/domain/money_advice.dart';
+import '../../../money/presentation/money_advice_sheet.dart';
 import '../../domain/ai_history_merge.dart';
 import 'ai_history_row.dart';
 import 'recent_scans_section.dart';
@@ -67,6 +71,33 @@ Future<void> _confirmClear(BuildContext context, WidgetRef ref) async {
   }
 }
 
+/// Reopens a stored reply read-only — the same sheet it first showed in.
+/// A reply that no longer parses (an older app version's) opens nothing.
+void _openResult(
+  BuildContext context,
+  AiRequestKind kind,
+  Map<String, dynamic> result,
+) {
+  final Widget? sheet;
+  try {
+    sheet = switch (kind) {
+      AiRequestKind.moneyAdvice => MoneyAdviceSheet(
+        advice: MoneyAdvice.fromJson(result),
+      ),
+      AiRequestKind.weeklyReflection => WeeklyReflectionSheet(
+        reflection: WeeklyReflection.fromJson(result),
+      ),
+      AiRequestKind.foodScan || AiRequestKind.journalPrompts => null,
+    };
+  } catch (error) {
+    debugPrint('Unreadable stored AI reply: $error');
+    return;
+  }
+  if (sheet case final open?) {
+    showGlassBottomSheet<void>(context: context, builder: (_) => open);
+  }
+}
+
 /// Every AI request, grouped by day, newest first, with "Clear" — the AI
 /// tab's right column on big screens, and the "View all" sheet on phones.
 /// See SPEC.md AI history.
@@ -115,9 +146,14 @@ class AiHistoryView extends ConsumerWidget {
               padding: EdgeInsets.zero,
               child: AiHistoryRow(
                 record: record,
-                onTap: switch (history.scanFor[record.id]) {
-                  final scan? => () => showSavedScan(context, scan),
-                  null => null,
+                onTap: switch ((history.scanFor[record.id], record.result)) {
+                  (final scan?, _) => () => showSavedScan(context, scan),
+                  (null, final result?) => () => _openResult(
+                    context,
+                    record.kind,
+                    result,
+                  ),
+                  _ => null,
                 },
               ),
             ),
@@ -204,7 +240,17 @@ class AiHistorySection extends ConsumerWidget {
               children: [
                 for (final (index, record) in latest.indexed) ...[
                   if (index > 0) const PromptRowDivider(),
-                  AiHistoryRow(record: record),
+                  AiHistoryRow(
+                    record: record,
+                    onTap: switch (record.result) {
+                      final result? => () => _openResult(
+                        context,
+                        record.kind,
+                        result,
+                      ),
+                      null => null,
+                    },
+                  ),
                 ],
               ],
             ),
