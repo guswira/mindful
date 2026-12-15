@@ -7,6 +7,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/blob_background.dart';
 import '../../../shared/widgets/split_tab_layout.dart';
+import '../../../shared/widgets/tab_title.dart';
 import '../../exercise/presentation/exercise_providers.dart';
 import '../../exercise/presentation/widgets/breathing_section.dart';
 import '../../exercise/presentation/widgets/exercise_stats_row.dart';
@@ -27,9 +28,12 @@ import 'journal_today_section.dart';
 class JournalTab extends StatelessWidget {
   const JournalTab({super.key});
 
-  /// Top and bottom of both layouts — 88 at the bottom clears the nav bar.
-  /// The sections pad themselves sideways.
-  static const EdgeInsets _padding = EdgeInsets.only(top: 20, bottom: 88);
+  /// [SplitTabLayout.tabPadding]'s top and bottom; the sections pad
+  /// themselves sideways (by the same 20), which also makes the gap.
+  static final EdgeInsets _padding = SplitTabLayout.tabPadding.copyWith(
+    left: 0,
+    right: 0,
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -44,8 +48,13 @@ class JournalTab extends StatelessWidget {
             child: SplitTabLayout(
               padding: _padding,
               gap: 0,
-              header: (padding) =>
-                  Padding(padding: padding, child: const _Title()),
+              header: (padding) => Padding(
+                padding: padding.copyWith(
+                  left: SplitTabLayout.paneGap,
+                  right: SplitTabLayout.paneGap,
+                ),
+                child: TabTitle(context.l10n.mindfulnessTabTitle),
+              ),
               single: (padding) => ListView(
                 padding: padding,
                 children: const [
@@ -79,8 +88,9 @@ class JournalTab extends StatelessWidget {
                   _BreathingStats(),
                 ],
               ),
+              // The left sections' own right padding is the gap.
               secondary: (padding) => JournalHistoryView(
-                padding: padding.copyWith(left: 20, right: 20),
+                padding: padding.copyWith(right: SplitTabLayout.paneGap),
               ),
             ),
           ),
@@ -96,14 +106,13 @@ class _Title extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 0, 20, Spacing.md),
-      child: Text(
-        context.l10n.mindfulnessTabTitle,
-        style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-          color: Colors.white,
-          fontWeight: FontWeight.bold,
-        ),
+      padding: const EdgeInsets.fromLTRB(
+        SplitTabLayout.paneGap,
+        0,
+        SplitTabLayout.paneGap,
+        SplitTabLayout.headerGap,
       ),
+      child: TabTitle(context.l10n.mindfulnessTabTitle),
     );
   }
 }

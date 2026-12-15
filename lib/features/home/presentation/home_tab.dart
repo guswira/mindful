@@ -5,6 +5,7 @@ import '../../../core/constants/layout.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/blob_background.dart';
+import '../../../shared/widgets/split_tab_layout.dart';
 import '../../../shared/widgets/section_header.dart';
 import '../../journal/presentation/gratitude_memory_card.dart';
 import '../../money/presentation/widgets/remaining_budget_widget.dart';
@@ -35,10 +36,18 @@ class HomeTab extends StatelessWidget {
           child: SafeArea(
             bottom: false,
             child: ListDetailLayout(
-              // The greeting sits 20 from the top; Home has no bottom
-              // SafeArea, so 100 (not 88) clears the nav bar.
-              padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
-              listBuilder: (padding) => _HomeList(padding: padding),
+              // Home has no bottom SafeArea, so 100 (not 88) clears the
+              // nav bar.
+              padding: SplitTabLayout.tabPadding.copyWith(bottom: 100),
+              // Like every split tab's title: across both columns, so the
+              // gear sits at the window's edge and the pane starts level
+              // with the first card.
+              header: (padding) =>
+                  Padding(padding: padding, child: const GreetingHeader()),
+              listBuilder: (padding) => _HomeList(
+                padding: padding,
+                showGreeting: !AppLayout.isTwoPane(context),
+              ),
             ),
           ),
         ),
@@ -48,9 +57,12 @@ class HomeTab extends StatelessWidget {
 }
 
 class _HomeList extends StatelessWidget {
-  const _HomeList({required this.padding});
+  const _HomeList({required this.padding, required this.showGreeting});
 
   final EdgeInsets padding;
+
+  /// False on a two-pane screen, where the greeting spans both columns.
+  final bool showGreeting;
 
   @override
   Widget build(BuildContext context) {
@@ -61,8 +73,10 @@ class _HomeList extends StatelessWidget {
           padding: padding,
           sliver: SliverList(
             delegate: SliverChildListDelegate([
-              const GreetingHeader(),
-              const SizedBox(height: 16),
+              if (showGreeting) ...[
+                const GreetingHeader(),
+                const SizedBox(height: SplitTabLayout.headerGap),
+              ],
               const UnsyncedBanner(),
               const MonthlyRecapHomeBanner(),
               const RemainingBudgetWidget(),

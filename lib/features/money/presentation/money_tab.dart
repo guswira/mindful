@@ -2,13 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/constants/layout.dart';
-import '../../../core/constants/spacing.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/platform/platform_features.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/blob_background.dart';
 import '../../../shared/widgets/glass_icon_button.dart';
 import '../../../shared/widgets/split_tab_layout.dart';
+import '../../../shared/widgets/tab_title.dart';
 import 'money_partner_providers.dart';
 import 'partner/money_partner_flow.dart';
 import 'widgets/budget_card.dart';
@@ -52,7 +52,7 @@ class _MoneyTabState extends ConsumerState<MoneyTab> {
   }
 
   /// 88 at the bottom clears the nav bar.
-  static const EdgeInsets _padding = EdgeInsets.fromLTRB(20, 20, 20, 88);
+  static const EdgeInsets _padding = SplitTabLayout.tabPadding;
 
   /// Pull-to-refresh needs a finger; with a mouse (Mac, a browser) the
   /// header gets a button instead.
@@ -70,11 +70,8 @@ class _MoneyTabState extends ConsumerState<MoneyTab> {
             bottom: false,
             child: SplitTabLayout(
               padding: _padding,
-              gap: Spacing.lg,
-              primaryFlex: 5,
-              secondaryFlex: 6,
               header: (padding) => Padding(
-                padding: padding.copyWith(bottom: Spacing.md),
+                padding: padding,
                 child: _MoneyTabHeader(onRefresh: _refreshButton),
               ),
               single: _buildSingle,
@@ -152,26 +149,15 @@ class _MoneyTabHeader extends ConsumerWidget {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final partner = ref.watch(moneyPartnerProvider).valueOrNull;
     final l10n = context.l10n;
-    return Row(
-      children: [
-        Expanded(
-          child: Text(
-            l10n.moneyTabTitle,
-            style: const TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Colors.white,
-            ),
-          ),
-        ),
-        if (onRefresh case final refresh?) ...[
+    return TabTitle(
+      l10n.moneyTabTitle,
+      actions: [
+        if (onRefresh case final refresh?)
           GlassIconButton(
             icon: Icons.refresh_rounded,
             tooltip: l10n.commonRefresh,
             onTap: refresh,
           ),
-          const SizedBox(width: Spacing.sm),
-        ],
         GlassIconButton(
           icon: partner == null
               ? Icons.group_add_outlined

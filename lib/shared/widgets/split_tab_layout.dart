@@ -25,9 +25,7 @@ class SplitTabLayout extends StatelessWidget {
     required this.secondary,
     this.header,
     this.padding = EdgeInsets.zero,
-    this.primaryFlex = 1,
-    this.secondaryFlex = 1,
-    this.gap = Spacing.md,
+    this.gap = paneGap,
     this.navScrollFrom = SplitColumn.secondary,
     super.key,
   });
@@ -50,8 +48,27 @@ class SplitTabLayout extends StatelessWidget {
   /// between them.
   final EdgeInsets padding;
 
-  final int primaryFlex;
-  final int secondaryFlex;
+  /// Every tab splits the same way, so switching tabs never moves the
+  /// columns: [primaryFlex] : [secondaryFlex], [paneGap] apart.
+  static const int primaryFlex = 3;
+  static const int secondaryFlex = 2;
+
+  /// Between the columns — the same as a tab's side padding.
+  static const double paneGap = 20;
+
+  /// A tab's padding: [paneGap] at the sides, 20 on top and 88 at the
+  /// bottom to clear the nav bar.
+  static const EdgeInsets tabPadding = EdgeInsets.fromLTRB(
+    paneGap,
+    20,
+    paneGap,
+    88,
+  );
+
+  /// Space under a two-pane [header] before the columns start.
+  static const double headerGap = Spacing.md;
+
+  /// Usually [paneGap]; a tab whose sections pad themselves passes 0.
   final double gap;
 
   /// The column whose scrolling minimizes the tab bar; the other one's
@@ -82,7 +99,7 @@ class SplitTabLayout extends StatelessWidget {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        header(padding.copyWith(bottom: 0)),
+        header(padding.copyWith(bottom: headerGap)),
         Expanded(child: columns),
       ],
     );

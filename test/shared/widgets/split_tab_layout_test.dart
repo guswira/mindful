@@ -58,6 +58,15 @@ void main() {
     );
   });
 
+  testWidgets('every tab splits 3 : 2 with the same gap', (tester) async {
+    await pump(tester, const Size(1280, 800));
+
+    final primary = tester.getRect(find.byKey(const ValueKey('primary')));
+    final secondary = tester.getRect(find.byKey(const ValueKey('secondary')));
+    expect(secondary.left - primary.right, SplitTabLayout.paneGap);
+    expect(primary.width / secondary.width, closeTo(3 / 2, 0.01));
+  });
+
   testWidgets('only the secondary column feeds the nav its scrolling', (
     tester,
   ) async {

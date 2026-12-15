@@ -9,6 +9,7 @@ import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/blob_background.dart';
 import '../../../shared/widgets/split_tab_layout.dart';
+import '../../../shared/widgets/tab_title.dart';
 import 'food_scan_flow.dart';
 import 'widgets/ai_features_card.dart';
 import 'widgets/ai_history.dart';
@@ -69,7 +70,7 @@ class _AITabState extends State<AITab> {
   }
 
   /// 88 at the bottom clears the nav bar.
-  static const EdgeInsets _padding = EdgeInsets.fromLTRB(20, 20, 20, 88);
+  static const EdgeInsets _padding = SplitTabLayout.tabPadding;
 
   /// The AI features: banner, then every AI feature as one list.
   /// On a phone, recent scans and the latest requests follow; two-pane
@@ -77,16 +78,11 @@ class _AITabState extends State<AITab> {
   Widget _lab(EdgeInsets padding, {required bool withHistory}) => ListView(
     padding: padding,
     children: [
-      // Same title as the other tabs.
-      Text(
-        context.l10n.navAi,
-        style: const TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-          color: Colors.white,
-        ),
-      ),
-      const SizedBox(height: Spacing.md),
+      // Two-pane puts the title above both columns instead.
+      if (withHistory) ...[
+        TabTitle(context.l10n.navAi),
+        const SizedBox(height: SplitTabLayout.headerGap),
+      ],
       const ExperimentalBanner(),
       const SizedBox(height: Spacing.lg),
       AiFeaturesCard(
@@ -113,6 +109,10 @@ class _AITabState extends State<AITab> {
             bottom: false,
             child: SplitTabLayout(
               padding: _padding,
+              header: (padding) => Padding(
+                padding: padding,
+                child: TabTitle(context.l10n.navAi),
+              ),
               single: (padding) => _lab(padding, withHistory: true),
               primary: (padding) => _lab(padding, withHistory: false),
               secondary: (padding) => AiHistoryView(padding: padding),

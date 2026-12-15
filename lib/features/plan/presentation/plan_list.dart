@@ -4,6 +4,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/constants/spacing.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
+import '../../../shared/widgets/split_tab_layout.dart';
+import '../../../shared/widgets/tab_title.dart';
 import '../../habits/presentation/habit_tab.dart';
 import '../../habits/presentation/habit_tab_list.dart';
 import '../../tasks/presentation/task_groups.dart';
@@ -15,9 +17,12 @@ import '../../tasks/presentation/task_tab_list.dart';
 /// Each half watches only its own provider, so logging a routine doesn't
 /// rebuild the task cards and vice versa.
 class PlanList extends StatelessWidget {
-  const PlanList({required this.padding, super.key});
+  const PlanList({required this.padding, this.showTitle = true, super.key});
 
   final EdgeInsets padding;
+
+  /// False on a two-pane screen, where the title spans both columns.
+  final bool showTitle;
 
   @override
   Widget build(BuildContext context) {
@@ -25,11 +30,20 @@ class PlanList extends StatelessWidget {
       slivers: [
         SliverPadding(
           padding: padding,
-          sliver: const SliverMainAxisGroup(
+          sliver: SliverMainAxisGroup(
             slivers: [
-              _RoutineSlivers(),
-              SliverToBoxAdapter(child: SizedBox(height: Spacing.lg)),
-              _TaskSlivers(),
+              if (showTitle)
+                SliverToBoxAdapter(
+                  child: Padding(
+                    padding: const EdgeInsets.only(
+                      bottom: SplitTabLayout.headerGap,
+                    ),
+                    child: TabTitle(context.l10n.planTabTitle),
+                  ),
+                ),
+              const _RoutineSlivers(),
+              const SliverToBoxAdapter(child: SizedBox(height: Spacing.lg)),
+              const _TaskSlivers(),
             ],
           ),
         ),

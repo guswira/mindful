@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../../core/constants/layout.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../shared/widgets/blob_background.dart';
+import '../../../shared/widgets/split_tab_layout.dart';
+import '../../../shared/widgets/tab_title.dart';
 import 'list_detail_layout.dart';
 import 'plan_list.dart';
 
@@ -23,38 +25,17 @@ class PlanTab extends StatelessWidget {
         child: BlobBackground(
           maxContentWidth: AppLayout.listDetailMaxWidth(context),
           child: SafeArea(
-            child: Column(
-              children: [
-                const _PlanHeader(),
-                Expanded(
-                  child: ListDetailLayout(
-                    listBuilder: (padding) => PlanList(padding: padding),
-                  ),
-                ),
-              ],
+            child: ListDetailLayout(
+              padding: SplitTabLayout.tabPadding,
+              header: (padding) => Padding(
+                padding: padding,
+                child: TabTitle(context.l10n.planTabTitle),
+              ),
+              listBuilder: (padding) => PlanList(
+                padding: padding,
+                showTitle: !AppLayout.isTwoPane(context),
+              ),
             ),
-          ),
-        ),
-      ),
-    );
-  }
-}
-
-class _PlanHeader extends StatelessWidget {
-  const _PlanHeader();
-
-  @override
-  Widget build(BuildContext context) {
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(20, 20, 20, 4),
-      child: Align(
-        alignment: AlignmentDirectional.centerStart,
-        child: Text(
-          context.l10n.planTabTitle,
-          style: const TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.white,
           ),
         ),
       ),

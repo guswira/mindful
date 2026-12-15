@@ -12,6 +12,7 @@ class ListDetailLayout extends StatefulWidget {
   const ListDetailLayout({
     required this.listBuilder,
     this.padding = defaultPadding,
+    this.header,
     super.key,
   });
 
@@ -23,8 +24,12 @@ class ListDetailLayout extends StatefulWidget {
   /// card lines up with the list's first item and clears the nav bar too.
   final EdgeInsets padding;
 
-  /// Tasks & Routines' list padding — 88 at the bottom clears the nav bar.
-  static const EdgeInsets defaultPadding = EdgeInsets.fromLTRB(20, 4, 20, 88);
+  /// Two-pane only: spans the list and the pane, like every split tab's
+  /// title (see [SplitTabLayout.header]). On a phone the list carries it.
+  final Widget Function(EdgeInsets padding)? header;
+
+  /// Every split tab's padding — 88 at the bottom clears the nav bar.
+  static const EdgeInsets defaultPadding = SplitTabLayout.tabPadding;
 
   @override
   State<ListDetailLayout> createState() => _ListDetailLayoutState();
@@ -48,8 +53,7 @@ class _ListDetailLayoutState extends State<ListDetailLayout> {
       single: widget.listBuilder,
       primary: _buildList,
       secondary: _buildPane,
-      primaryFlex: 3,
-      secondaryFlex: 2,
+      header: widget.header,
       // The list is what scrolls; the pane is a single card.
       navScrollFrom: SplitColumn.primary,
     );

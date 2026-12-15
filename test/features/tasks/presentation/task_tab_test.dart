@@ -94,6 +94,11 @@ void main() {
       expect(find.text('Buy groceries'), findsOneWidget);
       expect(find.text('Upcoming'), findsOneWidget);
       expect(find.text('Renew passport'), findsOneWidget);
+      await tester.scrollUntilVisible(
+        find.text('No date'),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
       expect(find.text('No date'), findsOneWidget);
       expect(find.text('Read a book'), findsOneWidget);
       // The list builds lazily, so scroll the Completed card into view.
@@ -114,6 +119,11 @@ void main() {
     await tester.tap(find.byType(Checkbox).first);
     await tester.pumpAndSettle();
 
+    await tester.scrollUntilVisible(
+      find.text('Completed (2)'),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.text('Completed (2)'), findsOneWidget);
   });
 }
