@@ -47,7 +47,7 @@ class JournalPromptRows extends StatelessWidget {
           title: l10n.homeJournalReflectTitle,
           subtitle: l10n.homeJournalReflectSubtitle,
           pillLabel: l10n.homeJournalReflectAction,
-          pillColor: glass.taskAccent,
+          pillColor: glass.journalAccent,
           onTap: () => _openAddJournalSheet(context, JournalType.review),
         ),
         if (includeGratitude) ...[
@@ -81,8 +81,25 @@ class PromptRowDivider extends StatelessWidget {
   }
 }
 
+/// Gives every [PromptRow] below it one pill color, so a card of rows reads
+/// as one section (each row's icon keeps its own color).
+class PromptRowAccent extends InheritedWidget {
+  const PromptRowAccent({required this.color, required super.child, super.key});
+
+  final Color color;
+
+  /// The enclosing card's pill color, if any.
+  static Color? maybeOf(BuildContext context) =>
+      context.dependOnInheritedWidgetOfExactType<PromptRowAccent>()?.color;
+
+  @override
+  bool updateShouldNotify(PromptRowAccent oldWidget) =>
+      color != oldWidget.color;
+}
+
 /// Glass-card row: flat icon in a tinted square, title + subtitle and a
-/// [TintedPill]; the whole row and the pill both run [onTap].
+/// [TintedPill]; the whole row and the pill both run [onTap]. Inside a
+/// [PromptRowAccent] the pill takes the card's color instead of [pillColor].
 class PromptRow extends StatelessWidget {
   const PromptRow({
     required this.icon,
@@ -141,13 +158,20 @@ class PromptRow extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       subtitle,
-                      style: TextStyle(fontSize: 12, color: glass.textMuted),
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: glass.textSecondary,
+                      ),
                     ),
                   ],
                 ),
               ),
               const SizedBox(width: 8),
-              TintedPill(label: pillLabel, color: pillColor, onTap: onTap),
+              TintedPill(
+                label: pillLabel,
+                color: PromptRowAccent.maybeOf(context) ?? pillColor,
+                onTap: onTap,
+              ),
             ],
           ),
         ),

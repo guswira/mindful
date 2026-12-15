@@ -130,7 +130,8 @@ intentions are not backed up.
 ## 4. Theme & glass
 
 ### Colors (GlassTheme — core/theme/glass_theme.dart, a ThemeExtension)
-Background `0xFF0A1628` deep navy. All colors and text styles come from the
+Background `0xFF121312` near-black (navy `0A1628` survives only as the
+icon color on tinted write buttons). All colors and text styles come from the
 theme — no inline styles.
 
 | Token | Value | Use |
@@ -150,7 +151,11 @@ theme — no inline styles.
 | accentTeal / Purple / Amber / Blue | `14E6AA` / `7C6AF7` / `F7C46A` / `6BB8F0` | legacy, non-feature use |
 
 A feature's accent tints its nav icon + glow, the nav droplet, the write
-button, pills, progress bars, checkbox fills and highlights.
+button, pills, progress bars, checkbox fills and highlights. A card of
+PromptRows uses one pill color (`PromptRowAccent` — e.g. journalAccent on
+Home's Mindfulness card); the icon tiles keep their own colors. Section
+headers are white, their link ("view all", "History") textSecondary with
+a chevron.
 
 ### BlobBackground (shared/widgets/blob_background.dart)
 Used by every main screen. Stack, bottom → top:
@@ -273,7 +278,7 @@ clearer (visibly bends content under it).
   import them eagerly; open the recap with `openMonthlyRecap`.
 
 ### Tab bar
-5 icon-only tabs (label = semantics label), icon 22, inactive white 28%,
+5 icon-only tabs (label = semantics label), icon 22, inactive white 50% (`NavBarMetrics.inactiveIconColor`),
 active = tab accent + glow. Defined in nav_tabs.dart:
 
 | # | Tab | Icon | Accent |
@@ -432,7 +437,8 @@ its own.
 
 **Routines** (first — they repeat daily; RoutineSection):
 - Card of today's active routines: icon, name, action pills (RoutinePill;
-  logged one tinted in `routineColorOf`). Tapping the selected action (or
+  logged one tinted in `routineColorOf`; more than 2 wrap under the name —
+  `RoutineRowLayout`, also on Home). Tapping the selected action (or
   "Done") undoes today's log. Tap row → detail; long press → Edit /
   Archive / Delete.
 - "Archived (N)" → ArchivedHabitsSheet (Restore / delete). Archive hides
@@ -446,7 +452,10 @@ its own.
 (collapsed) — pure `groupTasks` memoized by `taskGroupsProvider`; one card
 per group, built lazily. Row: checkbox (taskAccent) + name + due chip. Tap
 → detail; long press → Edit / Convert to routine / Delete. Empty: IntroCard
-"Clear your head, one task at a time" + "Add task".
+"Clear your head, one task at a time" + "Add task"; every task done → a
+"Todo" header + "All caught up…" row with "Add task" above Completed.
+Due chip: taskAccent, red when overdue, muted on completed tasks (no
+overdue, no reminder bell).
 
 **Convert task → routine**: opens AddHabitSheet(fromTask) — title "Convert
 to routine", pre-fills name and (if the task had a reminder) that time on
@@ -597,7 +606,8 @@ scolds. Code: features/mindful/ (domain pure, data, presentation).
 - Android channel `mindful_bell` (default importance).
 
 **Pause** (/pause, deferred) — a 1-minute reset
-GlassPageScaffold, exerciseAccent. Three practices as big cards:
+GlassPageScaffold, exerciseAccent. Three practices as PromptRows in one
+card (pills "Breathe" / "Start" / "Start"):
 - **Three breaths** (~30s): a soft disc grows for 4s ("Breathe in"),
   shrinks for 6s ("Breathe out"), × 3; three dots fill one per breath.
 - **5-4-3-2-1** (~1 min): one sense at a time — "5 things you can see",
@@ -754,8 +764,9 @@ tab refreshes the partner's spending):
   All, `moneyPeriodProvider`, default month). Day headers ("Today",
   "Yesterday", "Mon, Oct 26") with +income / −spending totals; lazy
   `SliverList.builder` over `buildMoneyListItems`. Entry card: category
-  icon circle (red / green), title = note or category, date line
-  ("· Monthly bill", "· Shared", "· <partner>"), signed amount, unsynced
+  icon circle (red / green), title = note or category, one meta line
+  (category when the note took the title, "Monthly bill", "Shared",
+  "<partner>" — no date, the day header has it), signed amount, unsynced
   dot. Partner entries carry an initial badge and are read-only. Tap →
   detail; long press → Edit / Delete. No entries → IntroCard "Record your
   spending". Rows already shown stay up while a new period loads.
@@ -764,7 +775,7 @@ tab refreshes the partner's spending):
 **Mindful spending** (optional, own spending only)
 - AddMoneySheet (Spending) adds "Need or want? (optional)" chips — Need /
   Want / Impulse — and "How did you feel? (optional)" — the six inner
-  weathers; tap again to clear (SpendingMoodPicker).
+  weathers, each icon labelled; tap again to clear (SpendingMoodPicker).
 - Stored beside the entry, not on it (MoneyEntry is Freezed and can't be
   regenerated): `SpendingMood` {entry_id, need?, weather?} in table
   `spending_moods` (FK on delete cascade), Hive account box
@@ -788,7 +799,9 @@ recap + AI advice.
   note; category chips; spending type chips (Spending only, with a line on
   what it counts toward); "Who sees it" (Spending + linked only; default
   Shared while linked, else Private); date; "Save". Header, Save and keypad
-  are pinned, only the form scrolls. Edit mode: "Edit entry", pre-filled.
+  are pinned, only the form scrolls; scrolling it tucks the keypad away
+  (tap the amount to bring it back). Title "New entry"; edit mode: "Edit
+  entry", pre-filled.
 - MoneyDetailSheet: type, amount, category, spending type + what it counts
   toward, visibility, note, date; ⋯ → Edit / Delete. Partner's entry: no ⋯,
   "Added by <name>".
@@ -964,7 +977,9 @@ Story-style look back at one month, computed on demand, never stored.
   `disableAnimations` → no auto-advance, no count-up.
 
 ### Settings (/settings)
-Opened only from the Home gear. Rows:
+Opened only from the Home gear (GlassPageScaffold; back with no history
+→ /home/today, as on every GlassPageScaffold page). Rows grouped in glass
+cards, Account last:
 - Language: System default (<device>) / English / Bahasa Indonesia.
 - Glass style: Liquid / Frosted sheet, switches instantly.
 - Background: thumbnail + Default / Custom photo → "Choose from gallery" /

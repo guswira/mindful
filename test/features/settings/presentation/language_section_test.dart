@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:mindful/core/theme/glass_theme.dart';
 import 'package:mindful/core/l10n/app_language.dart';
 import 'package:mindful/core/l10n/app_language_controller.dart';
 import 'package:mindful/features/settings/data/journal_reminders_controller.dart';
@@ -34,7 +35,10 @@ void main() {
           journalRemindersProvider.overrideWith(_FakeJournalReminders.new),
           settingsRepositoryProvider.overrideWithValue(repository),
         ],
-        child: const MaterialApp(home: SettingsScreen()),
+        child: MaterialApp(
+          theme: ThemeData(extensions: [GlassTheme.dark()]),
+          home: const SettingsScreen(),
+        ),
       ),
     );
     await tester.pumpAndSettle();

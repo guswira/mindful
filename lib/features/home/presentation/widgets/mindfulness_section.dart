@@ -22,28 +22,32 @@ class MindfulnessSection extends StatelessWidget {
     final l10n = context.l10n;
     return GlassCard(
       padding: EdgeInsets.zero,
-      child: Column(
-        children: [
-          if (isWindDownTime(DateTime.now())) ...[
-            const WindDownRow(),
+      // One accent for the card's actions; the icons tell the rows apart.
+      child: PromptRowAccent(
+        color: glass.journalAccent,
+        child: Column(
+          children: [
+            if (isWindDownTime(DateTime.now())) ...[
+              const WindDownRow(),
+              const PromptRowDivider(),
+            ],
+            const InnerWeatherRow(),
             const PromptRowDivider(),
+            const JournalPromptRows(),
+            const PromptRowDivider(),
+            PromptRow(
+              icon: Icons.air_rounded,
+              iconColor: glass.exerciseAccent,
+              title: l10n.homeMindfulBreathingTitle,
+              subtitle: l10n.homeMindfulBreathingSubtitle,
+              pillLabel: l10n.homeMindfulBreathingAction,
+              pillColor: glass.exerciseAccent,
+              onTap: () => pickBreathingExercise(context),
+            ),
+            const PromptRowDivider(),
+            const PauseRow(),
           ],
-          const InnerWeatherRow(),
-          const PromptRowDivider(),
-          const JournalPromptRows(),
-          const PromptRowDivider(),
-          PromptRow(
-            icon: Icons.air_rounded,
-            iconColor: glass.exerciseAccent,
-            title: l10n.homeMindfulBreathingTitle,
-            subtitle: l10n.homeMindfulBreathingSubtitle,
-            pillLabel: l10n.homeMindfulBreathingAction,
-            pillColor: glass.exerciseAccent,
-            onTap: () => pickBreathingExercise(context),
-          ),
-          const PromptRowDivider(),
-          const PauseRow(),
-        ],
+        ),
       ),
     );
   }

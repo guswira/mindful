@@ -33,28 +33,29 @@ class EntryCard extends StatelessWidget {
   final MoneyPartner? owner;
   final bool partnerLinked;
 
-  /// "Oct 26", plus the bill type ("Oct 1 · Monthly bill") for spending
-  /// that skips the shorter budgets, then who it's with: the partner's
-  /// name on theirs, "Shared" on this user's shared spending.
-  String _dateLine(AppLocalizations l10n) => [
-    MoneyListFormats.current.shortDate.format(entry.date),
-    if (entry.budgetPeriod case final period? when period != BudgetType.daily)
-      budgetPeriodLabel(l10n, period),
-    if (owner case final owner?)
-      owner.firstName
-    else if (partnerLinked && entry.visibility == EntryVisibility.shared)
-      l10n.moneyVisibilitySharedTag,
-  ].join(' · ');
+  /// The note is what tells entries apart ("Lunch with Ayu"), so it leads
+  /// when there is one; otherwise the category does.
+  String _title(AppLocalizations l10n) => switch (entry.note?.trim()) {
+    final note? when note.isNotEmpty => note,
+    _ => categoryLabel(l10n, entry.category),
+  };
 
-  /// The note is what tells entries apart ("Lunch with Ayu"), so it
-  /// leads when there is one, with the category under it; without a note
-  /// the category leads alone.
-  (String, String?) _titles(AppLocalizations l10n) {
-    final category = categoryLabel(l10n, entry.category);
-    return switch (entry.note?.trim()) {
-      final note? when note.isNotEmpty => (note, category),
-      _ => (category, null),
-    };
+  /// One meta line: the category (when a note took the title), the bill
+  /// type ("Monthly bill") for spending that skips the shorter budgets, then
+  /// who it's with — the partner's name on theirs, "Shared" on this user's
+  /// shared spending. No date: the list's day header already says it.
+  String? _metaLine(AppLocalizations l10n) {
+    final parts = [
+      if (entry.note?.trim().isNotEmpty ?? false)
+        categoryLabel(l10n, entry.category),
+      if (entry.budgetPeriod case final period? when period != BudgetType.daily)
+        budgetPeriodLabel(l10n, period),
+      if (owner case final owner?)
+        owner.firstName
+      else if (partnerLinked && entry.visibility == EntryVisibility.shared)
+        l10n.moneyVisibilitySharedTag,
+    ];
+    return parts.isEmpty ? null : parts.join(' · ');
   }
 
   /// "-12.50" for spending, "+12.50" for income.
@@ -67,7 +68,8 @@ class EntryCard extends StatelessWidget {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final isSpending = entry.type == EntryType.spending;
     final color = isSpending ? glass.moneySpending : glass.moneyAccent;
-    final (title, subtitle) = _titles(context.l10n);
+    final title = _title(context.l10n);
+    final meta = _metaLine(context.l10n);
     return GestureDetector(
       onTap: () => showGlassBottomSheet(
         context: context,
@@ -86,23 +88,22 @@ class EntryCard extends StatelessWidget {
                     title,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      color: glass.textSecondary,
+                    style: const TextStyle(
+                      color: Colors.white,
                       fontSize: 14,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-                  if (subtitle != null)
+                  if (meta != null)
                     Text(
-                      subtitle,
+                      meta,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      style: TextStyle(color: glass.textHint, fontSize: 12),
+                      style: TextStyle(
+                        color: glass.textSecondary,
+                        fontSize: 12,
+                      ),
                     ),
-                  Text(
-                    _dateLine(context.l10n),
-                    style: TextStyle(color: glass.textMuted, fontSize: 11),
-                  ),
                 ],
               ),
             ),

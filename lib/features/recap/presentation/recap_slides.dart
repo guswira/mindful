@@ -83,7 +83,9 @@ RecapSlideData _routines(
       value: l10n.recapPercent(_percent(r.completionRate)),
       label: l10n.recapStatCompletion,
     ),
-    (value: l10n.recapDays(r.perfectDays), label: l10n.recapStatPerfectDays),
+    // "0 perfect days" reads as a grade; leave it out until there's one.
+    if (r.perfectDays > 0)
+      (value: l10n.recapDays(r.perfectDays), label: l10n.recapStatPerfectDays),
     (
       value: l10n.recapDays(r.longestStreak),
       label: l10n.recapStatLongestStreak,

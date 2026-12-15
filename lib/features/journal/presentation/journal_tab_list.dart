@@ -67,13 +67,15 @@ class _JournalSearchFieldState extends State<JournalSearchField> {
           controller: widget.controller,
           focusNode: _focusNode,
           onChanged: widget.onChanged,
+          // Keeps the hint level with the search icon.
+          textAlignVertical: TextAlignVertical.center,
           style: const TextStyle(color: Colors.white, fontSize: 14),
           decoration: InputDecoration(
             hintText: context.l10n.journalSearchHint,
             hintStyle: TextStyle(color: glass.textHint),
             prefixIcon: Icon(Icons.search, color: glass.textMuted, size: 20),
             border: InputBorder.none,
-            isDense: true,
+            contentPadding: const EdgeInsets.symmetric(vertical: 12),
           ),
         ),
       ),
@@ -252,7 +254,9 @@ class _JournalEntryCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final firstLine = entry.body.split('\n').first;
-    final dateLabel = LocaleDateFormats.yMMMd.format(entry.date);
+    // The day header above already gives the date; the time tells a
+    // day's entries apart.
+    final timeLabel = LocaleDateFormats.jm.format(entry.createdAt.toLocal());
     final mood = entry.mood;
 
     return Padding(
@@ -294,7 +298,7 @@ class _JournalEntryCard extends StatelessWidget {
                           Flexible(child: JournalTypeBadge(type: entry.type)),
                           const SizedBox(width: Spacing.sm),
                           Text(
-                            dateLabel,
+                            timeLabel,
                             style: TextStyle(
                               fontSize: 12,
                               color: glass.textMuted,

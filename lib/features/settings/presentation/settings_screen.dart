@@ -6,8 +6,12 @@ import 'package:intl/intl.dart';
 import '../../../core/constants/spacing.dart';
 import '../../../core/l10n/app_language_controller.dart';
 import '../../../core/l10n/l10n.dart';
+import '../../../core/theme/glass_theme.dart';
 import '../../../shared/services/drive_service.dart';
+import '../../../shared/widgets/glass_card.dart';
+import '../../../shared/widgets/glass_page_scaffold.dart';
 import '../../../shared/widgets/language_picker.dart';
+import '../../../shared/widgets/tinted_pill.dart';
 import '../../auth/domain/auth_state.dart';
 import '../data/journal_reminders_controller.dart';
 import 'background_section.dart';
@@ -24,31 +28,53 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      appBar: AppBar(title: Text(context.l10n.settingsTitle)),
+    return GlassPageScaffold(
+      title: Text(context.l10n.settingsTitle),
       body: ListView(
+        padding: const EdgeInsets.fromLTRB(
+          Spacing.md,
+          Spacing.sm,
+          Spacing.md,
+          Spacing.lg,
+        ),
         children: const [
-          _AccountSection(),
-          Divider(height: 1),
-          _LanguageSection(),
-          BackgroundSection(),
-          GlassStyleSection(),
+          _SettingsGroup(
+            children: [
+              _LanguageSection(),
+              BackgroundSection(),
+              GlassStyleSection(),
+            ],
+          ),
           // No reminders in a browser — see SPEC.md Web.
-          if (!kIsWeb) ...[
-            Divider(height: 1),
-            _NotificationsSection(),
-            MindfulBellSection(),
-          ],
-          Divider(height: 1),
-          MonthlyRecapSection(),
-          Divider(height: 1),
-          _DriveBackupSection(),
-          Divider(height: 1),
-          _DriveRestoreSection(),
-          Divider(height: 1),
+          if (!kIsWeb)
+            _SettingsGroup(
+              children: [_NotificationsSection(), MindfulBellSection()],
+            ),
+          _SettingsGroup(children: [MonthlyRecapSection()]),
+          _SettingsGroup(
+            children: [_DriveBackupSection(), _DriveRestoreSection()],
+          ),
+          // Account last: signing out is the rarest thing done here.
+          _SettingsGroup(children: [_AccountSection()]),
           DebugSection(),
         ],
       ),
+    );
+  }
+}
+
+/// One glass card of related settings rows, spaced from the next group.
+class _SettingsGroup extends StatelessWidget {
+  const _SettingsGroup({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return GlassCard(
+      padding: EdgeInsets.zero,
+      margin: const EdgeInsets.only(bottom: Spacing.md),
+      child: Column(children: children),
     );
   }
 }
@@ -115,6 +141,7 @@ class _LanguageSection extends ConsumerWidget {
       leading: const Icon(Icons.language),
       title: Text(context.l10n.settingsLanguageTitle),
       subtitle: Text(appLanguageLabel(context.l10n, language)),
+      trailing: const Icon(Icons.chevron_right),
       onTap: () => pickAppLanguage(context, ref),
     );
   }
@@ -270,12 +297,15 @@ class _DriveBackupBody extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final glass = Theme.of(context).extension<GlassTheme>()!;
     if (!state.driveConnected) {
       return Align(
         alignment: Alignment.centerLeft,
-        child: FilledButton(
-          onPressed: onConnect,
-          child: Text(context.l10n.settingsConnectDrive),
+        child: TintedPill(
+          label: context.l10n.settingsConnectDrive,
+          color: glass.writeAccent,
+          icon: Icons.add_to_drive_outlined,
+          onTap: onConnect,
         ),
       );
     }
@@ -289,14 +319,17 @@ class _DriveBackupBody extends StatelessWidget {
         const SizedBox(height: Spacing.sm),
         Row(
           children: [
-            FilledButton(
-              onPressed: onBackUpNow,
-              child: Text(l10n.settingsBackUpNow),
+            TintedPill(
+              label: l10n.settingsBackUpNow,
+              color: glass.writeAccent,
+              icon: Icons.backup_outlined,
+              onTap: onBackUpNow,
             ),
             const SizedBox(width: Spacing.sm),
-            OutlinedButton(
-              onPressed: onDisconnect,
-              child: Text(l10n.settingsDisconnectDrive),
+            TintedPill(
+              label: l10n.settingsDisconnectDrive,
+              color: glass.textSecondary,
+              onTap: onDisconnect,
             ),
           ],
         ),

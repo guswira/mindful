@@ -42,9 +42,23 @@ class SectionHeader extends StatelessWidget {
               child: GestureDetector(
                 onTap: onAction,
                 behavior: HitTestBehavior.opaque,
-                child: Text(
-                  label,
-                  style: TextStyle(fontSize: 13, color: glass.textMuted),
+                // Chevron on every section link, like the budget card's.
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Text(
+                      label,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: glass.textSecondary,
+                      ),
+                    ),
+                    Icon(
+                      Icons.chevron_right_rounded,
+                      size: 16,
+                      color: glass.textSecondary,
+                    ),
+                  ],
                 ),
               ),
             ),

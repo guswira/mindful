@@ -83,22 +83,23 @@ class _Totals extends StatelessWidget {
           ],
         ),
         const SizedBox(height: Spacing.sm),
+        // Plain totals, not red: a month's spending isn't an alarm.
         SummaryRow(
           label: l10n.moneyTogetherYou,
           value: mine,
-          color: glass.moneySpending,
+          color: glass.textSecondary,
         ),
         const SizedBox(height: Spacing.xs),
         SummaryRow(
           label: l10n.moneyTogetherPartner(partner.firstName),
           value: theirs,
-          color: glass.moneySpending,
+          color: glass.textSecondary,
         ),
         const SizedBox(height: Spacing.sm),
         SummaryRow(
           label: l10n.moneyTogetherTotal,
           value: mine + theirs,
-          color: glass.moneySpending,
+          color: Colors.white,
           bold: true,
         ),
       ],

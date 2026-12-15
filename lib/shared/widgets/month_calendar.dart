@@ -51,7 +51,7 @@ class MonthCalendarHeader extends StatelessWidget {
 
 /// [month]'s days, Monday first, each filled with [accent] at the alpha
 /// [tintFor] returns for it (0 = no fill). [today] is ringed in [accent],
-/// [selected] in white.
+/// [selected] in white; days after [today] are dimmed (nothing there yet).
 class MonthCalendarGrid extends StatelessWidget {
   const MonthCalendarGrid({
     required this.month,
@@ -108,6 +108,7 @@ class MonthCalendarGrid extends StatelessWidget {
     accent: accent,
     tint: tintFor(date),
     isToday: date == today,
+    isFuture: date.isAfter(today),
     isSelected: date == selected,
     onTap: onDayTap,
   );
@@ -119,6 +120,7 @@ class _DayCell extends StatelessWidget {
     required this.accent,
     required this.tint,
     required this.isToday,
+    required this.isFuture,
     required this.isSelected,
     required this.onTap,
   });
@@ -127,6 +129,7 @@ class _DayCell extends StatelessWidget {
   final Color accent;
   final double tint;
   final bool isToday;
+  final bool isFuture;
   final bool isSelected;
   final ValueChanged<DateTime> onTap;
 
@@ -151,7 +154,11 @@ class _DayCell extends StatelessWidget {
         child: Text(
           '${date.day}',
           style: Theme.of(context).textTheme.bodySmall?.copyWith(
-            color: tint > 0 ? Colors.white : glass.textSecondary,
+            color: tint > 0
+                ? Colors.white
+                : isFuture
+                ? glass.textHint
+                : glass.textSecondary,
           ),
         ),
       ),

@@ -26,6 +26,11 @@ class DetailPane extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Nothing picked: a quiet hint centered in the pane, not a small card
+    // floating at its top.
+    if (selection == null) {
+      return const Center(child: _PickAnItemHint());
+    }
     return Column(
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.stretch,

@@ -175,7 +175,7 @@ class _NavItem extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? activeColor : Colors.white.withValues(alpha: 0.28);
+    final color = active ? activeColor : NavBarMetrics.inactiveIconColor;
     return GestureDetector(
       onTap: onTap,
       behavior: HitTestBehavior.opaque,

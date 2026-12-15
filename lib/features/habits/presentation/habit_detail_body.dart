@@ -114,7 +114,11 @@ class HabitDetailBody extends ConsumerWidget {
         shrinkWrap: shrinkWrap,
         padding: const EdgeInsets.all(Spacing.md),
         children: [
-          HabitStreakRow(current: streaks.current, longest: streaks.longest),
+          HabitStreakRow(
+            current: streaks.current,
+            longest: streaks.longest,
+            color: color,
+          ),
           const SizedBox(height: Spacing.md),
           HabitMonthHeader(
             month: state.month,

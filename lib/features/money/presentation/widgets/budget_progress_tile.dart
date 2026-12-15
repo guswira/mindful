@@ -22,7 +22,8 @@ class BudgetProgressTile extends StatelessWidget {
   final BudgetSettings settings;
   final double remaining;
 
-  /// Adds "of IDR 1.000.000" under the bar (Cashflow tab).
+  /// Adds "of IDR 1.000.000" (or "Nothing spent yet") under the bar
+  /// (Money tab).
   final bool showTotal;
 
   /// Share of the budget used, 0–1.
@@ -71,10 +72,13 @@ class BudgetProgressTile extends StatelessWidget {
         if (showTotal) ...[
           const SizedBox(height: Spacing.xs),
           Text(
-            context.l10n.moneyBudgetOf(
-              settings.currency,
-              format.format(settings.amount),
-            ),
+            // Untouched, "of IDR 100,000" would only repeat the amount above.
+            used == 0
+                ? context.l10n.moneyBudgetUntouched
+                : context.l10n.moneyBudgetOf(
+                    settings.currency,
+                    format.format(settings.amount),
+                  ),
             maxLines: 1,
             overflow: TextOverflow.ellipsis,
             style: TextStyle(color: glass.textMuted, fontSize: 11),

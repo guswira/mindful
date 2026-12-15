@@ -116,8 +116,8 @@ void main() {
 
     expect(find.text('Monthly'), findsOneWidget);
     expect(find.text('Daily'), findsOneWidget);
-    expect(find.textContaining('of USD 1,000'), findsOneWidget);
-    expect(find.textContaining('of USD 50'), findsOneWidget);
+    // Nothing spent yet, so neither repeats its total.
+    expect(find.text('Nothing spent yet'), findsNWidgets(2));
     expect(find.byIcon(Icons.settings_outlined), findsOneWidget);
   });
 
@@ -136,7 +136,7 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('Yearly'), findsOneWidget);
-    expect(find.textContaining('of USD 12,000'), findsOneWidget);
+    expect(find.text('Nothing spent yet'), findsOneWidget);
     expect(find.text('Daily · Weekly · Monthly'), findsOneWidget);
   });
 

@@ -320,6 +320,7 @@
   "taskIntroTitle": "Clear your head, one task at a time",
   "taskIntroBody": "Jot down what needs doing, give it a due date or a reminder, and break bigger jobs into subtasks. Today's tasks also show on your home screen.",
   "taskIntroAction": "Add task",
+  "taskAllDone": "All caught up. Anything else on your mind?",
   "taskCompletedSection": "Completed ({count})",
   "@taskCompletedSection": {
     "placeholders": {
@@ -414,7 +415,7 @@
   "homeJournalPlanAction": "Start",
   "homeJournalReflectTitle": "Review today",
   "homeJournalReflectSubtitle": "Reflect on your day's accomplishments.",
-  "homeJournalReflectAction": "Reflect",
+  "homeJournalReflectAction": "Review",
   "homeJournalGratitudeTitle": "Gratitude journal",
   "homeJournalGratitudeSubtitle": "Note something you're thankful for today.",
   "homeJournalGratitudeAction": "Write",
@@ -473,7 +474,7 @@
   "journalSaveEntry": "Save entry",
   "journalDeleteConfirmTitle": "Delete entry?",
   "journalDeleteConfirmBody": "This removes the entry and its photos from Supabase.",
-  "moneyAddEntryTitle": "What's going on",
+  "moneyAddEntryTitle": "New entry",
   "moneyEditEntryTitle": "Edit entry",
   "moneyCategoryHeading": "Category",
   "moneySpendingTypeHeading": "Spending type",
@@ -516,7 +517,7 @@
       }
     }
   },
-  "moneyTabTitle": "Cashflow",
+  "moneyTabTitle": "Money",
   "moneyBudgetIntroTitle": "Set a budget",
   "moneyBudgetIntroBody": "Choose a daily, weekly, monthly or yearly amount. Mindful shows what's left as you spend, so you know where you stand before the period runs out.",
   "moneySetBudget": "Set budget",
@@ -542,6 +543,7 @@
       }
     }
   },
+  "moneyBudgetUntouched": "Nothing spent yet",
   "moneyGaugeOver": "Over",
   "moneyAmountLeft": "{currency} {amount} left",
   "@moneyAmountLeft": {
@@ -1407,6 +1409,7 @@
   "pauseBreathsTitle": "Three breaths",
   "pauseBreathsSubtitle": "About 30 seconds",
   "pauseGroundingTitle": "5-4-3-2-1",
+  "pauseStartAction": "Start",
   "pauseGroundingSubtitle": "Come back to your senses",
   "pauseBodyTitle": "Body check",
   "pauseBodySubtitle": "Soften from head to toe",

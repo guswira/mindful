@@ -5,6 +5,7 @@ import 'package:image_picker/image_picker.dart';
 
 import '../../../core/constants/layout.dart';
 import '../../../core/constants/spacing.dart';
+import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/blob_background.dart';
 import '../../../shared/widgets/split_tab_layout.dart';
@@ -76,6 +77,16 @@ class _AITabState extends State<AITab> {
   Widget _lab(EdgeInsets padding, {required bool withHistory}) => ListView(
     padding: padding,
     children: [
+      // Same title as the other tabs.
+      Text(
+        context.l10n.navAi,
+        style: const TextStyle(
+          fontSize: 24,
+          fontWeight: FontWeight.bold,
+          color: Colors.white,
+        ),
+      ),
+      const SizedBox(height: Spacing.md),
       const ExperimentalBanner(),
       const SizedBox(height: Spacing.lg),
       AiFeaturesCard(

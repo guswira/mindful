@@ -581,6 +581,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get taskIntroAction => 'Add task';
 
   @override
+  String get taskAllDone => 'All caught up. Anything else on your mind?';
+
+  @override
   String taskCompletedSection(int count) {
     return 'Completed ($count)';
   }
@@ -704,7 +707,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'Reflect on your day\'s accomplishments.';
 
   @override
-  String get homeJournalReflectAction => 'Reflect';
+  String get homeJournalReflectAction => 'Review';
 
   @override
   String get homeJournalGratitudeTitle => 'Gratitude journal';
@@ -843,7 +846,7 @@ class AppLocalizationsEn extends AppLocalizations {
       'This removes the entry and its photos from Supabase.';
 
   @override
-  String get moneyAddEntryTitle => 'What\'s going on';
+  String get moneyAddEntryTitle => 'New entry';
 
   @override
   String get moneyEditEntryTitle => 'Edit entry';
@@ -956,7 +959,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get moneyTabTitle => 'Cashflow';
+  String get moneyTabTitle => 'Money';
 
   @override
   String get moneyBudgetIntroTitle => 'Set a budget';
@@ -986,6 +989,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String moneyBudgetOf(String currency, String amount) {
     return 'of $currency $amount';
   }
+
+  @override
+  String get moneyBudgetUntouched => 'Nothing spent yet';
 
   @override
   String get moneyGaugeOver => 'Over';
@@ -2392,6 +2398,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get pauseGroundingTitle => '5-4-3-2-1';
+
+  @override
+  String get pauseStartAction => 'Start';
 
   @override
   String get pauseGroundingSubtitle => 'Come back to your senses';

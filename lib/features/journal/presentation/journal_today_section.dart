@@ -42,7 +42,6 @@ class JournalTodaySection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final glass = Theme.of(context).extension<GlassTheme>()!;
     final entries = ref.watch(journalEntriesProvider).valueOrNull ?? const [];
     final today = todaysJournalEntries(entries, DateTime.now());
     return Column(
@@ -52,7 +51,6 @@ class JournalTodaySection extends ConsumerWidget {
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: SectionHeader(
             title: l10n.journalTodaySection,
-            titleColor: glass.journalAccent,
             actionLabel: wide ? null : l10n.commonViewAll,
             onAction: wide ? null : () => context.push('/journal/history'),
           ),

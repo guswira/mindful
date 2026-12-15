@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'package:mindful/core/theme/glass_theme.dart';
 import 'package:mindful/features/mindful/presentation/mindful_bell_controller.dart';
 import 'package:mindful/features/settings/data/journal_reminders_controller.dart';
 import 'package:mindful/features/settings/presentation/settings_screen.dart';
@@ -58,7 +59,10 @@ void main() {
       journalRemindersProvider.overrideWith(() => reminders),
       mindfulBellProvider.overrideWith(() => bell),
     ],
-    child: const MaterialApp(home: SettingsScreen()),
+    child: MaterialApp(
+      theme: ThemeData(extensions: [GlassTheme.dark()]),
+      home: const SettingsScreen(),
+    ),
   );
 
   testWidgets('shows and toggles the morning and evening reminder switches', (

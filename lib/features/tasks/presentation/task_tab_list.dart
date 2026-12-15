@@ -12,6 +12,7 @@ import '../../../shared/widgets/intro_card.dart';
 import '../../habits/presentation/add_habit_sheet.dart';
 import '../domain/task.dart';
 import 'add_task_sheet.dart';
+import 'all_tasks_done.dart';
 import 'open_task_detail.dart';
 import 'task_complete_checkbox.dart';
 import 'task_due_date_chip.dart';
@@ -35,6 +36,8 @@ class TaskSlivers extends StatelessWidget {
     }
     return SliverMainAxisGroup(
       slivers: [
+        if (groups.open.isEmpty)
+          const SliverToBoxAdapter(child: AllTasksDone()),
         SliverList.builder(
           itemCount: groups.open.length,
           itemBuilder: (context, index) =>

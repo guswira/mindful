@@ -48,7 +48,6 @@ class InnerWeatherSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = context.l10n;
-    final glass = Theme.of(context).extension<GlassTheme>()!;
     final week = ref.watch(weekWeatherProvider);
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -57,7 +56,6 @@ class InnerWeatherSection extends ConsumerWidget {
         children: [
           SectionHeader(
             title: l10n.innerWeatherTitle,
-            titleColor: glass.writeAccent,
           ),
           GlassCard(
             padding: EdgeInsets.zero,

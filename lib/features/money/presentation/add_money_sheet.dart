@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:uuid/uuid.dart';
 
@@ -218,6 +219,14 @@ class _AddMoneySheetState extends ConsumerState<AddMoneySheet> {
       _visibility ??
       (partner == null ? EntryVisibility.private : EntryVisibility.shared);
 
+  bool _tuckKeypadOnScroll(UserScrollNotification notification) {
+    if (notification.direction != ScrollDirection.idle &&
+        _amountFocus.hasFocus) {
+      _amountFocus.unfocus();
+    }
+    return false;
+  }
+
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
@@ -241,72 +250,79 @@ class _AddMoneySheetState extends ConsumerState<AddMoneySheet> {
         ),
         const SizedBox(height: Spacing.md),
         Flexible(
-          child: SingleChildScrollView(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                TypeToggleRow(type: _type, onChanged: _setType),
-                const SizedBox(height: Spacing.lg),
-                AmountField(
-                  shakeKey: _amountShake,
-                  controller: _amountController,
-                  focusNode: _amountFocus,
-                  currency: currency,
-                ),
-                // Right under the amount: the keypad's Next key jumps here.
-                TextField(
-                  controller: _noteController,
-                  focusNode: _noteFocus,
-                  textInputAction: TextInputAction.done,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(color: Colors.white70, fontSize: 14),
-                  decoration: InputDecoration(
-                    hintText: l10n.moneyNoteHint,
-                    hintStyle: TextStyle(color: glass.textHint, fontSize: 14),
-                    border: InputBorder.none,
+          // Scrolling the form tucks the keypad away, so on a phone the rest
+          // of the form (type, mood, date…) gets the room; tapping the
+          // amount brings it back.
+          child: NotificationListener<UserScrollNotification>(
+            onNotification: _tuckKeypadOnScroll,
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  TypeToggleRow(type: _type, onChanged: _setType),
+                  const SizedBox(height: Spacing.lg),
+                  AmountField(
+                    shakeKey: _amountShake,
+                    controller: _amountController,
+                    focusNode: _amountFocus,
+                    currency: currency,
                   ),
-                ),
-                const SizedBox(height: Spacing.sm),
-                Text(
-                  l10n.moneyCategoryHeading,
-                  style: TextStyle(color: glass.textHint, fontSize: 12),
-                ),
-                const SizedBox(height: Spacing.sm),
-                CategoryWrap(
-                  categories: _categoriesFor(_type),
-                  selected: _selectedCategory,
-                  activeColor: activeColor,
-                  onChanged: (category) =>
-                      setState(() => _selectedCategory = category),
-                ),
-                if (_type == EntryType.spending) ...[
-                  const SizedBox(height: Spacing.md),
-                  SpendingTypePicker(
-                    selected: _budgetPeriod,
-                    onChanged: (period) =>
-                        setState(() => _budgetPeriod = period),
-                  ),
-                  const SizedBox(height: Spacing.md),
-                  SpendingMoodPicker(
-                    need: _need,
-                    weather: _feeling,
-                    onNeed: (need) => setState(() => _need = need),
-                    onWeather: (weather) => setState(() => _feeling = weather),
-                  ),
-                  if (partner != null) ...[
-                    const SizedBox(height: Spacing.md),
-                    VisibilityPicker(
-                      selected: _visibilityOrDefault(partner),
-                      partnerName: partner.firstName,
-                      onChanged: (visibility) =>
-                          setState(() => _visibility = visibility),
+                  // Right under the amount: the keypad's Next key jumps here.
+                  TextField(
+                    controller: _noteController,
+                    focusNode: _noteFocus,
+                    textInputAction: TextInputAction.done,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(color: Colors.white70, fontSize: 14),
+                    decoration: InputDecoration(
+                      hintText: l10n.moneyNoteHint,
+                      hintStyle: TextStyle(color: glass.textHint, fontSize: 14),
+                      border: InputBorder.none,
                     ),
+                  ),
+                  const SizedBox(height: Spacing.sm),
+                  Text(
+                    l10n.moneyCategoryHeading,
+                    style: TextStyle(color: glass.textHint, fontSize: 12),
+                  ),
+                  const SizedBox(height: Spacing.sm),
+                  CategoryWrap(
+                    categories: _categoriesFor(_type),
+                    selected: _selectedCategory,
+                    activeColor: activeColor,
+                    onChanged: (category) =>
+                        setState(() => _selectedCategory = category),
+                  ),
+                  if (_type == EntryType.spending) ...[
+                    const SizedBox(height: Spacing.md),
+                    SpendingTypePicker(
+                      selected: _budgetPeriod,
+                      onChanged: (period) =>
+                          setState(() => _budgetPeriod = period),
+                    ),
+                    const SizedBox(height: Spacing.md),
+                    SpendingMoodPicker(
+                      need: _need,
+                      weather: _feeling,
+                      onNeed: (need) => setState(() => _need = need),
+                      onWeather: (weather) =>
+                          setState(() => _feeling = weather),
+                    ),
+                    if (partner != null) ...[
+                      const SizedBox(height: Spacing.md),
+                      VisibilityPicker(
+                        selected: _visibilityOrDefault(partner),
+                        partnerName: partner.firstName,
+                        onChanged: (visibility) =>
+                            setState(() => _visibility = visibility),
+                      ),
+                    ],
                   ],
+                  const SizedBox(height: Spacing.sm),
+                  DateRow(date: _selectedDate, onTap: _pickDate),
                 ],
-                const SizedBox(height: Spacing.sm),
-                DateRow(date: _selectedDate, onTap: _pickDate),
-              ],
+              ),
             ),
           ),
         ),

@@ -29,8 +29,9 @@ abstract final class NavBarMetrics {
   /// content over by this much.
   static const double railWidth = 84;
 
-  /// Inactive tab icons.
-  static const Color inactiveIconColor = Color(0x47FFFFFF);
+  /// Inactive tab icons — white 50%: at 28% they all but vanished on
+  /// frosted glass.
+  static const Color inactiveIconColor = Color(0x80FFFFFF);
 }
 
 /// The 5 tabs in shell order, as `(icon, label, accent)`.

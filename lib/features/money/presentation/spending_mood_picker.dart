@@ -59,14 +59,15 @@ class SpendingMoodPicker extends StatelessWidget {
         Text(l10n.moneyFeelingHeading, style: heading),
         const SizedBox(height: Spacing.xs),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             for (final option in InnerWeather.values)
-              _WeatherToggle(
-                weather: option,
-                selected: weather == option,
-                dimmed: weather != null && weather != option,
-                onTap: () => onWeather(weather == option ? null : option),
+              Expanded(
+                child: _WeatherToggle(
+                  weather: option,
+                  selected: weather == option,
+                  dimmed: weather != null && weather != option,
+                  onTap: () => onWeather(weather == option ? null : option),
+                ),
               ),
           ],
         ),
@@ -92,16 +93,33 @@ class _WeatherToggle extends StatelessWidget {
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final color = weatherColor(weather, glass);
-    return IconButton(
-      onPressed: onTap,
-      tooltip: weatherLabel(context.l10n, weather),
-      isSelected: selected,
-      style: IconButton.styleFrom(
-        backgroundColor: selected ? color.withValues(alpha: 0.2) : null,
-      ),
-      icon: Icon(
-        weatherIcon(weather),
-        color: dimmed ? color.withValues(alpha: 0.4) : color,
+    final shown = dimmed ? color.withValues(alpha: 0.4) : color;
+    // Labelled: the icons alone don't say which feeling they mean.
+    return Semantics(
+      button: true,
+      selected: selected,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(12),
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: Spacing.xs + 2),
+          decoration: BoxDecoration(
+            color: selected ? color.withValues(alpha: 0.2) : null,
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Column(
+            children: [
+              Icon(weatherIcon(weather), color: shown),
+              const SizedBox(height: 2),
+              Text(
+                weatherLabel(context.l10n, weather),
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(fontSize: 10, color: shown),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

@@ -58,7 +58,6 @@ class _BreathingSectionState extends ConsumerState<BreathingSection> {
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
-    final glass = Theme.of(context).extension<GlassTheme>()!;
     final custom =
         ref.watch(breathingPreferencesControllerProvider).valueOrNull?.custom ??
         const CustomBreathing();
@@ -69,7 +68,6 @@ class _BreathingSectionState extends ConsumerState<BreathingSection> {
         children: [
           SectionHeader(
             title: l10n.exerciseBreathingSection,
-            titleColor: glass.exerciseAccent,
             actionLabel: l10n.exerciseHistory,
             onAction: () => context.push('/exercise/activity'),
           ),

@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthException;
 
+import '../../../core/constants/layout.dart';
 import '../../../core/constants/spacing.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
@@ -173,13 +174,20 @@ class _LoginScreenState extends ConsumerState<LoginScreen> {
         ),
       );
     }
-    return SizedBox(
-      width: double.infinity,
-      child: TintedPill(
-        label: l10n.authSignInWithGoogle,
-        icon: Icons.login,
-        color: glass.writeAccent,
-        onTap: _handleSignIn,
+    return Center(
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(
+          maxWidth: AppLayout.maxPrimaryActionWidth,
+        ),
+        child: SizedBox(
+          width: double.infinity,
+          child: TintedPill(
+            label: l10n.authSignInWithGoogle,
+            icon: Icons.login,
+            color: glass.writeAccent,
+            onTap: _handleSignIn,
+          ),
+        ),
       ),
     );
   }

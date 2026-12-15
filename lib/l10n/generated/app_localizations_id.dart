@@ -585,6 +585,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get taskIntroAction => 'Tambah tugas';
 
   @override
+  String get taskAllDone => 'Semua beres. Ada yang lain di pikiranmu?';
+
+  @override
   String taskCompletedSection(int count) {
     return 'Selesai ($count)';
   }
@@ -708,7 +711,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get homeJournalReflectSubtitle => 'Renungkan pencapaianmu hari ini.';
 
   @override
-  String get homeJournalReflectAction => 'Renungkan';
+  String get homeJournalReflectAction => 'Tinjau';
 
   @override
   String get homeJournalGratitudeTitle => 'Jurnal syukur';
@@ -960,7 +963,7 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
-  String get moneyTabTitle => 'Arus kas';
+  String get moneyTabTitle => 'Keuangan';
 
   @override
   String get moneyBudgetIntroTitle => 'Atur anggaran';
@@ -990,6 +993,9 @@ class AppLocalizationsId extends AppLocalizations {
   String moneyBudgetOf(String currency, String amount) {
     return 'dari $currency $amount';
   }
+
+  @override
+  String get moneyBudgetUntouched => 'Belum ada pengeluaran';
 
   @override
   String get moneyGaugeOver => 'Lewat';
@@ -2382,6 +2388,9 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get pauseGroundingTitle => '5-4-3-2-1';
+
+  @override
+  String get pauseStartAction => 'Mulai';
 
   @override
   String get pauseGroundingSubtitle => 'Kembali ke indramu';

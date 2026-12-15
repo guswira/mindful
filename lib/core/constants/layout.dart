@@ -18,6 +18,10 @@ class AppLayout {
   /// The floating nav island + write button.
   static const double maxNavWidth = 520;
 
+  /// Cap for a full-width primary action on a wide screen, so it stays a
+  /// button rather than a bar across the page.
+  static const double maxPrimaryActionWidth = 400;
+
   /// From this width a bottom sheet would be mostly empty glass, so
   /// sheets open as a centered dialog instead.
   static const double wideMinWidth = maxContentWidth;

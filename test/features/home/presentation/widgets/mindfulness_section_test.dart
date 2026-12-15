@@ -30,7 +30,7 @@ void main() {
     expect(find.text('Review today'), findsOneWidget);
     expect(find.text('Breathing exercise'), findsOneWidget);
     expect(find.text('Start'), findsOneWidget);
-    expect(find.text('Reflect'), findsOneWidget);
+    expect(find.text('Review'), findsOneWidget);
     expect(find.text('Breathe'), findsOneWidget);
   });
 

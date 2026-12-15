@@ -30,7 +30,7 @@ void main() {
     );
 
     await tester.tap(find.text('Impulse'));
-    await tester.tap(find.byTooltip('Tense'));
+    await tester.tap(find.text('Tense'));
     await tester.pump();
     expect(need, SpendingNeed.impulse);
     expect(weather, InnerWeather.stormy);

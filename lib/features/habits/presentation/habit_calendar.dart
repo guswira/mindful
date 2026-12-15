@@ -12,16 +12,21 @@ class HabitStreakRow extends StatelessWidget {
   const HabitStreakRow({
     required this.current,
     required this.longest,
+    this.color,
     super.key,
   });
 
   final int current;
   final int longest;
 
+  /// The routine's own color; habitAccent when null.
+  final Color? color;
+
   @override
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final l10n = context.l10n;
+    final color = this.color ?? glass.habitAccent;
     return Column(
       children: [
         Row(
@@ -32,12 +37,12 @@ class HabitStreakRow extends StatelessWidget {
               value: current == 0 && longest > 0
                   ? l10n.habitFreshStart
                   : '$current',
-              color: glass.habitAccent,
+              color: color,
             ),
             _StreakStat(
               label: l10n.habitLongestStreak,
               value: '$longest',
-              color: glass.habitAccent,
+              color: color,
             ),
           ],
         ),
@@ -161,6 +166,7 @@ class HabitMonthGrid extends StatelessWidget {
                 color: color,
                 log: logsByDate[DateTime(month.year, month.month, day)],
                 labelFor: labelFor,
+                isToday: DateTime(month.year, month.month, day) == today,
                 onTap: DateTime(month.year, month.month, day).isAfter(today)
                     ? null
                     : onDayTap,
@@ -178,6 +184,7 @@ class _DayCell extends StatelessWidget {
     required this.color,
     required this.log,
     required this.labelFor,
+    required this.isToday,
     required this.onTap,
   });
 
@@ -185,10 +192,14 @@ class _DayCell extends StatelessWidget {
   final Color color;
   final HabitLog? log;
   final String Function(HabitLog log)? labelFor;
+  final bool isToday;
+
+  /// Null on future days, which also draws them dimmed.
   final void Function(DateTime date, HabitLog? log)? onTap;
 
   @override
   Widget build(BuildContext context) {
+    final glass = Theme.of(context).extension<GlassTheme>()!;
     final log = this.log;
     final onTap = this.onTap;
     return InkWell(
@@ -196,7 +207,17 @@ class _DayCell extends StatelessWidget {
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Text('${date.day}', style: Theme.of(context).textTheme.bodySmall),
+          Text(
+            '${date.day}',
+            style: Theme.of(context).textTheme.bodySmall?.copyWith(
+              color: isToday
+                  ? color
+                  : onTap == null
+                  ? glass.textHint
+                  : null,
+              fontWeight: isToday ? FontWeight.bold : null,
+            ),
+          ),
           const SizedBox(height: 2),
           if (log != null)
             switch (labelFor) {

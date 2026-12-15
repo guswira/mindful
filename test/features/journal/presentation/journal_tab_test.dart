@@ -86,6 +86,12 @@ void main() {
     expect(find.text('Gratitude'), findsOneWidget);
     expect(find.text('An older review'), findsNothing);
     expect(find.byType(JournalPromptRows), findsNothing);
+    // Below the fold on a phone; the tab list builds it lazily.
+    await tester.scrollUntilVisible(
+      find.byType(BreathingSection),
+      200,
+      scrollable: find.byType(Scrollable).first,
+    );
     expect(find.byType(BreathingSection), findsOneWidget);
   });
 

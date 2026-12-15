@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
 
 import '../../core/theme/glass_theme.dart';
 import 'blob_background.dart';
@@ -37,7 +38,13 @@ class GlassPageScaffold extends StatelessWidget {
         elevation: 0,
         scrolledUnderElevation: 0,
         foregroundColor: Colors.white,
-        leading: const BackButton(color: Colors.white70),
+        // Opened straight from a URL (web reload, deep link) there's nothing
+        // to pop — go Home rather than leave a dead back button.
+        leading: BackButton(
+          color: Colors.white70,
+          onPressed: () =>
+              context.canPop() ? context.pop() : context.go('/home/today'),
+        ),
         titleTextStyle: Theme.of(
           context,
         ).textTheme.titleMedium?.copyWith(color: Colors.white),

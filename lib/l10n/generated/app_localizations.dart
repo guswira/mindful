@@ -1112,6 +1112,12 @@ abstract class AppLocalizations {
   /// **'Add task'**
   String get taskIntroAction;
 
+  /// No description provided for @taskAllDone.
+  ///
+  /// In en, this message translates to:
+  /// **'All caught up. Anything else on your mind?'**
+  String get taskAllDone;
+
   /// No description provided for @taskCompletedSection.
   ///
   /// In en, this message translates to:
@@ -1325,7 +1331,7 @@ abstract class AppLocalizations {
   /// No description provided for @homeJournalReflectAction.
   ///
   /// In en, this message translates to:
-  /// **'Reflect'**
+  /// **'Review'**
   String get homeJournalReflectAction;
 
   /// No description provided for @homeJournalGratitudeTitle.
@@ -1577,7 +1583,7 @@ abstract class AppLocalizations {
   /// No description provided for @moneyAddEntryTitle.
   ///
   /// In en, this message translates to:
-  /// **'What\'s going on'**
+  /// **'New entry'**
   String get moneyAddEntryTitle;
 
   /// No description provided for @moneyEditEntryTitle.
@@ -1793,7 +1799,7 @@ abstract class AppLocalizations {
   /// No description provided for @moneyTabTitle.
   ///
   /// In en, this message translates to:
-  /// **'Cashflow'**
+  /// **'Money'**
   String get moneyTabTitle;
 
   /// No description provided for @moneyBudgetIntroTitle.
@@ -1843,6 +1849,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'of {currency} {amount}'**
   String moneyBudgetOf(String currency, String amount);
+
+  /// No description provided for @moneyBudgetUntouched.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing spent yet'**
+  String get moneyBudgetUntouched;
 
   /// No description provided for @moneyGaugeOver.
   ///
@@ -4250,6 +4262,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'5-4-3-2-1'**
   String get pauseGroundingTitle;
+
+  /// No description provided for @pauseStartAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Start'**
+  String get pauseStartAction;
 
   /// No description provided for @pauseGroundingSubtitle.
   ///
