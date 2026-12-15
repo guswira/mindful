@@ -29,7 +29,10 @@ class ExerciseStatsRow extends StatelessWidget {
         ),
         const SizedBox(width: Spacing.sm),
         _StatCard(
-          value: '${stats.currentStreak}',
+          // A broken streak reads "Fresh start", never 0 (gentle streaks).
+          value: stats.currentStreak == 0
+              ? l10n.habitFreshStart
+              : '${stats.currentStreak}',
           label: l10n.exerciseStatStreak,
         ),
       ],

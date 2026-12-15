@@ -17,6 +17,7 @@ import 'habit_tab.dart';
 import 'habit_icon.dart';
 import 'open_routine_detail.dart';
 import 'routine_pill.dart';
+import 'routine_row_layout.dart';
 
 /// The Tasks & Routines tab's routines section: a label plus [items]'
 /// active habits as glass rows, each with its action pills. Not scrollable
@@ -198,18 +199,16 @@ class _HabitRow extends ConsumerWidget {
         onLongPress: () => _showOptions(context, ref),
         child: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-          child: Row(
-            children: [
-              HabitIcon.of(habit),
-              const SizedBox(width: Spacing.sm),
-              Expanded(
-                child: Text(
-                  habit.name,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: const TextStyle(fontSize: 14, color: Colors.white),
-                ),
-              ),
+          child: RoutineRowLayout(
+            leading: HabitIcon.of(habit),
+            leadingGap: Spacing.sm,
+            name: Text(
+              habit.name,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: const TextStyle(fontSize: 14, color: Colors.white),
+            ),
+            pills: [
               if (habit.actions.isEmpty)
                 RoutinePill(
                   label: context.l10n.commonDone,
@@ -219,18 +218,15 @@ class _HabitRow extends ConsumerWidget {
                 )
               else
                 for (final action in habit.actions)
-                  Padding(
-                    padding: const EdgeInsets.only(left: 6),
-                    child: RoutinePill(
-                      label: action.label,
-                      color: color,
+                  RoutinePill(
+                    label: action.label,
+                    color: color,
+                    selected: _isActionSelected(action),
+                    onTap: () => _handleTap(
+                      context,
+                      ref,
+                      action,
                       selected: _isActionSelected(action),
-                      onTap: () => _handleTap(
-                        context,
-                        ref,
-                        action,
-                        selected: _isActionSelected(action),
-                      ),
                     ),
                   ),
             ],

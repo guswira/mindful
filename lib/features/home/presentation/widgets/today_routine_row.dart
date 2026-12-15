@@ -8,6 +8,7 @@ import '../../../habits/presentation/habit_tab.dart';
 import '../../../habits/presentation/habit_icon.dart';
 import '../../../habits/presentation/open_routine_detail.dart';
 import '../../../habits/presentation/routine_pill.dart';
+import '../../../habits/presentation/routine_row_layout.dart';
 import 'today_task_row.dart' show todayRowLeadingGap, todayRowLeadingWidth;
 
 /// One of today's routines: icon (always in the routine's own color), name
@@ -65,26 +66,24 @@ class TodayRoutineRow extends ConsumerWidget {
       onTap: () => openRoutineDetail(context, habit.id),
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 6),
-        child: Row(
-          children: [
-            SizedBox(
-              width: todayRowLeadingWidth,
-              child: Center(
-                child: HabitIcon(icon: habit.icon, color: color),
-              ),
+        child: RoutineRowLayout(
+          leading: SizedBox(
+            width: todayRowLeadingWidth,
+            child: Center(
+              child: HabitIcon(icon: habit.icon, color: color),
             ),
-            const SizedBox(width: todayRowLeadingGap),
-            Expanded(
-              child: Text(
-                habit.name,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontSize: 14,
-                  color: selected ? color : Colors.white,
-                ),
-              ),
+          ),
+          leadingGap: todayRowLeadingGap,
+          name: Text(
+            habit.name,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            style: TextStyle(
+              fontSize: 14,
+              color: selected ? color : Colors.white,
             ),
+          ),
+          pills: [
             if (habit.actions.isEmpty)
               RoutinePill(
                 label: context.l10n.commonDone,
@@ -94,18 +93,15 @@ class TodayRoutineRow extends ConsumerWidget {
               )
             else
               for (final action in habit.actions)
-                Padding(
-                  padding: const EdgeInsets.only(left: 6),
-                  child: RoutinePill(
-                    label: action.label,
-                    color: color,
+                RoutinePill(
+                  label: action.label,
+                  color: color,
+                  selected: _isSelected(action),
+                  onTap: () => _handleTap(
+                    context,
+                    ref,
+                    action,
                     selected: _isSelected(action),
-                    onTap: () => _handleTap(
-                      context,
-                      ref,
-                      action,
-                      selected: _isSelected(action),
-                    ),
                   ),
                 ),
           ],

@@ -332,8 +332,10 @@ class _TaskRow extends ConsumerWidget {
                   style: const TextStyle(fontSize: 14, color: Colors.white),
                 ),
               ),
-              if (task.dueDate != null) TaskDueDateChip(dueDate: task.dueDate!),
-              if (task.reminderAt != null)
+              if (task.dueDate case final dueDate?)
+                TaskDueDateChip(dueDate: dueDate, completed: task.isCompleted),
+              // Completing a task cancels its reminder.
+              if (task.reminderAt != null && !task.isCompleted)
                 Padding(
                   padding: const EdgeInsets.only(left: Spacing.xs),
                   child: Icon(

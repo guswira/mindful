@@ -59,7 +59,7 @@ class FoodScanCard extends StatelessWidget {
                     [
                       LocaleDateFormats.pattern(
                         'EEE, MMM d · h:mm a',
-                      ).format(scan.scannedAt),
+                      ).format(scan.scannedAt.toLocal()),
                       if (hunger case final hunger?)
                         mealHungerLabel(context.l10n, hunger),
                     ].join(' · '),

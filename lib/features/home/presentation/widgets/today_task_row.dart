@@ -77,7 +77,8 @@ class TodayTaskRow extends ConsumerWidget {
                 ),
               ),
             ),
-            if (task.dueDate != null) TaskDueDateChip(dueDate: task.dueDate!),
+            if (task.dueDate case final dueDate?)
+              TaskDueDateChip(dueDate: dueDate, completed: task.isCompleted),
           ],
         ),
       ),

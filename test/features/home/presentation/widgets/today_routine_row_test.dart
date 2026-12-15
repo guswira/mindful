@@ -80,4 +80,32 @@ void main() {
     expect(pill.label, 'Done');
     expect(pill.color, GlassTheme.dark().habitAccent);
   });
+
+  testWidgets('many actions wrap under the name instead of squeezing it', (
+    tester,
+  ) async {
+    tester.view.physicalSize = const Size(360, 640);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    const many = [
+      HabitAction(id: 'a1', label: 'Leg day'),
+      HabitAction(id: 'a2', label: 'Push'),
+      HabitAction(id: 'a3', label: 'Pull'),
+      HabitAction(id: 'a4', label: 'Shoulders'),
+    ];
+
+    await tester.pumpWidget(_row(_habit(actions: many)));
+
+    expect(tester.takeException(), isNull);
+    final nameBottom = tester.getBottomLeft(find.text('Workout')).dy;
+    expect(tester.getTopLeft(find.text('Leg day')).dy, greaterThan(nameBottom));
+    expect(tester.getSize(find.text('Workout')).width, greaterThan(60));
+  });
+
+  testWidgets('two actions stay on the name line', (tester) async {
+    await tester.pumpWidget(_row(_habit(actions: _actions)));
+
+    final nameBottom = tester.getBottomLeft(find.text('Workout')).dy;
+    expect(tester.getTopLeft(find.text('Gym')).dy, lessThan(nameBottom));
+  });
 }
