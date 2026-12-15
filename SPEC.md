@@ -138,7 +138,7 @@ theme — no inline styles.
 |---|---|---|
 | cardColor / cardBorder | white 6% / 12% | flat surfaces matching cards (dividers, chips) |
 | strongCardColor / strongCardBorder | white 8% / 15% | |
-| textPrimary / Secondary / Muted / Hint | white / 55% / 35% / 25% | |
+| textPrimary / Secondary / Muted / Hint | white / 65% / 54% / 48% | all pass WCAG 4.5:1 at 12px on the background and cards (text_contrast_test) |
 | homeAccent | `0xFFFFFFFF` | Home tab |
 | taskAccent | `0xFF60A5FA` blue | Tasks & Routines tab, tasks |
 | habitAccent | `0xFFA78BFA` purple | routines (fallback for routine color) |

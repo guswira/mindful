@@ -48,9 +48,9 @@ class GlassTheme extends ThemeExtension<GlassTheme> {
     moneySpending: const Color(0xFFFC8181),
     aiAccent: const Color(0xFF818CF8),
     exerciseAccent: const Color(0xFFF9A8D4),
-    textSecondary: Colors.white.withValues(alpha: 0.55),
-    textMuted: Colors.white.withValues(alpha: 0.35),
-    textHint: Colors.white.withValues(alpha: 0.25),
+    textSecondary: Colors.white.withValues(alpha: 0.65),
+    textMuted: Colors.white.withValues(alpha: 0.54),
+    textHint: Colors.white.withValues(alpha: 0.48),
   );
 
   final Color background;
