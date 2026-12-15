@@ -895,6 +895,8 @@
   "writeGratitude": "Gratitude journal",
   "writeAddSpending": "Add spending",
   "writeAddIncome": "Add income",
+  "budgetCardAddSpending": "Add spending",
+  "budgetCardAddIncome": "Add income",
   "sharedUnsyncedLabel": "Not synced yet",
   "moneyAdviceButton": "AI advice",
   "moneyAdviceTitle": "AI spending advice",

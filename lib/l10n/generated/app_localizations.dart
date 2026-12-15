@@ -2655,6 +2655,18 @@ abstract class AppLocalizations {
   /// **'Add income'**
   String get writeAddIncome;
 
+  /// No description provided for @budgetCardAddSpending.
+  ///
+  /// In en, this message translates to:
+  /// **'Add spending'**
+  String get budgetCardAddSpending;
+
+  /// No description provided for @budgetCardAddIncome.
+  ///
+  /// In en, this message translates to:
+  /// **'Add income'**
+  String get budgetCardAddIncome;
+
   /// No description provided for @sharedUnsyncedLabel.
   ///
   /// In en, this message translates to:

@@ -1468,6 +1468,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get writeAddIncome => 'Tambah pemasukan';
 
   @override
+  String get budgetCardAddSpending => 'Pengeluaran';
+
+  @override
+  String get budgetCardAddIncome => 'Pemasukan';
+
+  @override
   String get sharedUnsyncedLabel => 'Belum tersinkron';
 
   @override

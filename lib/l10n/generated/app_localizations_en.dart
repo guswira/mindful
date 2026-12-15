@@ -1465,6 +1465,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get writeAddIncome => 'Add income';
 
   @override
+  String get budgetCardAddSpending => 'Add spending';
+
+  @override
+  String get budgetCardAddIncome => 'Add income';
+
+  @override
   String get sharedUnsyncedLabel => 'Not synced yet';
 
   @override

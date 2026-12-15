@@ -425,6 +425,8 @@
   "writeGratitude": "Jurnal syukur",
   "writeAddSpending": "Tambah pengeluaran",
   "writeAddIncome": "Tambah pemasukan",
+  "budgetCardAddSpending": "Pengeluaran",
+  "budgetCardAddIncome": "Pemasukan",
   "sharedUnsyncedLabel": "Belum tersinkron",
   "moneyAdviceButton": "Saran AI",
   "moneyAdviceTitle": "Saran pengeluaran AI",

@@ -113,7 +113,9 @@ class _WeatherToggle extends StatelessWidget {
               const SizedBox(height: 2),
               Text(
                 weatherLabel(context.l10n, weather),
-                maxLines: 1,
+                // Two lines: some names run long in Bahasa ("Campur aduk").
+                maxLines: 2,
+                textAlign: TextAlign.center,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(fontSize: 10, color: shown),
               ),

@@ -119,7 +119,7 @@ class _AddMoneyButtons extends StatelessWidget {
       children: [
         Expanded(
           child: TintedPill(
-            label: l10n.writeAddSpending,
+            label: l10n.budgetCardAddSpending,
             icon: Icons.trending_down_rounded,
             color: glass.moneySpending,
             onTap: () => _open(context, EntryType.spending),
@@ -128,7 +128,7 @@ class _AddMoneyButtons extends StatelessWidget {
         const SizedBox(width: Spacing.sm),
         Expanded(
           child: TintedPill(
-            label: l10n.writeAddIncome,
+            label: l10n.budgetCardAddIncome,
             icon: Icons.trending_up_rounded,
             color: glass.moneyAccent,
             onTap: () => _open(context, EntryType.income),
