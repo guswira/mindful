@@ -8,6 +8,7 @@ import 'package:mindful/features/exercise/data/breathing_voice.dart';
 import 'package:mindful/features/exercise/domain/breathing_preferences.dart';
 import 'package:mindful/features/mindful/presentation/pause_voice.dart';
 import 'package:mindful/features/mindful/presentation/pause_screen.dart';
+import 'package:mindful/features/mindful/presentation/widgets/body_check_practice.dart';
 import 'package:mindful/features/mindful/presentation/widgets/grounding_practice.dart';
 import 'package:mindful/features/mindful/presentation/widgets/pause_done_view.dart';
 import 'package:mindful/features/mindful/presentation/widgets/three_breaths_practice.dart';
@@ -55,6 +56,10 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('5 things you can see'), findsOneWidget);
+    // Waits for Start, like every practice and the breathing session.
+    expect(voice.said, isEmpty);
+    await tester.tap(find.text('Start'));
+    await tester.pump();
     for (var i = 0; i < 5; i++) {
       await tester.tap(find.byType(GroundingPractice));
       await tester.pump();
@@ -109,6 +114,10 @@ void main() {
     await tester.pump(const Duration(milliseconds: 400));
 
     expect(find.text('Soften your jaw'), findsOneWidget);
+    expect(find.text('Tap to start'), findsOneWidget);
+    // Tapping the middle starts it.
+    await tester.tap(find.byType(BodyCheckPractice));
+    await tester.pump(const Duration(milliseconds: 400));
     for (var i = 0; i < 4; i++) {
       await tester.tapAt(tester.getCenter(find.text('Tap to move on')));
       await tester.pump(const Duration(milliseconds: 400));
@@ -137,5 +146,23 @@ void main() {
     await tester.tap(find.text('Body check'));
     await tester.pump(const Duration(milliseconds: 400));
     expect(voice.said, isEmpty);
+  });
+
+  testWidgets('Finish ends a practice early, Back returns to the list', (
+    tester,
+  ) async {
+    await open(tester);
+    await tester.tap(find.text('Three breaths'));
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Start'));
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Finish'));
+    await tester.pumpAndSettle();
+    expect(find.text('Welcome back.'), findsOneWidget);
+
+    await tester.tap(find.byIcon(Icons.arrow_back));
+    await tester.pumpAndSettle();
+    expect(find.text('Three breaths'), findsOneWidget);
   });
 }

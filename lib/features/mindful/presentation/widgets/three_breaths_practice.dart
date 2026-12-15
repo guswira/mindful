@@ -4,10 +4,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../pause_voice.dart';
+import 'practice_frame.dart';
 
 /// Three slow breaths: a soft disc grows for [inhale] ("Breathe in") and
 /// shrinks for [exhale] ("Breathe out"); a dot fills per breath. Starts on
-/// tap so it never catches someone mid-thought.
+/// a tap (the disc or Start — see [PracticeFrame]) so it never catches
+/// someone mid-thought.
 class ThreeBreathsPractice extends ConsumerStatefulWidget {
   const ThreeBreathsPractice({required this.onFinished, super.key});
 
@@ -46,6 +48,11 @@ class _ThreeBreathsPracticeState extends ConsumerState<ThreeBreathsPractice>
     sayPauseCue(ref, PauseCue.breatheIn);
   }
 
+  void _finishEarly() {
+    _controller.stop();
+    widget.onFinished();
+  }
+
   void _onStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed) {
       _controller.reverse();
@@ -72,9 +79,10 @@ class _ThreeBreathsPracticeState extends ConsumerState<ThreeBreathsPractice>
   Widget build(BuildContext context) {
     final glass = Theme.of(context).extension<GlassTheme>()!;
     final color = glass.exerciseAccent;
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
-      onTap: _start,
+    return PracticeFrame(
+      started: _started,
+      onStart: _start,
+      onFinish: _finishEarly,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [

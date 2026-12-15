@@ -1882,7 +1882,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get breathingReleaseButton => 'Release';
 
   @override
-  String get breathingReady => 'Tap Start when you\'re ready';
+  String get breathingReady => 'Tap to start';
 
   @override
   String get breathingPaused => 'Paused';

@@ -1,18 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 
+import '../../../core/constants/spacing.dart';
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
-import '../../../shared/widgets/glass_card.dart';
-import '../../../shared/widgets/glass_page_scaffold.dart';
+import '../../../shared/widgets/blob_background.dart';
 import '../../exercise/data/breathing_voice.dart';
 import '../../exercise/domain/breathing_preferences.dart';
 import '../../exercise/presentation/exercise_providers.dart';
-import '../../journal/presentation/journal_prompt_rows.dart';
+import '../../exercise/presentation/widgets/session_top_bar.dart';
 import 'pause_voice.dart';
 import 'widgets/body_check_practice.dart';
 import 'widgets/grounding_practice.dart';
 import 'widgets/pause_done_view.dart';
+import 'widgets/pause_practice_picker.dart';
 import 'widgets/three_breaths_practice.dart';
 
 /// The pause practices, in picker order.
@@ -71,32 +73,84 @@ class _PauseScreenState extends ConsumerState<PauseScreen> {
     _finished = false;
   });
 
+  /// Back from a practice (or the done view) returns to the list; from
+  /// the list it leaves — Home when there's nothing to pop (a deep link).
+  void _back() {
+    if (_practice != null || _finished) {
+      _voice.stop();
+      _again();
+    } else if (context.canPop()) {
+      context.pop();
+    } else {
+      context.go('/home/today');
+    }
+  }
+
+  /// The top bar's title and subtitle: the practice while one is open.
+  (String, String) _heading(AppLocalizations l10n) => switch (_practice) {
+    _ when _finished => (l10n.pauseTitle, l10n.pauseSubtitle),
+    null => (l10n.pauseTitle, l10n.pauseSubtitle),
+    PausePractice.breaths => (
+      l10n.pauseBreathsTitle,
+      l10n.pauseBreathsSubtitle,
+    ),
+    PausePractice.grounding => (
+      l10n.pauseGroundingTitle,
+      l10n.pauseGroundingSubtitle,
+    ),
+    PausePractice.body => (l10n.pauseBodyTitle, l10n.pauseBodySubtitle),
+  };
+
   @override
   Widget build(BuildContext context) {
     final l10n = context.l10n;
+    final glass = Theme.of(context).extension<GlassTheme>()!;
     final preferences =
         ref.watch(breathingPreferencesControllerProvider).valueOrNull ??
         const BreathingPreferences();
-    return GlassPageScaffold(
-      title: Text(l10n.pauseTitle),
-      actions: [
-        IconButton(
-          onPressed: () => _toggleVoice(preferences),
-          tooltip: preferences.voiceEnabled
-              ? l10n.pauseVoiceMute
-              : l10n.pauseVoiceUnmute,
-          icon: Icon(
-            preferences.voiceEnabled
-                ? Icons.volume_up_outlined
-                : Icons.volume_off_outlined,
+    final (title, subtitle) = _heading(l10n);
+    // Framed like a breathing session (SessionTopBar, the practice in the
+    // middle, one pill at the bottom), so the two feel like one feature.
+    return PopScope(
+      canPop: _practice == null && !_finished,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _back();
+      },
+      child: Scaffold(
+        backgroundColor: glass.background,
+        body: RepaintBoundary(
+          child: BlobBackground(
+            child: SafeArea(
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(20, 12, 20, Spacing.md),
+                child: Column(
+                  children: [
+                    SessionTopBar(
+                      title: title,
+                      subtitle: subtitle,
+                      onBack: _back,
+                      onSound: () => _toggleVoice(preferences),
+                      soundIcon: preferences.voiceEnabled
+                          ? Icons.volume_up_outlined
+                          : Icons.volume_off_outlined,
+                      soundTooltip: preferences.voiceEnabled
+                          ? l10n.pauseVoiceMute
+                          : l10n.pauseVoiceUnmute,
+                    ),
+                    Expanded(
+                      child: AnimatedSwitcher(
+                        duration: MediaQuery.disableAnimationsOf(context)
+                            ? Duration.zero
+                            : const Duration(milliseconds: 300),
+                        child: _body(),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
           ),
         ),
-      ],
-      body: AnimatedSwitcher(
-        duration: MediaQuery.disableAnimationsOf(context)
-            ? Duration.zero
-            : const Duration(milliseconds: 300),
-        child: _body(),
       ),
     );
   }
@@ -106,7 +160,10 @@ class _PauseScreenState extends ConsumerState<PauseScreen> {
       return PauseDoneView(key: const ValueKey('done'), onAgain: _again);
     }
     return switch (_practice) {
-      null => _PracticePicker(key: const ValueKey('picker'), onPick: _start),
+      null => PausePracticePicker(
+        key: const ValueKey('picker'),
+        onPick: _start,
+      ),
       PausePractice.breaths => ThreeBreathsPractice(
         key: const ValueKey(PausePractice.breaths),
         onFinished: _finish,
@@ -120,64 +177,5 @@ class _PauseScreenState extends ConsumerState<PauseScreen> {
         onFinished: _finish,
       ),
     };
-  }
-}
-
-class _PracticePicker extends StatelessWidget {
-  const _PracticePicker({required this.onPick, super.key});
-
-  final ValueChanged<PausePractice> onPick;
-
-  @override
-  Widget build(BuildContext context) {
-    final l10n = context.l10n;
-    final glass = Theme.of(context).extension<GlassTheme>()!;
-    final accent = glass.exerciseAccent;
-    return ListView(
-      padding: const EdgeInsets.fromLTRB(20, 8, 20, 40),
-      children: [
-        Text(
-          l10n.pauseSubtitle,
-          style: TextStyle(fontSize: 15, color: glass.textSecondary),
-        ),
-        const SizedBox(height: 20),
-        GlassCard(
-          padding: EdgeInsets.zero,
-          child: Column(
-            children: [
-              PromptRow(
-                icon: Icons.air_rounded,
-                iconColor: accent,
-                title: l10n.pauseBreathsTitle,
-                subtitle: l10n.pauseBreathsSubtitle,
-                pillLabel: l10n.homeMindfulBreathingAction,
-                pillColor: accent,
-                onTap: () => onPick(PausePractice.breaths),
-              ),
-              const PromptRowDivider(),
-              PromptRow(
-                icon: Icons.visibility_outlined,
-                iconColor: glass.writeAccent,
-                title: l10n.pauseGroundingTitle,
-                subtitle: l10n.pauseGroundingSubtitle,
-                pillLabel: l10n.pauseStartAction,
-                pillColor: accent,
-                onTap: () => onPick(PausePractice.grounding),
-              ),
-              const PromptRowDivider(),
-              PromptRow(
-                icon: Icons.self_improvement,
-                iconColor: glass.habitAccent,
-                title: l10n.pauseBodyTitle,
-                subtitle: l10n.pauseBodySubtitle,
-                pillLabel: l10n.pauseStartAction,
-                pillColor: accent,
-                onTap: () => onPick(PausePractice.body),
-              ),
-            ],
-          ),
-        ),
-      ],
-    );
   }
 }

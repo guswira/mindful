@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../pause_voice.dart';
+import 'practice_frame.dart';
 
 /// 5-4-3-2-1 grounding: one sense at a time, N empty dots; every tap
 /// anywhere fills one with a pop, and a full row slides in the next sense.
@@ -20,12 +21,13 @@ class GroundingPractice extends ConsumerStatefulWidget {
 }
 
 class _GroundingPracticeState extends ConsumerState<GroundingPractice> {
+  bool _started = false;
   int _sense = 0;
   int _noticed = 0;
 
-  @override
-  void initState() {
-    super.initState();
+  void _start() {
+    if (_started) return;
+    setState(() => _started = true);
     sayPauseCue(ref, PauseCue.senses.first);
   }
 
@@ -62,11 +64,13 @@ class _GroundingPracticeState extends ConsumerState<GroundingPractice> {
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final glass = Theme.of(context).extension<GlassTheme>()!;
-    final color = glass.writeAccent;
+    final color = glass.exerciseAccent;
     final animate = !MediaQuery.disableAnimationsOf(context);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return PracticeFrame(
+      started: _started,
+      onStart: _start,
       onTap: _notice,
+      onFinish: widget.onFinished,
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
         child: Column(
@@ -108,7 +112,7 @@ class _GroundingPracticeState extends ConsumerState<GroundingPractice> {
             ),
             const Spacer(),
             Text(
-              l10n.pauseGroundingTap,
+              _started ? l10n.pauseGroundingTap : l10n.pauseTapToStart,
               style: TextStyle(fontSize: 13, color: glass.textMuted),
             ),
           ],

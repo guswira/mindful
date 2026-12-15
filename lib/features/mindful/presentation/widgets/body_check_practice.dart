@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../pause_voice.dart';
+import 'practice_frame.dart';
 
 /// Body check: jaw → shoulders → hands → belly → feet, [stepDuration]
 /// each with a progress ring; tap to move on sooner.
@@ -26,13 +27,19 @@ class _BodyCheckPracticeState extends ConsumerState<BodyCheckPractice>
     duration: BodyCheckPractice.stepDuration,
   )..addStatusListener(_onStatus);
 
+  bool _started = false;
   int _step = 0;
 
-  @override
-  void initState() {
-    super.initState();
+  void _start() {
+    if (_started) return;
+    setState(() => _started = true);
     _controller.forward();
     sayPauseCue(ref, PauseCue.bodySteps.first);
+  }
+
+  void _finishEarly() {
+    _controller.stop();
+    widget.onFinished();
   }
 
   @override
@@ -70,11 +77,13 @@ class _BodyCheckPracticeState extends ConsumerState<BodyCheckPractice>
   Widget build(BuildContext context) {
     final l10n = context.l10n;
     final glass = Theme.of(context).extension<GlassTheme>()!;
-    final color = glass.habitAccent;
+    final color = glass.exerciseAccent;
     final (icon, text) = _cue(l10n);
-    return GestureDetector(
-      behavior: HitTestBehavior.opaque,
+    return PracticeFrame(
+      started: _started,
+      onStart: _start,
       onTap: _next,
+      onFinish: _finishEarly,
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -116,7 +125,7 @@ class _BodyCheckPracticeState extends ConsumerState<BodyCheckPractice>
           ),
           const SizedBox(height: 16),
           Text(
-            l10n.pauseTapToSkip,
+            _started ? l10n.pauseTapToSkip : l10n.pauseTapToStart,
             style: TextStyle(fontSize: 13, color: glass.textMuted),
           ),
         ],

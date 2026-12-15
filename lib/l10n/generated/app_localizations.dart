@@ -3360,7 +3360,7 @@ abstract class AppLocalizations {
   /// No description provided for @breathingReady.
   ///
   /// In en, this message translates to:
-  /// **'Tap Start when you\'re ready'**
+  /// **'Tap to start'**
   String get breathingReady;
 
   /// No description provided for @breathingPaused.

@@ -129,6 +129,22 @@ class BreathingSessionController extends ChangeNotifier {
     _run();
   }
 
+  /// What tapping the circle does — the same as the primary button: start,
+  /// release an open-ended hold, pause, or resume.
+  void primaryAction() {
+    final state = _controlsState.value;
+    switch (state.status) {
+      case SessionStatus.idle:
+        start();
+      case SessionStatus.running when state.openEndedHold:
+        release();
+      case SessionStatus.running:
+        pause();
+      case SessionStatus.paused:
+        resume();
+    }
+  }
+
   /// Ends the Breath Holding Test's open-ended hold.
   void release() {
     if (_status == SessionStatus.running && engine.release()) {

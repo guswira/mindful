@@ -1887,7 +1887,7 @@ class AppLocalizationsId extends AppLocalizations {
   String get breathingReleaseButton => 'Hembuskan';
 
   @override
-  String get breathingReady => 'Ketuk Mulai kalau kamu sudah siap';
+  String get breathingReady => 'Ketuk untuk mulai';
 
   @override
   String get breathingPaused => 'Dijeda';

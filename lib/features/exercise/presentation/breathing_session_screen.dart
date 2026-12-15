@@ -124,7 +124,12 @@ class _BreathingSessionScreenState extends ConsumerState<BreathingSessionScreen>
                     Expanded(
                       child: controller == null
                           ? const Center(child: CircularProgressIndicator())
-                          : BreathingCircle(controller: controller),
+                          // Tap the middle to start, like the pause.
+                          : GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: controller.primaryAction,
+                              child: BreathingCircle(controller: controller),
+                            ),
                     ),
                     if (controller != null) ...[
                       RepaintBoundary(

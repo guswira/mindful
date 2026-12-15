@@ -78,7 +78,7 @@ void main() {
 
   testWidgets('Start runs the pattern, speaking each step', (tester) async {
     await openSession(tester, BreathingExercise.equal);
-    expect(find.text("Tap Start when you're ready"), findsOneWidget);
+    expect(find.text('Tap to start'), findsOneWidget);
 
     await tester.tap(find.text('Start'));
     await tester.pump();
@@ -94,6 +94,23 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     expect(statValue('00:08'), findsOneWidget);
     expect(statValue('1'), findsOneWidget);
+  });
+
+  testWidgets('tapping the circle starts, pauses and resumes, like the '
+      'pause practices', (tester) async {
+    await openSession(tester, BreathingExercise.equal);
+
+    await tester.tap(find.text('Tap to start'));
+    await tester.pump();
+    expect(find.text('Inhale'), findsOneWidget);
+
+    await tester.tap(find.text('Inhale'));
+    await tester.pump();
+    expect(find.text('Paused'), findsOneWidget);
+
+    await tester.tap(find.text('Paused'));
+    await tester.pump();
+    expect(find.text('Inhale'), findsOneWidget);
   });
 
   testWidgets('Pause stops the clock and the ambience', (tester) async {

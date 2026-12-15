@@ -5,14 +5,17 @@ import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
 import '../../../../shared/widgets/glass_icon_button.dart';
 
-/// Back button, exercise name + pattern summary, and the sound settings
-/// button above a breathing session.
+/// Back button, title + subtitle, and a sound button — above a breathing
+/// session and the 1-minute pause alike, so the two read as one kind of
+/// screen.
 class SessionTopBar extends StatelessWidget {
   const SessionTopBar({
     required this.title,
     required this.subtitle,
     required this.onBack,
     required this.onSound,
+    this.soundIcon = Icons.music_note_outlined,
+    this.soundTooltip,
     super.key,
   });
 
@@ -20,6 +23,10 @@ class SessionTopBar extends StatelessWidget {
   final String subtitle;
   final VoidCallback onBack;
   final VoidCallback onSound;
+  final IconData soundIcon;
+
+  /// Defaults to the breathing "Sound" tooltip.
+  final String? soundTooltip;
 
   @override
   Widget build(BuildContext context) {
@@ -56,8 +63,8 @@ class SessionTopBar extends StatelessWidget {
         ),
         const SizedBox(width: Spacing.md),
         GlassIconButton(
-          icon: Icons.music_note_outlined,
-          tooltip: l10n.breathingSoundTooltip,
+          icon: soundIcon,
+          tooltip: soundTooltip ?? l10n.breathingSoundTooltip,
           onTap: onSound,
         ),
       ],

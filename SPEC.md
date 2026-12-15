@@ -610,8 +610,12 @@ scolds. Code: features/mindful/ (domain pure, data, presentation).
 - Android channel `mindful_bell` (default importance).
 
 **Pause** (/pause, deferred) — a 1-minute reset
-GlassPageScaffold, exerciseAccent. Three practices as PromptRows in one
-card (pills "Breathe" / "Start" / "Start"):
+Framed like a breathing session (SessionTopBar: back, title + subtitle,
+voice on/off button; back from a practice returns to the list), all in
+exerciseAccent. Three practices as PromptRows in one card (pills
+"Breathe" / "Start" / "Start"). Each practice (`PracticeFrame`) waits:
+tap the middle or the Start pill to begin; then the middle does the
+practice's tap and the pill reads Finish (ends early → "Welcome back.").
 - **Three breaths** (~30s): a soft disc grows for 4s ("Breathe in"),
   shrinks for 6s ("Breathe out"), × 3; three dots fill one per breath.
 - **5-4-3-2-1** (~1 min): one sense at a time — "5 things you can see",
@@ -697,7 +701,9 @@ Phases: inhale, hold, exhale ("Release"), holdEmpty ("Hold"), rest
 BreathingCircle (disc grows on inhale, holds, shrinks on release, min 55%;
 progress ring; ripple per step change, stronger per cycle), stats (time,
 cycles, best hold), controls Start → Pause/Finish (Release during an
-open-ended hold) → Resume/Finish.
+open-ended hold) → Resume/Finish. Tapping the circle does the same as the
+primary pill (`primaryAction`); idle it reads "Tap to start", as the
+pause practices do.
 - `BreathingEngine` (domain, pure, `tick(delta)` / `release()`) driven by
   `BreathingSessionController` from a Ticker.
 - Leaving by any route saves (PopScope); app hidden → paused; screen kept
