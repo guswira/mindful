@@ -1,12 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
+import '../pause_voice.dart';
 
 /// Three slow breaths: a soft disc grows for [inhale] ("Breathe in") and
 /// shrinks for [exhale] ("Breathe out"); a dot fills per breath. Starts on
 /// tap so it never catches someone mid-thought.
-class ThreeBreathsPractice extends StatefulWidget {
+class ThreeBreathsPractice extends ConsumerStatefulWidget {
   const ThreeBreathsPractice({required this.onFinished, super.key});
 
   final VoidCallback onFinished;
@@ -16,10 +18,11 @@ class ThreeBreathsPractice extends StatefulWidget {
   static const int breaths = 3;
 
   @override
-  State<ThreeBreathsPractice> createState() => _ThreeBreathsPracticeState();
+  ConsumerState<ThreeBreathsPractice> createState() =>
+      _ThreeBreathsPracticeState();
 }
 
-class _ThreeBreathsPracticeState extends State<ThreeBreathsPractice>
+class _ThreeBreathsPracticeState extends ConsumerState<ThreeBreathsPractice>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -40,17 +43,20 @@ class _ThreeBreathsPracticeState extends State<ThreeBreathsPractice>
     if (_started) return;
     setState(() => _started = true);
     _controller.forward();
+    sayPauseCue(ref, PauseCue.breatheIn);
   }
 
   void _onStatus(AnimationStatus status) {
     if (status == AnimationStatus.completed) {
       _controller.reverse();
+      sayPauseCue(ref, PauseCue.breatheOut);
     } else if (status == AnimationStatus.dismissed && _started) {
       setState(() => _done++);
       if (_done >= ThreeBreathsPractice.breaths) {
         widget.onFinished();
       } else {
         _controller.forward();
+        sayPauseCue(ref, PauseCue.breatheIn);
       }
     }
   }

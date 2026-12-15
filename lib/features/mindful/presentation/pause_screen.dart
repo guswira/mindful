@@ -1,10 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../core/l10n/l10n.dart';
 import '../../../core/theme/glass_theme.dart';
 import '../../../shared/widgets/glass_card.dart';
 import '../../../shared/widgets/glass_page_scaffold.dart';
+import '../../exercise/data/breathing_voice.dart';
+import '../../exercise/domain/breathing_preferences.dart';
+import '../../exercise/presentation/exercise_providers.dart';
 import '../../journal/presentation/journal_prompt_rows.dart';
+import 'pause_voice.dart';
 import 'widgets/body_check_practice.dart';
 import 'widgets/grounding_practice.dart';
 import 'widgets/pause_done_view.dart';
@@ -15,23 +20,51 @@ enum PausePractice { breaths, grounding, body }
 
 /// /pause — a 1-minute reset: pick a practice, do it, come back. Nothing
 /// is saved. See SPEC.md Mindful moments.
-class PauseScreen extends StatefulWidget {
+class PauseScreen extends ConsumerStatefulWidget {
   const PauseScreen({super.key});
 
   @override
-  State<PauseScreen> createState() => _PauseScreenState();
+  ConsumerState<PauseScreen> createState() => _PauseScreenState();
 }
 
-class _PauseScreenState extends State<PauseScreen> {
+class _PauseScreenState extends ConsumerState<PauseScreen> {
   PausePractice? _practice;
   bool _finished = false;
+
+  /// Read in [initState]: the screen silences it on the way out, when
+  /// `ref` can no longer be used.
+  late final BreathingVoice _voice;
+
+  @override
+  void initState() {
+    super.initState();
+    _voice = ref.read(breathingVoiceProvider);
+  }
+
+  @override
+  void dispose() {
+    _voice.stop();
+    super.dispose();
+  }
 
   void _start(PausePractice practice) => setState(() {
     _practice = practice;
     _finished = false;
   });
 
-  void _finish() => setState(() => _finished = true);
+  void _finish() {
+    setState(() => _finished = true);
+    sayPauseCue(ref, PauseCue.welcomeBack);
+  }
+
+  /// Flips the shared "Voice guide" setting (breathing sessions use it too).
+  void _toggleVoice(BreathingPreferences preferences) {
+    final voiceEnabled = !preferences.voiceEnabled;
+    if (!voiceEnabled) _voice.stop();
+    ref
+        .read(breathingPreferencesControllerProvider.notifier)
+        .save(preferences.copyWith(voiceEnabled: voiceEnabled));
+  }
 
   void _again() => setState(() {
     _practice = null;
@@ -40,8 +73,25 @@ class _PauseScreenState extends State<PauseScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = context.l10n;
+    final preferences =
+        ref.watch(breathingPreferencesControllerProvider).valueOrNull ??
+        const BreathingPreferences();
     return GlassPageScaffold(
-      title: Text(context.l10n.pauseTitle),
+      title: Text(l10n.pauseTitle),
+      actions: [
+        IconButton(
+          onPressed: () => _toggleVoice(preferences),
+          tooltip: preferences.voiceEnabled
+              ? l10n.pauseVoiceMute
+              : l10n.pauseVoiceUnmute,
+          icon: Icon(
+            preferences.voiceEnabled
+                ? Icons.volume_up_outlined
+                : Icons.volume_off_outlined,
+          ),
+        ),
+      ],
       body: AnimatedSwitcher(
         duration: MediaQuery.disableAnimationsOf(context)
             ? Duration.zero

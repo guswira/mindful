@@ -19,9 +19,11 @@ everywhere), wav (lossless, bigger, starts instantly).
 """
 
 import argparse
+import array
 import base64
 import io
 import json
+import math
 import os
 import shutil
 import subprocess
@@ -152,6 +154,49 @@ def synthesize_pcm(text, voice, style, model):
     except (KeyError, IndexError):
         sys.exit(f"error: no audio in Gemini's reply: {json.dumps(reply)[:500]}")
     return base64.b64decode(part["data"])
+
+
+def _frame_levels(pcm, frame_ms=20):
+    """RMS level of each [frame_ms] frame of 16-bit mono [pcm]."""
+    samples = array.array("h", pcm[: len(pcm) // 2 * 2])
+    if sys.byteorder == "big":
+        samples.byteswap()
+    size = PCM_RATE * frame_ms // 1000
+    return [
+        math.sqrt(sum(x * x for x in samples[i : i + size]) / size)
+        for i in range(0, len(samples) - size + 1, size)
+    ], size
+
+
+def split_phrases(pcm, count, frame_ms=20):
+    """[pcm] of [count] phrases spoken in a row, cut into [count] pieces at
+    its [count]-1 longest pauses (a comma's pause is shorter than the one
+    between phrases). Exits if there aren't enough pauses."""
+    levels, size = _frame_levels(pcm, frame_ms)
+    quiet = max(levels) * 0.02  # ~ -34 dB under the loudest frame
+    gaps, start = [], None
+    for index, level in enumerate(levels):
+        if level < quiet and start is None:
+            start = index
+        elif level >= quiet and start is not None:
+            gaps.append((start, index))
+            start = None
+    # Ignore the silence before the first word and after the last.
+    speech = [i for i, level in enumerate(levels) if level >= quiet]
+    inner = [g for g in gaps if g[0] > speech[0] and g[1] <= speech[-1]]
+    if len(inner) < count - 1:
+        sys.exit(f"error: heard {len(inner) + 1} phrases, expected {count}")
+    longest = sorted(inner, key=lambda g: g[1] - g[0], reverse=True)[: count - 1]
+    cuts = sorted((a + b) // 2 * size * 2 for a, b in longest)
+    bounds = [0, *cuts, len(pcm)]
+    return [pcm[bounds[i] : bounds[i + 1]] for i in range(count)]
+
+
+def synthesize_phrases(phrases, voice, model):
+    """One clip of PCM per phrase, from a single request — the free tier
+    allows only a few TTS requests a day."""
+    pcm = synthesize_pcm("\n\n".join(phrases), voice, "", model)
+    return split_phrases(pcm, len(phrases))
 
 
 def pcm_to_wav(pcm):

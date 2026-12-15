@@ -806,5 +806,7 @@
   "aiFeaturePromptsSubtitle": "Ide untuk mulai menulis, di lembar jurnal",
   "aiFeaturePromptsAction": "Tulis",
   "aiFeatureScanSubtitle": "Foto makanan untuk perkiraan nutrisi",
-  "aiFeatureScanAction": "Pindai"
+  "aiFeatureScanAction": "Pindai",
+  "pauseVoiceMute": "Bisukan suara",
+  "pauseVoiceUnmute": "Nyalakan suara"
 }

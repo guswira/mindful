@@ -2775,4 +2775,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get aiFeatureScanAction => 'Scan';
+
+  @override
+  String get pauseVoiceMute => 'Mute voice';
+
+  @override
+  String get pauseVoiceUnmute => 'Turn voice on';
 }

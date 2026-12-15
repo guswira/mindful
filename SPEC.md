@@ -615,6 +615,10 @@ card (pills "Breathe" / "Start" / "Start"):
   one with a pop; when full, the next sense slides in. Segment bar on top.
 - **Body check** (~40s): jaw → shoulders → hands → belly → feet, 8s each
   ("Soften your jaw"), a progress ring per step; tap to skip ahead.
+Every cue is spoken by the breathing voice (PauseCue, pause_voice.dart:
+breathe in/out, each sense, each body step, "Welcome back.") — same
+"Voice guide" setting and volume as breathing; a speaker button in the
+app bar mutes it (shared setting); leaving stops it.
 Ending → "Welcome back." + "How's the weather now?" (→ CheckInSheet) +
 Done. Leaving early is fine; nothing is saved (pauses aren't tracked).
 Each practice is a small StatefulWidget driven by one
@@ -705,9 +709,11 @@ open-ended hold) → Resume/Finish.
   mixWithOthers so it plays over the ambience. Previous word is cut off,
   never queued. Same voice on every device (no platform TTS).
 - Clips are made with Gemini TTS (voice Achernar,
-  gemini-3.1-flash-tts-preview) by `tool/gen_breathing_voice.py`, from the
-  `breathingPhase*` ARB words — **re-run it after changing those words**
-  (`--force` to redo all, e.g. a new voice). Needs `GEMINI_API_KEY` (AI
+  gemini-3.1-flash-tts-preview) by `tool/gen_voice_clips.py`, from the
+  ARB words the screens show (`breathingPhase*`, the pause's cues) —
+  **re-run it after changing those words** (`--force` to redo all, e.g. a
+  new voice). It asks for a language's missing clips in one request and
+  cuts the audio at the longest pauses between phrases. Needs `GEMINI_API_KEY` (AI
   Studio) in the shell, never in .env; the free tier allows 10 TTS
   requests a day per model. `tool/gemini_tts.py` makes one-off clips;
   `tool/tts.py` does the same via Cloud TTS (needs billing).

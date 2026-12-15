@@ -25,7 +25,7 @@ extension BreathingLabels on AppLocalizations {
   };
 
   /// Shown in the circle; the voice guide's clips say the same words
-  /// (tool/gen_breathing_voice.py).
+  /// (tool/gen_voice_clips.py).
   String phaseWord(BreathPhaseType type) => switch (type) {
     BreathPhaseType.inhale => breathingPhaseInhale,
     BreathPhaseType.hold || BreathPhaseType.holdEmpty => breathingPhaseHold,

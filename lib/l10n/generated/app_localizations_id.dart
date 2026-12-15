@@ -2765,4 +2765,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get aiFeatureScanAction => 'Pindai';
+
+  @override
+  String get pauseVoiceMute => 'Bisukan suara';
+
+  @override
+  String get pauseVoiceUnmute => 'Nyalakan suara';
 }

@@ -3,15 +3,33 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:mindful/core/theme/glass_theme.dart';
+import 'package:mindful/features/exercise/data/breathing_preferences_repository.dart';
+import 'package:mindful/features/exercise/data/breathing_voice.dart';
+import 'package:mindful/features/exercise/domain/breathing_preferences.dart';
+import 'package:mindful/features/mindful/presentation/pause_voice.dart';
 import 'package:mindful/features/mindful/presentation/pause_screen.dart';
 import 'package:mindful/features/mindful/presentation/widgets/grounding_practice.dart';
 import 'package:mindful/features/mindful/presentation/widgets/pause_done_view.dart';
 import 'package:mindful/features/mindful/presentation/widgets/three_breaths_practice.dart';
 
+import '../../exercise/exercise_fakes.dart';
+
 void main() {
+  late FakeVoice voice;
+  late FakePreferencesRepository preferences;
+
+  setUp(() {
+    voice = FakeVoice();
+    preferences = FakePreferencesRepository(const BreathingPreferences());
+  });
+
   Future<void> open(WidgetTester tester) async {
     await tester.pumpWidget(
       ProviderScope(
+        overrides: [
+          breathingVoiceProvider.overrideWithValue(voice),
+          breathingPreferencesRepositoryProvider.overrideWithValue(preferences),
+        ],
         child: MaterialApp(
           theme: ThemeData(extensions: [GlassTheme.dark()]),
           home: const PauseScreen(),
@@ -56,6 +74,10 @@ void main() {
 
     expect(find.byType(PauseDoneView), findsOneWidget);
     expect(find.text('Welcome back.'), findsOneWidget);
+    // Each sense is spoken as it appears, then the welcome back.
+    expect(voice.said, [
+      for (final cue in [...PauseCue.senses, PauseCue.welcomeBack]) cue.clip,
+    ]);
   });
 
   testWidgets('three breaths wait for a tap, then run about 30s', (
@@ -72,6 +94,7 @@ void main() {
     await tester.pump(const Duration(seconds: 4));
     await tester.pump(const Duration(milliseconds: 500));
     expect(find.text('Breathe out'), findsOneWidget);
+    expect(voice.said, ['pause_breathe_in', 'pause_breathe_out']);
 
     await tester.pump(const Duration(seconds: 26));
     await tester.pumpAndSettle();
@@ -99,5 +122,20 @@ void main() {
     await tester.tap(find.text('Another one'));
     await tester.pumpAndSettle();
     expect(find.text('Three breaths'), findsOneWidget);
+  });
+
+  testWidgets('the speaker button mutes the voice, shared with breathing', (
+    tester,
+  ) async {
+    await open(tester);
+
+    await tester.tap(find.byTooltip('Mute voice'));
+    await tester.pumpAndSettle();
+    expect(preferences.stored.voiceEnabled, isFalse);
+    expect(find.byTooltip('Turn voice on'), findsOneWidget);
+
+    await tester.tap(find.text('Body check'));
+    await tester.pump(const Duration(milliseconds: 400));
+    expect(voice.said, isEmpty);
   });
 }

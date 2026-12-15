@@ -8,9 +8,10 @@ import '../domain/breathing_pattern.dart';
 
 part 'breathing_voice.g.dart';
 
-/// Speaks each breathing step aloud by playing a pre-recorded clip in the
-/// app language — assets/voice/<en|id>/<step>.mp3, made with Gemini TTS
-/// by tool/gen_breathing_voice.py from the step words in the ARB files.
+/// Speaks each breathing step (and the 1-minute pause's cues) aloud by
+/// playing a pre-recorded clip in the app language —
+/// assets/voice/<en|id>/<clip>.mp3, made with Gemini TTS by
+/// tool/gen_voice_clips.py from the words in the ARB files.
 /// Every device sounds the same, unlike the platform TTS this replaced.
 ///
 /// Best-effort like [AmbiencePlayer]: a playback failure is logged and the
@@ -22,27 +23,33 @@ class BreathingVoice {
   final AudioPlayer Function() _createPlayer;
   AudioPlayer? _player;
 
-  /// The clip for [type] in the app language, relative to assets/.
-  @visibleForTesting
-  static String clipFor(BreathPhaseType type, String localeName) {
-    final language = localeName == 'id' ? 'id' : 'en';
-    final step = switch (type) {
-      BreathPhaseType.inhale => 'inhale',
-      BreathPhaseType.hold || BreathPhaseType.holdEmpty => 'hold',
-      BreathPhaseType.exhale => 'exhale',
-      BreathPhaseType.rest => 'rest',
-    };
-    return 'voice/$language/$step.mp3';
-  }
+  /// The clip name saying [type]'s word (both holds share one).
+  static String clipFor(BreathPhaseType type) => switch (type) {
+    BreathPhaseType.inhale => 'inhale',
+    BreathPhaseType.hold || BreathPhaseType.holdEmpty => 'hold',
+    BreathPhaseType.exhale => 'exhale',
+    BreathPhaseType.rest => 'rest',
+  };
 
-  /// Says [type]'s word at [volume] (0–1), cutting off the previous word
-  /// so a fast pattern never queues up stale ones.
-  Future<void> speak(BreathPhaseType type, {required double volume}) async {
+  /// Clip [name]'s asset in [localeName]'s language (else English),
+  /// relative to assets/.
+  @visibleForTesting
+  static String assetFor(String name, String localeName) =>
+      'voice/${localeName == 'id' ? 'id' : 'en'}/$name.mp3';
+
+  /// Says [type]'s word at [volume] (0–1).
+  Future<void> speak(BreathPhaseType type, {required double volume}) =>
+      say(clipFor(type), volume: volume);
+
+  /// Plays clip [name] (see tool/gen_voice_clips.py) at [volume] (0–1),
+  /// cutting off the previous one so a fast pattern never queues up stale
+  /// words.
+  Future<void> say(String name, {required double volume}) async {
     try {
       final player = _player ??= await _newPlayer();
       await player.stop();
       await player.play(
-        AssetSource(clipFor(type, currentL10n.localeName)),
+        AssetSource(assetFor(name, currentL10n.localeName)),
         volume: volume,
       );
     } catch (error) {

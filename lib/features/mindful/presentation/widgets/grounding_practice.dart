@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
+import '../pause_voice.dart';
 
 /// 5-4-3-2-1 grounding: one sense at a time, N empty dots; every tap
 /// anywhere fills one with a pop, and a full row slides in the next sense.
-class GroundingPractice extends StatefulWidget {
+class GroundingPractice extends ConsumerStatefulWidget {
   const GroundingPractice({required this.onFinished, super.key});
 
   final VoidCallback onFinished;
@@ -14,12 +16,18 @@ class GroundingPractice extends StatefulWidget {
   static const List<int> counts = [5, 4, 3, 2, 1];
 
   @override
-  State<GroundingPractice> createState() => _GroundingPracticeState();
+  ConsumerState<GroundingPractice> createState() => _GroundingPracticeState();
 }
 
-class _GroundingPracticeState extends State<GroundingPractice> {
+class _GroundingPracticeState extends ConsumerState<GroundingPractice> {
   int _sense = 0;
   int _noticed = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    sayPauseCue(ref, PauseCue.senses.first);
+  }
 
   void _notice() {
     final needed = GroundingPractice.counts[_sense];
@@ -38,6 +46,7 @@ class _GroundingPracticeState extends State<GroundingPractice> {
         _sense++;
         _noticed = 0;
       });
+      sayPauseCue(ref, PauseCue.senses[_sense]);
     });
   }
 

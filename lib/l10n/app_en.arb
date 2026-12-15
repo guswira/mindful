@@ -1598,5 +1598,7 @@
   "aiFeaturePromptsSubtitle": "Ideas to get you writing, in the journal sheet",
   "aiFeaturePromptsAction": "Write",
   "aiFeatureScanSubtitle": "Snap a meal for a nutrition estimate",
-  "aiFeatureScanAction": "Scan"
+  "aiFeatureScanAction": "Scan",
+  "pauseVoiceMute": "Mute voice",
+  "pauseVoiceUnmute": "Turn voice on"
 }

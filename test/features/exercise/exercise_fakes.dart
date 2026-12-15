@@ -70,9 +70,15 @@ class FakePreferencesRepository extends Fake
 class FakeVoice extends Fake implements BreathingVoice {
   final List<BreathPhaseType> spoken = [];
 
+  final List<String> said = [];
+
   @override
   Future<void> speak(BreathPhaseType type, {required double volume}) async =>
       spoken.add(type);
+
+  @override
+  Future<void> say(String name, {required double volume}) async =>
+      said.add(name);
 
   @override
   Future<void> stop() async {}

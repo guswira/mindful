@@ -4946,6 +4946,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan'**
   String get aiFeatureScanAction;
+
+  /// No description provided for @pauseVoiceMute.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute voice'**
+  String get pauseVoiceMute;
+
+  /// No description provided for @pauseVoiceUnmute.
+  ///
+  /// In en, this message translates to:
+  /// **'Turn voice on'**
+  String get pauseVoiceUnmute;
 }
 
 class _AppLocalizationsDelegate

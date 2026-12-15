@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../core/l10n/l10n.dart';
 import '../../../../core/theme/glass_theme.dart';
+import '../pause_voice.dart';
 
 /// Body check: jaw → shoulders → hands → belly → feet, [stepDuration]
 /// each with a progress ring; tap to move on sooner.
-class BodyCheckPractice extends StatefulWidget {
+class BodyCheckPractice extends ConsumerStatefulWidget {
   const BodyCheckPractice({required this.onFinished, super.key});
 
   final VoidCallback onFinished;
@@ -14,10 +16,10 @@ class BodyCheckPractice extends StatefulWidget {
   static const int steps = 5;
 
   @override
-  State<BodyCheckPractice> createState() => _BodyCheckPracticeState();
+  ConsumerState<BodyCheckPractice> createState() => _BodyCheckPracticeState();
 }
 
-class _BodyCheckPracticeState extends State<BodyCheckPractice>
+class _BodyCheckPracticeState extends ConsumerState<BodyCheckPractice>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
@@ -30,6 +32,7 @@ class _BodyCheckPracticeState extends State<BodyCheckPractice>
   void initState() {
     super.initState();
     _controller.forward();
+    sayPauseCue(ref, PauseCue.bodySteps.first);
   }
 
   @override
@@ -52,6 +55,7 @@ class _BodyCheckPracticeState extends State<BodyCheckPractice>
     }
     setState(() => _step++);
     _controller.forward(from: 0);
+    sayPauseCue(ref, PauseCue.bodySteps[_step]);
   }
 
   (IconData, String) _cue(AppLocalizations l10n) => switch (_step) {
