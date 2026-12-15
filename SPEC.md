@@ -341,7 +341,11 @@ Items (`writeOptionsFor`, write_options_sheet.dart):
 - **Two-pane** (`AppLayout.isTwoPane`): width ≥ 640 AND (shortest side ≥
   600 OR landscape). `SplitTabLayout` (split_tab_layout.dart) is the one
   two-column rule — each column scrolls on its own; only `navScrollFrom`
-  drives the tab-bar minimize.
+  drives the tab-bar minimize. Every tab splits the same way so columns
+  never jump between tabs: 3 : 2, 20 gap, padding 20/20/20/88
+  (`tabPadding`), and the tab's title (`TabTitle`, 40 tall with or without
+  buttons; Home: the greeting + gear) spans both columns, 16 above them.
+  Phones keep the title at the top of the scrolling column.
 - **ListDetailLayout** (Home + Tasks & Routines): list ~3/5 + DetailPane
   ~2/5. Rows call `openTaskDetail` / `openRoutineDetail`: inside a
   `DetailSelectionScope` (pane mode) they select into the pane
