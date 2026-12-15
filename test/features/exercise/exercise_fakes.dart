@@ -4,6 +4,7 @@ import 'package:hive_ce/hive.dart';
 import 'package:mindful/features/exercise/data/ambience_player.dart';
 import 'package:mindful/features/exercise/data/breathing_preferences_repository.dart';
 import 'package:mindful/features/exercise/data/breathing_voice.dart';
+import 'package:mindful/features/exercise/domain/breathing_pattern.dart';
 import 'package:mindful/features/exercise/data/keep_screen_on.dart';
 import 'package:mindful/features/exercise/data/supabase_breathing_datasource.dart';
 import 'package:mindful/features/exercise/domain/breathing_exercise.dart';
@@ -67,11 +68,11 @@ class FakePreferencesRepository extends Fake
 }
 
 class FakeVoice extends Fake implements BreathingVoice {
-  final List<String> spoken = [];
+  final List<BreathPhaseType> spoken = [];
 
   @override
-  Future<void> speak(String text, {required double volume}) async =>
-      spoken.add(text);
+  Future<void> speak(BreathPhaseType type, {required double volume}) async =>
+      spoken.add(type);
 
   @override
   Future<void> stop() async {}

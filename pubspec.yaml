@@ -60,7 +60,6 @@ dependencies:
   google_generative_ai: ^0.4.7
   flutter_image_compress: ^2.5.1
   path_provider: ^2.1.5
-  flutter_tts: ^4.2.5
   audioplayers: ^6.7.1
   wakelock_plus: ^1.4.0
   liquid_glass_widgets: ^1.19.0
@@ -100,6 +99,8 @@ flutter:
     - .env
     - assets/quotes.json
     - assets/ambience/
+    - assets/voice/en/
+    - assets/voice/id/
 
 flutter_launcher_icons:
   # Android's launcher icons (legacy, round, adaptive + themed monochrome)

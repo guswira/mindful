@@ -61,12 +61,10 @@ class _BreathingSessionScreenState extends ConsumerState<BreathingSessionScreen>
   }
 
   BreathingSessionController _createController(BreathingPreferences prefs) {
-    final l10n = context.l10n;
     return BreathingSessionController(
       vsync: this,
       pattern: BreathingPattern.forExercise(widget.exercise, prefs.custom),
       preferences: prefs,
-      phaseWord: (type) => l10n.phaseWord(type),
       voice: ref.read(breathingVoiceProvider),
       ambience: ref.read(ambiencePlayerProvider),
       keepScreenOn: ref.read(keepScreenOnProvider),

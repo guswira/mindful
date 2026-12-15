@@ -59,7 +59,6 @@ class BreathingSessionController extends ChangeNotifier {
     required TickerProvider vsync,
     required BreathingPattern pattern,
     required BreathingPreferences preferences,
-    required this.phaseWord,
     required this.voice,
     required this.ambience,
     required this.keepScreenOn,
@@ -72,7 +71,6 @@ class BreathingSessionController extends ChangeNotifier {
   static const Duration rippleLifetime = Duration(milliseconds: 2400);
 
   final BreathingEngine engine;
-  final String Function(BreathPhaseType type) phaseWord;
   final BreathingVoice voice;
   final AmbiencePlayer ambience;
   final KeepScreenOn keepScreenOn;
@@ -221,10 +219,7 @@ class BreathingSessionController extends ChangeNotifier {
     _ripples.add(BreathRipple(at: engine.elapsed, strong: strong));
     if (_preferences.voiceEnabled) {
       unawaited(
-        voice.speak(
-          phaseWord(engine.phase.type),
-          volume: _preferences.voiceVolume,
-        ),
+        voice.speak(engine.phase.type, volume: _preferences.voiceVolume),
       );
     }
   }

@@ -28,7 +28,7 @@ layout · 6 Features · 7 Platform integrations · 8 Web · 9 Localization ·
 | Images | image_picker, cached_network_image, flutter_image_compress |
 | QR | qr_flutter (show) + mobile_scanner (scan) |
 | Localization | flutter_localizations + gen-l10n (en, id) |
-| Misc | intl, flutter_dotenv, home_widget, quick_actions, flutter_tts, audioplayers, wakelock_plus |
+| Misc | intl, flutter_dotenv, home_widget, quick_actions, audioplayers, wakelock_plus |
 | Liquid glass | liquid_glass_widgets (≥ 1.17.4), imported `as lg` everywhere (names clash with the app's) |
 | AI | google_generative_ai, via the `gemini-proxy` Edge Function |
 | Animations | Flutter built-in only (exception: springs inside liquid_glass_widgets) |
@@ -699,11 +699,18 @@ open-ended hold) → Resume/Finish.
 - `disableAnimations` → no ripples.
 
 **Sound** (SoundSettingsSheet; live + persisted, sliders on release):
-- Voice guide (flutter_tts): speaks the step word in the app language
-  using the calmest voice available (`pickCalmVoice` — premium/neural
-  voices, never Eloquence/novelty); rate 0.42 (web 0.85), pitch 0.95;
-  previous word is cut off, never queued. iOS: shared playback session,
-  mixWithOthers. Android 11+: TTS_SERVICE `<queries>` entry.
+- Voice guide (BreathingVoice): plays a pre-recorded clip of the step word
+  in the app language — assets/voice/<en|id>/<inhale|hold|exhale|rest>.mp3
+  (both holds share `hold`; other languages → en), via audioplayers with
+  mixWithOthers so it plays over the ambience. Previous word is cut off,
+  never queued. Same voice on every device (no platform TTS).
+- Clips are made with Gemini TTS (voice Achernar,
+  gemini-3.1-flash-tts-preview) by `tool/gen_breathing_voice.py`, from the
+  `breathingPhase*` ARB words — **re-run it after changing those words**
+  (`--force` to redo all, e.g. a new voice). Needs `GEMINI_API_KEY` (AI
+  Studio) in the shell, never in .env; the free tier allows 10 TTS
+  requests a day per model. `tool/gemini_tts.py` makes one-off clips;
+  `tool/tts.py` does the same via Cloud TTS (needs billing).
 - Ambience: Off / Rain / Ocean / Wind / Calm drone — looping
   assets/ambience/*.wav (seamless 20s 22.05kHz mono WAV; AAC/MP3 padding
   gaps on loop). Pauses/stops with the session.
@@ -1223,7 +1230,8 @@ gemini-proxy`.
 - ios/Flutter/Secrets.xcconfig (template .example): GOOGLE_IOS_CLIENT_ID +
   reversed form → Info.plist.
 
-**pubspec assets**: `.env`, `assets/quotes.json`, `assets/ambience/`.
+**pubspec assets**: `.env`, `assets/quotes.json`, `assets/ambience/`,
+`assets/voice/en/`, `assets/voice/id/`.
 Android build.gradle.kts sets `androidResources.ignoreAssetsPattern` to
 AGP's default minus `.*` — otherwise `.env` is dropped from the APK.
 

@@ -8,6 +8,7 @@ import 'package:mindful/features/exercise/data/ambience_player.dart';
 import 'package:mindful/features/exercise/data/breathing_preferences_repository.dart';
 import 'package:mindful/features/exercise/data/breathing_session_repository.dart';
 import 'package:mindful/features/exercise/data/breathing_voice.dart';
+import 'package:mindful/features/exercise/domain/breathing_pattern.dart';
 import 'package:mindful/features/exercise/data/keep_screen_on.dart';
 import 'package:mindful/features/exercise/domain/breathing_exercise.dart';
 import 'package:mindful/features/exercise/domain/breathing_preferences.dart';
@@ -82,13 +83,13 @@ void main() {
     await tester.tap(find.text('Start'));
     await tester.pump();
     expect(find.text('Inhale'), findsOneWidget);
-    expect(voice.spoken, ['Inhale']);
+    expect(voice.spoken, [BreathPhaseType.inhale]);
     expect(ambience.playing, AmbienceTrack.rain);
     expect(keepScreenOn.enabled, isTrue);
 
     await tester.pump(const Duration(seconds: 4));
     expect(find.text('Release'), findsOneWidget);
-    expect(voice.spoken.last, 'Release');
+    expect(voice.spoken.last, BreathPhaseType.exhale);
 
     await tester.pump(const Duration(seconds: 4));
     expect(statValue('00:08'), findsOneWidget);
@@ -123,7 +124,7 @@ void main() {
     await tester.tap(find.text('Release'));
     await tester.pump();
 
-    expect(voice.spoken.last, 'Release');
+    expect(voice.spoken.last, BreathPhaseType.exhale);
     expect(statValue('00:42'), findsOneWidget);
   });
 

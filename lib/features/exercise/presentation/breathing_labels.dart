@@ -24,7 +24,8 @@ extension BreathingLabels on AppLocalizations {
     BreathingExercise.custom => breathingCustomDescription,
   };
 
-  /// Shown in the circle and spoken by the voice guide.
+  /// Shown in the circle; the voice guide's clips say the same words
+  /// (tool/gen_breathing_voice.py).
   String phaseWord(BreathPhaseType type) => switch (type) {
     BreathPhaseType.inhale => breathingPhaseInhale,
     BreathPhaseType.hold || BreathPhaseType.holdEmpty => breathingPhaseHold,
